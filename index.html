@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blubb — deine Aufmerksamkeitsspanne hat jetzt einen Namen</title>
+<meta name="description" content="Blubb ist ein Screen-Time-Coach für iOS. Ein Goldfisch im Aquarium, dem es sichtbar schlechter geht, je länger du scrollst.">
+<meta name="theme-color" content="#07161c">
+<meta property="og:title" content="Blubb — deine Aufmerksamkeitsspanne hat jetzt einen Namen">
+<meta property="og:description" content="Ein Screen-Time-Coach für iOS. Der Fisch verfällt, wenn du scrollst.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🐠</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="/" aria-label="Blubb">
+    <svg viewBox="0 0 34 34" width="30" height="30" aria-hidden="true">
+      <circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>
+      <circle cx="12" cy="12" r="3.5" fill="currentColor" opacity=".8"/>
+      <circle cx="21" cy="20" r="6" fill="currentColor" opacity=".55"/>
+    </svg>
+    <span>blubb</span>
+  </a>
+  <nav>
+    <button type="button" class="lang" data-lang-switch="en" aria-pressed="false">EN</button>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-de="Screen-Time-Coach für iOS · in Entwicklung" data-en="Screen time coach for iOS · in development">Screen-Time-Coach für iOS · in Entwicklung</p>
+      <h1 data-de="Deine Aufmerksamkeitsspanne hat jetzt einen Namen." data-en="Your attention span finally has a name.">Deine Aufmerksamkeitsspanne hat jetzt einen Namen.</h1>
+      <p class="lede" data-de="Blubb ist ein Goldfisch. Er lebt in einem Aquarium auf deinem Homescreen, und das Wasser trübt sich, je länger du in den Apps hängst, die du selbst als Zeitfresser markiert hast. Fokuszeit ist ein Wasserwechsel. Das ist die ganze Idee." data-en="Blubb is a goldfish. He lives in an aquarium on your home screen, and the water clouds over the longer you spend in the apps you flagged as time sinks yourself. Focus time is a water change. That is the whole idea.">Blubb ist ein Goldfisch. Er lebt in einem Aquarium auf deinem Homescreen, und das Wasser trübt sich, je länger du in den Apps hängst, die du selbst als Zeitfresser markiert hast. Fokuszeit ist ein Wasserwechsel. Das ist die ganze Idee.</p>
+    </div>
+  </section>
+
+  <section class="stage" aria-labelledby="demo-heading">
+    <h2 id="demo-heading" class="sr-only" data-de="Interaktive Vorschau" data-en="Interactive preview">Interaktive Vorschau</h2>
+
+    <figure class="tank">
+      <canvas id="aquarium" width="880" height="560" aria-label="Aquarium mit Blubb"></canvas>
+      <figcaption class="readout">
+        <span class="clarity-value"><output id="clarity-out">100</output><span class="pct">%</span></span>
+        <span class="stage-name" id="stage-out">Kristallklar</span>
+        <span class="quip" id="quip-out">Blubb macht Bahnen. Weiter so.</span>
+      </figcaption>
+    </figure>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3 data-de="Die Klarheits-Formel, live" data-en="The clarity formula, live">Die Klarheits-Formel, live</h3>
+        <p data-de="Dieselben Konstanten wie im Swift-Kern. Schieb daran, bis Blubb schief liegt." data-en="The same constants as the Swift core. Drag until Blubb is lying sideways.">Dieselben Konstanten wie im Swift-Kern. Schieb daran, bis Blubb schief liegt.</p>
+      </div>
+
+      <label class="control">
+        <span class="control-label">
+          <span data-de="Zeitfresser-Minuten heute" data-en="Time-sink minutes today">Zeitfresser-Minuten heute</span>
+          <output id="rot-out">0</output>
+        </span>
+        <input type="range" id="rot" min="0" max="240" step="5" value="0">
+      </label>
+
+      <label class="control">
+        <span class="control-label">
+          <span data-de="Tagesbudget" data-en="Daily budget">Tagesbudget</span>
+          <output id="budget-out">60</output>
+        </span>
+        <input type="range" id="budget" min="15" max="240" step="15" value="60">
+      </label>
+
+      <label class="control">
+        <span class="control-label">
+          <span data-de="Abgeschlossene Fokusminuten" data-en="Completed focus minutes">Abgeschlossene Fokusminuten</span>
+          <output id="focus-out">0</output>
+        </span>
+        <input type="range" id="focus" min="0" max="120" step="5" value="0">
+      </label>
+
+      <label class="control">
+        <span class="control-label">
+          <span data-de="Notfall-Entsperrungen" data-en="Emergency unlocks">Notfall-Entsperrungen</span>
+          <output id="over-out">0</output>
+        </span>
+        <input type="range" id="over" min="0" max="3" step="1" value="0">
+      </label>
+
+      <dl class="terms">
+        <div><dt data-de="Nutzungsstrafe" data-en="Usage penalty">Nutzungsstrafe</dt><dd id="term-usage">−0,0</dd></div>
+        <div><dt data-de="Fokus-Bonus" data-en="Focus bonus">Fokus-Bonus</dt><dd id="term-focus">+0,0</dd></div>
+        <div><dt data-de="Notfall-Abzug" data-en="Unlock penalty">Notfall-Abzug</dt><dd id="term-cheat">−0,0</dd></div>
+      </dl>
+
+      <p class="footnote" data-de="Die Minuten sind bewusst grob: iOS liefert keine Sekunden, sondern nur gestaffelte Schwellenwerte. Blubb rundet immer nach unten und behauptet nie, mehr zu wissen, als er weiß." data-en="The minutes are deliberately coarse: iOS reports staggered thresholds, not seconds. Blubb always rounds down and never claims to know more than it does.">Die Minuten sind bewusst grob: iOS liefert keine Sekunden, sondern nur gestaffelte Schwellenwerte. Blubb rundet immer nach unten und behauptet nie, mehr zu wissen, als er weiß.</p>
+    </div>
+  </section>
+
+  <section class="shield-section" aria-labelledby="shield-heading">
+    <div class="shield-copy">
+      <h2 id="shield-heading" data-de="Der Sperrbildschirm kann genau so viel — und keinen Pixel mehr" data-en="The lock screen can do exactly this much — and not one pixel more">Der Sperrbildschirm kann genau so viel — und keinen Pixel mehr</h2>
+      <p data-de="iOS lässt Apps beim Sperrbildschirm einer blockierten App nur Hintergrund, ein statisches Bild, zwei Textzeilen und zwei Knöpfe gestalten. Keine Animation, keine eigene Schrift, kein Video. Deshalb hat Blubb dort genau vier Bilder — eins pro Verfallsstufe." data-en="For the screen shown in place of a blocked app, iOS allows a background, one static image, two lines of text and two buttons. No animation, no custom font, no video. So Blubb has exactly four images there — one per decay stage.">iOS lässt Apps beim Sperrbildschirm einer blockierten App nur Hintergrund, ein statisches Bild, zwei Textzeilen und zwei Knöpfe gestalten. Keine Animation, keine eigene Schrift, kein Video. Deshalb hat Blubb dort genau vier Bilder — eins pro Verfallsstufe.</p>
+      <p class="footnote" data-de="Ehrlichkeitshalber: der Knopf kann die gesperrte App nicht öffnen und Blubb nicht direkt starten. Mehr als zumachen oder eine Benachrichtigung schicken erlaubt iOS ihm nicht." data-en="For the record: the button cannot open the blocked app and cannot launch Blubb directly. Closing, or posting a notification, is all iOS permits.">Ehrlichkeitshalber: der Knopf kann die gesperrte App nicht öffnen und Blubb nicht direkt starten. Mehr als zumachen oder eine Benachrichtigung schicken erlaubt iOS ihm nicht.</p>
+    </div>
+
+    <div class="phone" aria-label="Vorschau des Sperrbildschirms">
+      <div class="phone-screen" id="shield-screen">
+        <canvas id="shield-icon" width="240" height="240" aria-hidden="true"></canvas>
+        <p class="shield-title" id="shield-title">Wirklich jetzt?</p>
+        <p class="shield-sub" id="shield-sub">Blubb sagt nein.</p>
+        <button type="button" class="shield-primary" id="shield-primary" disabled>Nee, du hast recht.</button>
+        <button type="button" class="shield-secondary" id="shield-secondary" disabled>5 Minuten Notfall</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="honest" aria-labelledby="honest-heading">
+    <h2 id="honest-heading" data-de="Was Blubb ist und was nicht" data-en="What Blubb is and is not">Was Blubb ist und was nicht</h2>
+    <ul class="facts">
+      <li>
+        <h3 data-de="Nur iOS, und das mit Absicht" data-en="iOS only, on purpose">Nur iOS, und das mit Absicht</h3>
+        <p data-de="App-Nutzung messen und Apps sperren geht nur über Apples Screen-Time-API. Es gibt keine Web-Version davon, in keinem Browser. Eine Android-Fassung wäre keine Portierung, sondern eine zweite App." data-en="Measuring app usage and blocking apps is only possible through Apple's Screen Time API. There is no web version of it, in any browser. An Android edition would not be a port but a second app.">App-Nutzung messen und Apps sperren geht nur über Apples Screen-Time-API. Es gibt keine Web-Version davon, in keinem Browser. Eine Android-Fassung wäre keine Portierung, sondern eine zweite App.</p>
+      </li>
+      <li>
+        <h3 data-de="Nichts verlässt dein Gerät" data-en="Nothing leaves your device">Nichts verlässt dein Gerät</h3>
+        <p data-de="Kein Konto, kein Login, kein Server, keine Cloud-Synchronisation. Deine Nutzungsdaten bleiben, wo sie anfallen. Blubb weiß nicht einmal, wie die Apps heißen, die er sperrt — iOS gibt ihm nur anonyme Marken." data-en="No account, no login, no server, no cloud sync. Your usage data stays where it happens. Blubb does not even know the names of the apps it blocks — iOS hands it opaque tokens only.">Kein Konto, kein Login, kein Server, keine Cloud-Synchronisation. Deine Nutzungsdaten bleiben, wo sie anfallen. Blubb weiß nicht einmal, wie die Apps heißen, die er sperrt — iOS gibt ihm nur anonyme Marken.</p>
+      </li>
+      <li>
+        <h3 data-de="Kein Schloss, eine Hürde" data-en="Not a lock, a hurdle">Kein Schloss, eine Hürde</h3>
+        <p data-de="Der strenge Modus macht das Umgehen unangenehm, nicht unmöglich. Wer Blubb löscht, hebt jede Sperre auf. Das behaupten wir nicht anders, weil es sich sonst beim ersten Versuch als Lüge erweist." data-en="Strict mode makes circumventing it annoying, not impossible. Deleting Blubb lifts every block. We say so plainly, because otherwise the first attempt exposes it as a lie.">Der strenge Modus macht das Umgehen unangenehm, nicht unmöglich. Wer Blubb löscht, hebt jede Sperre auf. Das behaupten wir nicht anders, weil es sich sonst beim ersten Versuch als Lüge erweist.</p>
+      </li>
+      <li>
+        <h3 data-de="Webseiten nur in Safari" data-en="Websites in Safari only">Webseiten nur in Safari</h3>
+        <p data-de="Das Sperren einzelner Webadressen greift bei Safari. Chrome, Firefox und Konsorten deckt iOS dabei nicht ab, also verspricht Blubb es auch nicht." data-en="Blocking individual web domains works in Safari. iOS does not cover Chrome, Firefox and the rest, so Blubb does not promise it.">Das Sperren einzelner Webadressen greift bei Safari. Chrome, Firefox und Konsorten deckt iOS dabei nicht ab, also verspricht Blubb es auch nicht.</p>
+      </li>
+      <li>
+        <h3 data-de="Gerundet, nicht gemessen" data-en="Rounded, not measured">Gerundet, nicht gemessen</h3>
+        <p data-de="iOS meldet keine laufende Uhr, sondern nur, dass eine Schwelle überschritten wurde. Blubbs Minutenangaben sind deshalb Untergrenzen — er unterschätzt dich lieber, als dich falsch zu beschuldigen." data-en="iOS does not report a running clock, only that a threshold was crossed. Blubb's minute figures are therefore lower bounds — it would rather underestimate you than accuse you wrongly.">iOS meldet keine laufende Uhr, sondern nur, dass eine Schwelle überschritten wurde. Blubbs Minutenangaben sind deshalb Untergrenzen — er unterschätzt dich lieber, als dich falsch zu beschuldigen.</p>
+      </li>
+      <li>
+        <h3 data-de="Keine Angst, keine Scham" data-en="No fear, no shame">Keine Angst, keine Scham</h3>
+        <p data-de="Blubb wird schnippisch, nicht moralisch. Keine Streak-Erpressung, keine Gesundheitsversprechen, keine Diagnosen. Es ist ein Fisch, dem es schlecht geht, und das reicht als Argument." data-en="Blubb gets snippy, not moralistic. No streak blackmail, no health claims, no diagnoses. It is a fish having a bad time, and that is argument enough.">Blubb wird schnippisch, nicht moralisch. Keine Streak-Erpressung, keine Gesundheitsversprechen, keine Diagnosen. Es ist ein Fisch, dem es schlecht geht, und das reicht als Argument.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="status" aria-labelledby="status-heading">
+    <h2 id="status-heading" data-de="Stand der Dinge" data-en="Where this stands">Stand der Dinge</h2>
+    <p data-de="Blubb ist in Entwicklung und noch nicht veröffentlicht. Was du oben siehst, ist der Vorschau-Prototyp der Darstellung, gerechnet mit derselben Formel wie die App. Es gibt keine Warteliste und kein Anmeldeformular — es gibt schlicht noch nichts zum Anmelden." data-en="Blubb is in development and not released. What you see above is the preview prototype of the visuals, running the same formula as the app. There is no waiting list and no signup form — there is simply nothing to sign up for yet.">Blubb ist in Entwicklung und noch nicht veröffentlicht. Was du oben siehst, ist der Vorschau-Prototyp der Darstellung, gerechnet mit derselben Formel wie die App. Es gibt keine Warteliste und kein Anmeldeformular — es gibt schlicht noch nichts zum Anmelden.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    <span data-de="Ein Projekt von" data-en="A project by">Ein Projekt von</span>
+    <a href="https://sommerlabs.de">sommerlabs.de</a>
+  </p>
+  <p class="footnote" data-de="Blubb ist nicht mit Apple verbunden. iOS, Safari und Screen Time sind Marken von Apple Inc." data-en="Blubb is not affiliated with Apple. iOS, Safari and Screen Time are trademarks of Apple Inc.">Blubb ist nicht mit Apple verbunden. iOS, Safari und Screen Time sind Marken von Apple Inc.</p>
+</footer>
+
+<script src="clarity.js"></script>
+<script src="aquarium.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
