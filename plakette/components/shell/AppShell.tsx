@@ -13,6 +13,7 @@ import { CaptureFab } from "./CaptureFab";
 import { StatusLine } from "./StatusLine";
 import { OnboardingGate } from "./OnboardingGate";
 import { CaptureProvider } from "@/components/capture/CaptureProvider";
+import { SyncRunner } from "./SyncRunner";
 import { purgeExpired } from "@/lib/collection/actions";
 
 /** Auf diesen Seiten führt der Rahmen nur ab — sie stehen für sich. */
@@ -46,6 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         )}
         <OnboardingGate />
+        {mounted ? <SyncRunner /> : null}
         </CaptureProvider>
       </SnackbarProvider>
     </ReferenceProvider>
