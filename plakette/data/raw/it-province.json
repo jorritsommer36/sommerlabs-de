@@ -1,0 +1,965 @@
+[
+  {
+    "sigla": "AG",
+    "provincia": "Agrigento",
+    "provinciaCodice": "084",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 446837,
+    "comuni": 43
+  },
+  {
+    "sigla": "AL",
+    "provincia": "Alessandria",
+    "provinciaCodice": "006",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 427229,
+    "comuni": 187
+  },
+  {
+    "sigla": "AN",
+    "provincia": "Ancona",
+    "provinciaCodice": "042",
+    "regione": "Marche",
+    "regioneCodice": "11",
+    "popolazione": 473865,
+    "comuni": 47
+  },
+  {
+    "sigla": "AO",
+    "provincia": "Valle d'Aosta/Vallée d'Aoste",
+    "provinciaCodice": "007",
+    "regione": "Valle d'Aosta/Vallée d'Aoste",
+    "regioneCodice": "02",
+    "popolazione": 126806,
+    "comuni": 74
+  },
+  {
+    "sigla": "AP",
+    "provincia": "Ascoli Piceno",
+    "provinciaCodice": "044",
+    "regione": "Marche",
+    "regioneCodice": "11",
+    "popolazione": 210407,
+    "comuni": 33
+  },
+  {
+    "sigla": "AQ",
+    "provincia": "L'Aquila",
+    "provinciaCodice": "066",
+    "regione": "Abruzzo",
+    "regioneCodice": "13",
+    "popolazione": 298343,
+    "comuni": 108
+  },
+  {
+    "sigla": "AR",
+    "provincia": "Arezzo",
+    "provinciaCodice": "051",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 343676,
+    "comuni": 36
+  },
+  {
+    "sigla": "AT",
+    "provincia": "Asti",
+    "provinciaCodice": "005",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 217573,
+    "comuni": 118
+  },
+  {
+    "sigla": "AV",
+    "provincia": "Avellino",
+    "provinciaCodice": "064",
+    "regione": "Campania",
+    "regioneCodice": "15",
+    "popolazione": 429157,
+    "comuni": 118
+  },
+  {
+    "sigla": "BA",
+    "provincia": "Bari",
+    "provinciaCodice": "072",
+    "regione": "Puglia",
+    "regioneCodice": "16",
+    "popolazione": 1247303,
+    "comuni": 41
+  },
+  {
+    "sigla": "BG",
+    "provincia": "Bergamo",
+    "provinciaCodice": "016",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 1088284,
+    "comuni": 243
+  },
+  {
+    "sigla": "BI",
+    "provincia": "Biella",
+    "provinciaCodice": "096",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 182192,
+    "comuni": 74
+  },
+  {
+    "sigla": "BL",
+    "provincia": "Belluno",
+    "provinciaCodice": "025",
+    "regione": "Veneto",
+    "regioneCodice": "05",
+    "popolazione": 208695,
+    "comuni": 61
+  },
+  {
+    "sigla": "BN",
+    "provincia": "Benevento",
+    "provinciaCodice": "062",
+    "regione": "Campania",
+    "regioneCodice": "15",
+    "popolazione": 284900,
+    "comuni": 78
+  },
+  {
+    "sigla": "BO",
+    "provincia": "Bologna",
+    "provinciaCodice": "037",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 976243,
+    "comuni": 55
+  },
+  {
+    "sigla": "BR",
+    "provincia": "Brindisi",
+    "provinciaCodice": "074",
+    "regione": "Puglia",
+    "regioneCodice": "16",
+    "popolazione": 400801,
+    "comuni": 20
+  },
+  {
+    "sigla": "BS",
+    "provincia": "Brescia",
+    "provinciaCodice": "017",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 1238044,
+    "comuni": 205
+  },
+  {
+    "sigla": "BT",
+    "provincia": "Barletta-Andria-Trani",
+    "provinciaCodice": "110",
+    "regione": "Puglia",
+    "regioneCodice": "16",
+    "popolazione": 391723,
+    "comuni": 10
+  },
+  {
+    "sigla": "BZ",
+    "provincia": "Bolzano/Bozen",
+    "provinciaCodice": "021",
+    "regione": "Trentino-Alto Adige/Südtirol",
+    "regioneCodice": "04",
+    "popolazione": 504643,
+    "comuni": 116
+  },
+  {
+    "sigla": "CA",
+    "provincia": "Cagliari",
+    "provinciaCodice": "092",
+    "regione": "Sardegna",
+    "regioneCodice": "20",
+    "popolazione": 420677,
+    "comuni": 17
+  },
+  {
+    "sigla": "CB",
+    "provincia": "Campobasso",
+    "provinciaCodice": "070",
+    "regione": "Molise",
+    "regioneCodice": "14",
+    "popolazione": 226419,
+    "comuni": 84
+  },
+  {
+    "sigla": "CE",
+    "provincia": "Caserta",
+    "provinciaCodice": "061",
+    "regione": "Campania",
+    "regioneCodice": "15",
+    "popolazione": 904921,
+    "comuni": 104
+  },
+  {
+    "sigla": "CH",
+    "provincia": "Chieti",
+    "provinciaCodice": "069",
+    "regione": "Abruzzo",
+    "regioneCodice": "13",
+    "popolazione": 387956,
+    "comuni": 104
+  },
+  {
+    "sigla": "CL",
+    "provincia": "Caltanissetta",
+    "provinciaCodice": "085",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 273099,
+    "comuni": 22
+  },
+  {
+    "sigla": "CN",
+    "provincia": "Cuneo",
+    "provinciaCodice": "004",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 586378,
+    "comuni": 247
+  },
+  {
+    "sigla": "CO",
+    "provincia": "Como",
+    "provinciaCodice": "013",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 586735,
+    "comuni": 148
+  },
+  {
+    "sigla": "CR",
+    "provincia": "Cremona",
+    "provinciaCodice": "019",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 357623,
+    "comuni": 113
+  },
+  {
+    "sigla": "CS",
+    "provincia": "Cosenza",
+    "provinciaCodice": "078",
+    "regione": "Calabria",
+    "regioneCodice": "18",
+    "popolazione": 714030,
+    "comuni": 150
+  },
+  {
+    "sigla": "CT",
+    "provincia": "Catania",
+    "provinciaCodice": "087",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 1078766,
+    "comuni": 58
+  },
+  {
+    "sigla": "CZ",
+    "provincia": "Catanzaro",
+    "provinciaCodice": "079",
+    "regione": "Calabria",
+    "regioneCodice": "18",
+    "popolazione": 359841,
+    "comuni": 80
+  },
+  {
+    "sigla": "EN",
+    "provincia": "Enna",
+    "provinciaCodice": "086",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 173451,
+    "comuni": 20
+  },
+  {
+    "sigla": "FC",
+    "provincia": "Forlì-Cesena",
+    "provinciaCodice": "040",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 390738,
+    "comuni": 30
+  },
+  {
+    "sigla": "FE",
+    "provincia": "Ferrara",
+    "provinciaCodice": "038",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 353481,
+    "comuni": 21
+  },
+  {
+    "sigla": "FG",
+    "provincia": "Foggia",
+    "provinciaCodice": "071",
+    "regione": "Puglia",
+    "regioneCodice": "16",
+    "popolazione": 626072,
+    "comuni": 61
+  },
+  {
+    "sigla": "FI",
+    "provincia": "Firenze",
+    "provinciaCodice": "048",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 973145,
+    "comuni": 41
+  },
+  {
+    "sigla": "FM",
+    "provincia": "Fermo",
+    "provinciaCodice": "109",
+    "regione": "Marche",
+    "regioneCodice": "11",
+    "popolazione": 174857,
+    "comuni": 40
+  },
+  {
+    "sigla": "FR",
+    "provincia": "Frosinone",
+    "provinciaCodice": "060",
+    "regione": "Lazio",
+    "regioneCodice": "12",
+    "popolazione": 492661,
+    "comuni": 91
+  },
+  {
+    "sigla": "GE",
+    "provincia": "Genova",
+    "provinciaCodice": "010",
+    "regione": "Liguria",
+    "regioneCodice": "07",
+    "popolazione": 855834,
+    "comuni": 67
+  },
+  {
+    "sigla": "GO",
+    "provincia": "Gorizia",
+    "provinciaCodice": "031",
+    "regione": "Friuli-Venezia Giulia",
+    "regioneCodice": "06",
+    "popolazione": 140143,
+    "comuni": 25
+  },
+  {
+    "sigla": "GR",
+    "provincia": "Grosseto",
+    "provinciaCodice": "053",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 220564,
+    "comuni": 28
+  },
+  {
+    "sigla": "IM",
+    "provincia": "Imperia",
+    "provinciaCodice": "008",
+    "regione": "Liguria",
+    "regioneCodice": "07",
+    "popolazione": 214502,
+    "comuni": 66
+  },
+  {
+    "sigla": "IS",
+    "provincia": "Isernia",
+    "provinciaCodice": "094",
+    "regione": "Molise",
+    "regioneCodice": "14",
+    "popolazione": 87241,
+    "comuni": 52
+  },
+  {
+    "sigla": "KR",
+    "provincia": "Crotone",
+    "provinciaCodice": "101",
+    "regione": "Calabria",
+    "regioneCodice": "18",
+    "popolazione": 170803,
+    "comuni": 27
+  },
+  {
+    "sigla": "LC",
+    "provincia": "Lecco",
+    "provinciaCodice": "097",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 334303,
+    "comuni": 84
+  },
+  {
+    "sigla": "LE",
+    "provincia": "Lecce",
+    "provinciaCodice": "075",
+    "regione": "Puglia",
+    "regioneCodice": "16",
+    "popolazione": 802018,
+    "comuni": 96
+  },
+  {
+    "sigla": "LI",
+    "provincia": "Livorno",
+    "provinciaCodice": "049",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 335247,
+    "comuni": 19
+  },
+  {
+    "sigla": "LO",
+    "provincia": "Lodi",
+    "provinciaCodice": "098",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 223755,
+    "comuni": 60
+  },
+  {
+    "sigla": "LT",
+    "provincia": "Latina",
+    "provinciaCodice": "059",
+    "regione": "Lazio",
+    "regioneCodice": "12",
+    "popolazione": 544732,
+    "comuni": 33
+  },
+  {
+    "sigla": "LU",
+    "provincia": "Lucca",
+    "provinciaCodice": "046",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 388327,
+    "comuni": 33
+  },
+  {
+    "sigla": "MB",
+    "provincia": "Monza e della Brianza",
+    "provinciaCodice": "108",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 840129,
+    "comuni": 55
+  },
+  {
+    "sigla": "MC",
+    "provincia": "Macerata",
+    "provinciaCodice": "043",
+    "regione": "Marche",
+    "regioneCodice": "11",
+    "popolazione": 319607,
+    "comuni": 55
+  },
+  {
+    "sigla": "ME",
+    "provincia": "Messina",
+    "provinciaCodice": "083",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 649824,
+    "comuni": 108
+  },
+  {
+    "sigla": "MI",
+    "provincia": "Milano",
+    "provinciaCodice": "015",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 3038420,
+    "comuni": 133
+  },
+  {
+    "sigla": "MN",
+    "provincia": "Mantova",
+    "provinciaCodice": "020",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 408336,
+    "comuni": 64
+  },
+  {
+    "sigla": "MO",
+    "provincia": "Modena",
+    "provinciaCodice": "036",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 685777,
+    "comuni": 47
+  },
+  {
+    "sigla": "MS",
+    "provincia": "Massa-Carrara",
+    "provinciaCodice": "045",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 199650,
+    "comuni": 17
+  },
+  {
+    "sigla": "MT",
+    "provincia": "Matera",
+    "provinciaCodice": "077",
+    "regione": "Basilicata",
+    "regioneCodice": "17",
+    "popolazione": 200101,
+    "comuni": 31
+  },
+  {
+    "sigla": "NA",
+    "provincia": "Napoli",
+    "provinciaCodice": "063",
+    "regione": "Campania",
+    "regioneCodice": "15",
+    "popolazione": 3054956,
+    "comuni": 92
+  },
+  {
+    "sigla": "NO",
+    "provincia": "Novara",
+    "provinciaCodice": "003",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 365559,
+    "comuni": 87
+  },
+  {
+    "sigla": "NU",
+    "provincia": "Nuoro",
+    "provinciaCodice": "091",
+    "regione": "Sardegna",
+    "regioneCodice": "20",
+    "popolazione": 215165,
+    "comuni": 74
+  },
+  {
+    "sigla": "OR",
+    "provincia": "Oristano",
+    "provinciaCodice": "095",
+    "regione": "Sardegna",
+    "regioneCodice": "20",
+    "popolazione": 163031,
+    "comuni": 87
+  },
+  {
+    "sigla": "PA",
+    "provincia": "Palermo",
+    "provinciaCodice": "082",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 1243585,
+    "comuni": 82
+  },
+  {
+    "sigla": "PC",
+    "provincia": "Piacenza",
+    "provinciaCodice": "033",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 284616,
+    "comuni": 46
+  },
+  {
+    "sigla": "PD",
+    "provincia": "Padova",
+    "provinciaCodice": "028",
+    "regione": "Veneto",
+    "regioneCodice": "05",
+    "popolazione": 921361,
+    "comuni": 102
+  },
+  {
+    "sigla": "PE",
+    "provincia": "Pescara",
+    "provinciaCodice": "068",
+    "regione": "Abruzzo",
+    "regioneCodice": "13",
+    "popolazione": 314661,
+    "comuni": 46
+  },
+  {
+    "sigla": "PG",
+    "provincia": "Perugia",
+    "provinciaCodice": "054",
+    "regione": "Umbria",
+    "regioneCodice": "10",
+    "popolazione": 655844,
+    "comuni": 59
+  },
+  {
+    "sigla": "PI",
+    "provincia": "Pisa",
+    "provinciaCodice": "050",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 411190,
+    "comuni": 37
+  },
+  {
+    "sigla": "PN",
+    "provincia": "Pordenone",
+    "provinciaCodice": "093",
+    "regione": "Friuli-Venezia Giulia",
+    "regioneCodice": "06",
+    "popolazione": 310811,
+    "comuni": 50
+  },
+  {
+    "sigla": "PO",
+    "provincia": "Prato",
+    "provinciaCodice": "100",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 245916,
+    "comuni": 7
+  },
+  {
+    "sigla": "PR",
+    "provincia": "Parma",
+    "provinciaCodice": "034",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 427434,
+    "comuni": 44
+  },
+  {
+    "sigla": "PT",
+    "provincia": "Pistoia",
+    "provinciaCodice": "047",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 287866,
+    "comuni": 20
+  },
+  {
+    "sigla": "PU",
+    "provincia": "Pesaro e Urbino",
+    "provinciaCodice": "041",
+    "regione": "Marche",
+    "regioneCodice": "11",
+    "popolazione": 362583,
+    "comuni": 53
+  },
+  {
+    "sigla": "PV",
+    "provincia": "Pavia",
+    "provinciaCodice": "018",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 535822,
+    "comuni": 186
+  },
+  {
+    "sigla": "PZ",
+    "provincia": "Potenza",
+    "provinciaCodice": "076",
+    "regione": "Basilicata",
+    "regioneCodice": "17",
+    "popolazione": 377935,
+    "comuni": 100
+  },
+  {
+    "sigla": "RA",
+    "provincia": "Ravenna",
+    "provinciaCodice": "039",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 384761,
+    "comuni": 18
+  },
+  {
+    "sigla": "RC",
+    "provincia": "Reggio Calabria",
+    "provinciaCodice": "080",
+    "regione": "Calabria",
+    "regioneCodice": "18",
+    "popolazione": 550967,
+    "comuni": 97
+  },
+  {
+    "sigla": "RE",
+    "provincia": "Reggio nell'Emilia",
+    "provinciaCodice": "035",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 517316,
+    "comuni": 42
+  },
+  {
+    "sigla": "RG",
+    "provincia": "Ragusa",
+    "provinciaCodice": "088",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 307492,
+    "comuni": 12
+  },
+  {
+    "sigla": "RI",
+    "provincia": "Rieti",
+    "provinciaCodice": "057",
+    "regione": "Lazio",
+    "regioneCodice": "12",
+    "popolazione": 155164,
+    "comuni": 73
+  },
+  {
+    "sigla": "RM",
+    "provincia": "Roma",
+    "provinciaCodice": "058",
+    "regione": "Lazio",
+    "regioneCodice": "12",
+    "popolazione": 3997465,
+    "comuni": 121
+  },
+  {
+    "sigla": "RN",
+    "provincia": "Rimini",
+    "provinciaCodice": "099",
+    "regione": "Emilia-Romagna",
+    "regioneCodice": "08",
+    "popolazione": 321769,
+    "comuni": 25
+  },
+  {
+    "sigla": "RO",
+    "provincia": "Rovigo",
+    "provinciaCodice": "029",
+    "regione": "Veneto",
+    "regioneCodice": "05",
+    "popolazione": 242349,
+    "comuni": 50
+  },
+  {
+    "sigla": "SA",
+    "provincia": "Salerno",
+    "provinciaCodice": "065",
+    "regione": "Campania",
+    "regioneCodice": "15",
+    "popolazione": 1092876,
+    "comuni": 158
+  },
+  {
+    "sigla": "SI",
+    "provincia": "Siena",
+    "provinciaCodice": "052",
+    "regione": "Toscana",
+    "regioneCodice": "09",
+    "popolazione": 266621,
+    "comuni": 35
+  },
+  {
+    "sigla": "SO",
+    "provincia": "Sondrio",
+    "provinciaCodice": "014",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 180814,
+    "comuni": 77
+  },
+  {
+    "sigla": "SP",
+    "provincia": "La Spezia",
+    "provinciaCodice": "011",
+    "regione": "Liguria",
+    "regioneCodice": "07",
+    "popolazione": 219330,
+    "comuni": 32
+  },
+  {
+    "sigla": "SR",
+    "provincia": "Siracusa",
+    "provinciaCodice": "089",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 399933,
+    "comuni": 21
+  },
+  {
+    "sigla": "SS",
+    "provincia": "Sassari",
+    "provinciaCodice": "090",
+    "regione": "Sardegna",
+    "regioneCodice": "20",
+    "popolazione": 478544,
+    "comuni": 92
+  },
+  {
+    "sigla": "SU",
+    "provincia": "Sud Sardegna",
+    "provinciaCodice": "111",
+    "regione": "Sardegna",
+    "regioneCodice": "20",
+    "popolazione": 361945,
+    "comuni": 107
+  },
+  {
+    "sigla": "SV",
+    "provincia": "Savona",
+    "provinciaCodice": "009",
+    "regione": "Liguria",
+    "regioneCodice": "07",
+    "popolazione": 281028,
+    "comuni": 69
+  },
+  {
+    "sigla": "TA",
+    "provincia": "Taranto",
+    "provinciaCodice": "073",
+    "regione": "Puglia",
+    "regioneCodice": "16",
+    "popolazione": 584649,
+    "comuni": 29
+  },
+  {
+    "sigla": "TE",
+    "provincia": "Teramo",
+    "provinciaCodice": "067",
+    "regione": "Abruzzo",
+    "regioneCodice": "13",
+    "popolazione": 306349,
+    "comuni": 47
+  },
+  {
+    "sigla": "TN",
+    "provincia": "Trento",
+    "provinciaCodice": "022",
+    "regione": "Trentino-Alto Adige/Südtirol",
+    "regioneCodice": "04",
+    "popolazione": 524832,
+    "comuni": 166
+  },
+  {
+    "sigla": "TO",
+    "provincia": "Torino",
+    "provinciaCodice": "001",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 2247780,
+    "comuni": 312
+  },
+  {
+    "sigla": "TP",
+    "provincia": "Trapani",
+    "provinciaCodice": "081",
+    "regione": "Sicilia",
+    "regioneCodice": "19",
+    "popolazione": 429917,
+    "comuni": 24
+  },
+  {
+    "sigla": "TR",
+    "provincia": "Terni",
+    "provinciaCodice": "055",
+    "regione": "Umbria",
+    "regioneCodice": "10",
+    "popolazione": 228424,
+    "comuni": 33
+  },
+  {
+    "sigla": "TS",
+    "provincia": "Trieste",
+    "provinciaCodice": "032",
+    "regione": "Friuli-Venezia Giulia",
+    "regioneCodice": "06",
+    "popolazione": 232601,
+    "comuni": 6
+  },
+  {
+    "sigla": "TV",
+    "provincia": "Treviso",
+    "provinciaCodice": "026",
+    "regione": "Veneto",
+    "regioneCodice": "05",
+    "popolazione": 876790,
+    "comuni": 94
+  },
+  {
+    "sigla": "UD",
+    "provincia": "Udine",
+    "provinciaCodice": "030",
+    "regione": "Friuli-Venezia Giulia",
+    "regioneCodice": "06",
+    "popolazione": 536736,
+    "comuni": 134
+  },
+  {
+    "sigla": "VA",
+    "provincia": "Varese",
+    "provinciaCodice": "012",
+    "regione": "Lombardia",
+    "regioneCodice": "03",
+    "popolazione": 871886,
+    "comuni": 138
+  },
+  {
+    "sigla": "VB",
+    "provincia": "Verbano-Cusio-Ossola",
+    "provinciaCodice": "103",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 160264,
+    "comuni": 74
+  },
+  {
+    "sigla": "VC",
+    "provincia": "Vercelli",
+    "provinciaCodice": "002",
+    "regione": "Piemonte",
+    "regioneCodice": "01",
+    "popolazione": 176941,
+    "comuni": 82
+  },
+  {
+    "sigla": "VE",
+    "provincia": "Venezia",
+    "provinciaCodice": "027",
+    "regione": "Veneto",
+    "regioneCodice": "05",
+    "popolazione": 846962,
+    "comuni": 44
+  },
+  {
+    "sigla": "VI",
+    "provincia": "Vicenza",
+    "provinciaCodice": "024",
+    "regione": "Veneto",
+    "regioneCodice": "05",
+    "popolazione": 859205,
+    "comuni": 114
+  },
+  {
+    "sigla": "VR",
+    "provincia": "Verona",
+    "provinciaCodice": "023",
+    "regione": "Veneto",
+    "regioneCodice": "05",
+    "popolazione": 900542,
+    "comuni": 98
+  },
+  {
+    "sigla": "VT",
+    "provincia": "Viterbo",
+    "provinciaCodice": "056",
+    "regione": "Lazio",
+    "regioneCodice": "12",
+    "popolazione": 312864,
+    "comuni": 60
+  },
+  {
+    "sigla": "VV",
+    "provincia": "Vibo Valentia",
+    "provinciaCodice": "102",
+    "regione": "Calabria",
+    "regioneCodice": "18",
+    "popolazione": 163409,
+    "comuni": 50
+  }
+]

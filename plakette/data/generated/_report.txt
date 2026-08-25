@@ -1,0 +1,49 @@
+PLAKETTE — Seed-Report
+========================================================================
+
+DE — Deutschland
+------------------------------------------------------------------------
+  Unterscheidungszeichen : 697
+  Regionen               : 16
+  Sonderkennzeichen      : 34 in 4 Kategorien
+  Punktgrundlage         : population
+  Leere Felder           : derivation=697  vehicleCount=697  centroid=697  areaKm2=9  population=9  notes=697
+  Punkteverteilung       : 1P:1  2P:1  3P:3  4P:7  5P:49  6P:174  7P:235  8P:166  9P:47  10P:14
+  Offen:
+    · vehicleCount (697): KBA-Statistik FZ 1 (Bestand nach Zulassungsbezirken) ist aus dieser Umgebung nicht maschinell abrufbar. Der Punktwert nutzt ersatzweise die amtliche Einwohnerzahl; der Fahrzeugbestand bleibt null.
+    · status (697): Die Quelle unterscheidet nicht zwischen aktiven, auslaufenden und wiedereingeführten Unterscheidungszeichen. Alle Bezirkszeichen tragen daher active. Die Abgrenzung liefert erst das KBA-Faltblatt „Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland“.
+    · derivation (697): Für die Herkunft der Kürzel liegt keine belegte maschinenlesbare Quelle vor.
+    · centroid (697): Kreisgeometrien (BKG VG250) sind aus dieser Umgebung nicht abrufbar. Die Karte arbeitet auf Bundeslandebene.
+    · population/areaKm2 (9): Für Zeichen, die unterhalb der Kreisebene aufgelöst wurden, liefert die Kreistabelle keine Werte.
+
+AT — Österreich  [Quelle offen]
+------------------------------------------------------------------------
+  Unterscheidungszeichen : 0
+  Regionen               : 0
+  Sonderkennzeichen      : 0 in 0 Kategorien
+  Punktgrundlage         : uniform
+  Offen:
+    · codes (0): Für die österreichischen Bezirks- und Statutarstadt-Kennzeichen liegt in dieser Umgebung keine belegte, maschinell verwertbare Quelle vor. Die Kennzeichen sind nach § 48 Abs. 3 KFG 1967 behördlich zugewiesen und nicht als Anlage im Rechtsbestand abgedruckt; die Verzeichnisse des BMI und von data.gv.at sind nicht erreichbar. Es wird nichts geraten — siehe DATA_SOURCES.md, Abschnitt Österreich.
+
+IT — Italien
+------------------------------------------------------------------------
+  Unterscheidungszeichen : 107
+  Regionen               : 20
+  Sonderkennzeichen      : 0 in 0 Kategorien
+  Punktgrundlage         : population
+  Leere Felder           : derivation=107  vehicleCount=107  centroid=107  areaKm2=107  population=0  notes=107
+  Punkteverteilung       : 1P:1  2P:3  4P:10  5P:13  6P:27  7P:25  8P:21  9P:6  10P:1
+  Offen:
+    · vehicleCount (107): ACI „parco veicolare“ je Provinz ist aus dieser Umgebung nicht abrufbar. Der Punktwert nutzt die Einwohnerzahl.
+    · status: historic (0): Die aufgelösten sardischen Provinzen (Sigle CI, OG, OT, VS) und weitere nicht mehr vergebene Kürzel sind in der aktuellen ISTAT-Liste nicht enthalten. Für ihre Aufnahme fehlt eine belegte Quelle; Appendice XI zum Regolamento di esecuzione (D.P.R. 495/1992) wäre die Primärquelle.
+    · specialSets (0): Sonderkennzeichen (CC, EI, VF, CRI u. a.) nur mit belegter Quelle. Für Italien liegt keine vor.
+    · centroid/areaKm2 (107): Keine belegte Geometriequelle für Provinzen verfügbar.
+
+Kartengeometrien
+------------------------------------------------------------------------
+  Kartenflächen DE: 16
+  Kartenflächen AT: 9
+  Kartenflächen IT: 20
+
+========================================================================
+Validierung bestanden. Bundles unter data/generated/.

@@ -1,0 +1,26 @@
+{
+  "german-license-plate-prefixes": {
+    "version": "2.18.0",
+    "published": "2021-04-10T16:36:35.541Z",
+    "license": "CC-BY-3.0",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "landkreise-deutschland": {
+    "version": "3.0.0",
+    "published": "2020-04-07T23:39:51.800Z",
+    "license": "CC-BY-4.0",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "gemeindeverzeichnis": {
+    "version": "0.1.0",
+    "published": "2017-11-03T12:19:53.904Z",
+    "license": "MIT",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "comuni-json": {
+    "version": "1.0.0",
+    "published": "2020-04-02T11:22:05.481Z",
+    "license": "MIT",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

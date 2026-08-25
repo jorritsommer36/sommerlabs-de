@@ -1,0 +1,74 @@
+{
+  "_comment": "Aus der Primärquelle transkribiert: Anlage 2 FZV (Unterscheidungszeichen des Bundes, der Länder, des Diplomatischen Corps) sowie §§ 9 bis 11 und 41, 42, 45 FZV (Kennzeichenarten). Kein Eintrag stammt aus zweiter Hand.",
+  "source": "Verordnung über die Zulassung von Fahrzeugen zum Straßenverkehr (Fahrzeug-Zulassungsverordnung – FZV), BGBl. 2023 I Nr. 199",
+  "sourceUrl": "https://www.gesetze-im-internet.de/fzv_2023/",
+  "sourceDate": "2023-07-20",
+  "sets": [
+    {
+      "id": "de-bund",
+      "label": "Bundesbehörden",
+      "kind": "authority",
+      "legalBasis": "§ 9 Abs. 1 Satz 6 FZV i. V. m. Anlage 2 Nr. 1 FZV (Fundstelle: BGBl. 2023 I Nr. 199, S. 68–69)",
+      "codes": [
+        { "code": "BD", "authority": "Dienstfahrzeuge des Bundestages, des Bundesrates, des Bundespräsidialamtes, der Bundesregierung, der Bundesministerien, der Bundesfinanzverwaltung, des Bundesverfassungsgerichts und des Bundeskriminalamtes", "status": "active" },
+        { "code": "BG", "authority": "Dienstfahrzeuge der Bundespolizei", "status": "expiring", "notes": "Anlage 2 FZV: „noch gültig, wird nicht mehr zugeteilt“" },
+        { "code": "BP", "authority": "Dienstfahrzeuge der Bundespolizei", "status": "active" },
+        { "code": "BW", "authority": "Bundes-Wasserstraßen- und Schifffahrtsverwaltung (Generaldirektion Wasserstraßen und Schifffahrt)", "status": "active" },
+        { "code": "THW", "authority": "Dienstfahrzeuge der Bundesanstalt Technisches Hilfswerk", "status": "active" },
+        { "code": "Y", "authority": "Dienstfahrzeuge der Bundeswehr", "status": "active" },
+        { "code": "X", "authority": "Dienstfahrzeuge der auf Grund des Nordatlantikvertrages errichteten internationalen militärischen Hauptquartiere mit regelmäßigem Standort in der Bundesrepublik Deutschland", "status": "active" }
+      ]
+    },
+    {
+      "id": "de-laender",
+      "label": "Landesbehörden",
+      "kind": "authority",
+      "legalBasis": "§ 9 Abs. 1 Satz 6 FZV i. V. m. Anlage 2 Nr. 2 FZV (Fundstelle: BGBl. 2023 I Nr. 199, S. 68–69)",
+      "codes": [
+        { "code": "B", "authority": "Berlin – Senat und Abgeordnetenhaus", "status": "active" },
+        { "code": "BBL", "authority": "Brandenburg – Landesregierung, Landtag und Polizei", "status": "active" },
+        { "code": "BWL", "authority": "Baden-Württemberg – Landesregierung, Landtag und Polizei", "status": "active" },
+        { "code": "BYL", "authority": "Bayern – Landesregierung und Landtag", "status": "active" },
+        { "code": "HB", "authority": "Freie Hansestadt Bremen – Senat und Bürgerschaft", "status": "active" },
+        { "code": "HEL", "authority": "Hessen – Landesregierung und Landtag", "status": "active" },
+        { "code": "HH", "authority": "Freie und Hansestadt Hamburg – Senat und Bürgerschaft", "status": "active" },
+        { "code": "LSA", "authority": "Sachsen-Anhalt – Landesregierung, Landtag und Polizei", "status": "active" },
+        { "code": "LSN", "authority": "Sachsen – Landesregierung und Landtag", "status": "active" },
+        { "code": "MVL", "authority": "Mecklenburg-Vorpommern – Landesregierung (einschließlich Landespolizei) und Landtag", "status": "active" },
+        { "code": "NL", "authority": "Niedersachsen – Landesregierung und Landtag", "status": "active" },
+        { "code": "NRW", "authority": "Nordrhein-Westfalen – Landesregierung, Landtag und Polizei", "status": "active" },
+        { "code": "RPL", "authority": "Rheinland-Pfalz – Landesregierung, Landtag und Polizei", "status": "active" },
+        { "code": "SAL", "authority": "Saarland – Landesregierung, Landtag und Polizei", "status": "active" },
+        { "code": "SH", "authority": "Schleswig-Holstein – Landesregierung, Landtag und Polizei", "status": "active" },
+        { "code": "THL", "authority": "Thüringen – Landesregierung und Landtag", "status": "active" }
+      ]
+    },
+    {
+      "id": "de-diplomatisch",
+      "label": "Diplomatisches Corps",
+      "kind": "authority",
+      "legalBasis": "§ 9 Abs. 1 Satz 6 FZV i. V. m. Anlage 2 Nr. 3 und Nr. 4 FZV (Fundstelle: BGBl. 2023 I Nr. 199, S. 68–69)",
+      "codes": [
+        { "code": "0", "authority": "Diplomatische Vertretungen oder internationale Organisationen, je nach Status der bevorrechtigten Person", "status": "active" },
+        { "code": "BN", "authority": "Diplomatische Vertretungen oder internationale Organisationen (Zulassungsbehörde Bonn)", "status": "active" },
+        { "code": "1-1", "authority": "Dienstkraftwagen des Präsidenten des Deutschen Bundestages", "status": "active", "notes": "Anlage 2 Nr. 4 FZV" }
+      ]
+    },
+    {
+      "id": "de-kennzeichenarten",
+      "label": "Kennzeichenarten",
+      "kind": "type",
+      "legalBasis": "§§ 9 Abs. 2, 10, 11, 41, 42 und 45 FZV",
+      "codes": [
+        { "code": "H", "authority": "Oldtimerkennzeichen – Kennbuchstabe „H“ als amtlicher Zusatz hinter der Erkennungsnummer", "status": "active", "notes": "§ 10 Abs. 1 FZV" },
+        { "code": "E", "authority": "Kennzeichen für elektrisch betriebene Fahrzeuge – Kennbuchstabe „E“ als amtlicher Zusatz", "status": "active", "notes": "§ 11 Abs. 2 FZV" },
+        { "code": "SAISON", "authority": "Saisonkennzeichen – Betriebszeitraum als amtlicher Zusatz hinter der Erkennungsnummer", "status": "active", "notes": "§ 10 Abs. 3 FZV" },
+        { "code": "GRUEN", "authority": "Grünes Kennzeichen – grüne Beschriftung auf weißem Grund bei Kraftfahrzeugsteuerbefreiung", "status": "active", "notes": "§ 10 Abs. 2 FZV" },
+        { "code": "WECHSEL", "authority": "Wechselkennzeichen – gemeinsamer Kennzeichenteil und fahrzeugbezogener Teil für zwei Fahrzeuge", "status": "active", "notes": "§ 9 Abs. 2 FZV" },
+        { "code": "ROT", "authority": "Rotes Kennzeichen – rote Beschriftung auf weißem, rot gerandetem Grund für Prüfungs-, Probe- und Überführungsfahrten", "status": "active", "notes": "§ 41 FZV" },
+        { "code": "KURZZEIT", "authority": "Kurzzeitkennzeichen für Probe- und Überführungsfahrten", "status": "active", "notes": "§ 42 FZV" },
+        { "code": "AUSFUHR", "authority": "Ausfuhrkennzeichen für Fahrten zur dauerhaften Verbringung eines Fahrzeuges ins Ausland", "status": "active", "notes": "§ 45 FZV" }
+      ]
+    }
+  ]
+}
