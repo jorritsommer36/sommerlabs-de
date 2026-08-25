@@ -1,0 +1,138 @@
+[
+  {
+    "country": "DE",
+    "label": "Deutschland",
+    "dataPending": false,
+    "codeCount": 697,
+    "regionCount": 16,
+    "specialCount": 34,
+    "pointsBasis": "population",
+    "sources": [
+      {
+        "id": "de-prefixes",
+        "title": "Kfz-Kennzeichen Deutschland (Unterscheidungszeichen und Zulassungsbezirke)",
+        "publisher": "Senatsverwaltung für Wirtschaft, Technologie und Forschung Berlin (Open Data Berlin)",
+        "license": "CC-BY-3.0",
+        "url": "https://www.npmjs.com/package/german-license-plate-prefixes",
+        "sourceDate": "2021-04-10",
+        "note": "Lizenzangabe im Paket widersprüchlich: package.json nennt CC-BY-3.0, die beigelegte Lizenzdatei CC BY-NC 3.0. Vor Veröffentlichung klären — siehe DATA_SOURCES.md."
+      },
+      {
+        "id": "de-districts",
+        "title": "Kreisfreie Städte und Landkreise nach Fläche, Bevölkerung und Bevölkerungsdichte",
+        "publisher": "Statistisches Bundesamt (Destatis)",
+        "license": "CC-BY-4.0",
+        "url": "https://www.npmjs.com/package/landkreise-deutschland",
+        "sourceDate": "2020-04-07",
+        "note": "Gebietsstand 31.12.2018."
+      },
+      {
+        "id": "de-gv",
+        "title": "Gemeindeverzeichnis (GV100)",
+        "publisher": "Statistisches Bundesamt (Destatis)",
+        "license": "MIT",
+        "url": "https://www.npmjs.com/package/gemeindeverzeichnis",
+        "sourceDate": "2017-11-03",
+        "note": "Auflösung von Unterscheidungszeichen unterhalb der Kreisebene."
+      },
+      {
+        "id": "de-fzv",
+        "title": "Fahrzeug-Zulassungsverordnung (FZV), Anlage 2 sowie §§ 9 bis 11, 41, 42, 45",
+        "publisher": "Bundesministerium der Justiz — gesetze-im-internet.de",
+        "license": "Amtliches Werk, § 5 UrhG",
+        "url": "https://www.gesetze-im-internet.de/fzv_2023/",
+        "sourceDate": "2023-07-20",
+        "note": "Rechtsgrundlage der Sonderkennzeichen und Kennzeichenarten."
+      }
+    ],
+    "openItems": [
+      {
+        "field": "vehicleCount",
+        "reason": "KBA-Statistik FZ 1 (Bestand nach Zulassungsbezirken) ist aus dieser Umgebung nicht maschinell abrufbar. Der Punktwert nutzt ersatzweise die amtliche Einwohnerzahl; der Fahrzeugbestand bleibt null.",
+        "affected": 697
+      },
+      {
+        "field": "status",
+        "reason": "Die Quelle unterscheidet nicht zwischen aktiven, auslaufenden und wiedereingeführten Unterscheidungszeichen. Alle Bezirkszeichen tragen daher active. Die Abgrenzung liefert erst das KBA-Faltblatt „Kfz-Kennzeichen und auslaufende Kennzeichen in Deutschland“.",
+        "affected": 697
+      },
+      {
+        "field": "derivation",
+        "reason": "Für die Herkunft der Kürzel liegt keine belegte maschinenlesbare Quelle vor.",
+        "affected": 697
+      },
+      {
+        "field": "centroid",
+        "reason": "Kreisgeometrien (BKG VG250) sind aus dieser Umgebung nicht abrufbar. Die Karte arbeitet auf Bundeslandebene.",
+        "affected": 697
+      },
+      {
+        "field": "population/areaKm2",
+        "reason": "Für Zeichen, die unterhalb der Kreisebene aufgelöst wurden, liefert die Kreistabelle keine Werte.",
+        "affected": 9
+      }
+    ],
+    "generatedAt": "2026-08-25T20:35:36.835Z"
+  },
+  {
+    "country": "AT",
+    "label": "Österreich",
+    "dataPending": true,
+    "codeCount": 0,
+    "regionCount": 0,
+    "specialCount": 0,
+    "pointsBasis": "uniform",
+    "sources": [],
+    "openItems": [
+      {
+        "field": "codes",
+        "reason": "Für die österreichischen Bezirks- und Statutarstadt-Kennzeichen liegt in dieser Umgebung keine belegte, maschinell verwertbare Quelle vor. Die Kennzeichen sind nach § 48 Abs. 3 KFG 1967 behördlich zugewiesen und nicht als Anlage im Rechtsbestand abgedruckt; die Verzeichnisse des BMI und von data.gv.at sind nicht erreichbar. Es wird nichts geraten — siehe DATA_SOURCES.md, Abschnitt Österreich.",
+        "affected": 0
+      }
+    ],
+    "generatedAt": "2026-08-25T20:35:36.835Z"
+  },
+  {
+    "country": "IT",
+    "label": "Italien",
+    "dataPending": false,
+    "codeCount": 107,
+    "regionCount": 20,
+    "specialCount": 0,
+    "pointsBasis": "population",
+    "sources": [
+      {
+        "id": "it-istat",
+        "title": "Elenco dei comuni italiani (Provinz, Sigla automobilistica, Regione, Bevölkerung)",
+        "publisher": "ISTAT, aufbereitet als npm-Paket comuni-json",
+        "license": "MIT",
+        "url": "https://www.npmjs.com/package/comuni-json",
+        "sourceDate": "2020-04-02",
+        "note": "Auf Provinzebene aggregiert. Enthält die 107 aktuellen Provinzen bzw. Città metropolitane."
+      }
+    ],
+    "openItems": [
+      {
+        "field": "vehicleCount",
+        "reason": "ACI „parco veicolare“ je Provinz ist aus dieser Umgebung nicht abrufbar. Der Punktwert nutzt die Einwohnerzahl.",
+        "affected": 107
+      },
+      {
+        "field": "status: historic",
+        "reason": "Die aufgelösten sardischen Provinzen (Sigle CI, OG, OT, VS) und weitere nicht mehr vergebene Kürzel sind in der aktuellen ISTAT-Liste nicht enthalten. Für ihre Aufnahme fehlt eine belegte Quelle; Appendice XI zum Regolamento di esecuzione (D.P.R. 495/1992) wäre die Primärquelle.",
+        "affected": 0
+      },
+      {
+        "field": "specialSets",
+        "reason": "Sonderkennzeichen (CC, EI, VF, CRI u. a.) nur mit belegter Quelle. Für Italien liegt keine vor.",
+        "affected": 0
+      },
+      {
+        "field": "centroid/areaKm2",
+        "reason": "Keine belegte Geometriequelle für Provinzen verfügbar.",
+        "affected": 107
+      }
+    ],
+    "generatedAt": "2026-08-25T20:35:36.836Z"
+  }
+]

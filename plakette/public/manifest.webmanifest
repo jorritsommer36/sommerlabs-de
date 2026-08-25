@@ -1,0 +1,29 @@
+{
+  "name": "PLAKETTE — Kennzeichen sammeln",
+  "short_name": "PLAKETTE",
+  "description": "Sammle Kfz-Unterscheidungszeichen aus Deutschland, Österreich und Italien. Offline nutzbar, ohne Konto, ohne Tracking.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBFAF7",
+  "theme_color": "#003399",
+  "lang": "de",
+  "dir": "ltr",
+  "categories": ["games", "travel", "education"],
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Schnellerfassung",
+      "short_name": "Erfassen",
+      "description": "Direkt im Eingabefeld starten",
+      "url": "/erfassen"
+    }
+  ]
+}

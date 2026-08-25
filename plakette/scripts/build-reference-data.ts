@@ -26,6 +26,9 @@ import { buildScale, pointsFor } from "../lib/scoring/points";
 const ROOT = process.cwd();
 const RAW = join(ROOT, "data", "raw");
 const OUT = join(ROOT, "data", "generated");
+/** Die Bundles werden zusätzlich als statische Assets ausgeliefert: der Client
+ *  lädt sie einmalig, legt sie in IndexedDB ab und arbeitet danach offline. */
+const PUBLIC = join(ROOT, "public", "data");
 
 const ags = (v: string | number): string => String(v).padStart(5, "0");
 
@@ -637,7 +640,9 @@ function buildGeometry() {
         d: l.path,
       })),
     };
-    writeFileSync(join(OUT, `geo-${p.country}.json`), JSON.stringify(out));
+    const json = JSON.stringify(out);
+    writeFileSync(join(OUT, `geo-${p.country}.json`), json);
+    writeFileSync(join(PUBLIC, `geo-${p.country}.json`), json);
     log(`  Kartenflächen ${p.country.toUpperCase()}: ${out.areas.length}`);
   }
 }
@@ -649,6 +654,7 @@ function main() {
   }
   const prov = read<Provenance>("_provenance.json");
   mkdirSync(OUT, { recursive: true });
+  mkdirSync(PUBLIC, { recursive: true });
 
   const bundles: CountryBundle[] = [buildGermany(prov), buildAustria(), buildItaly(prov)];
   const allErrors: string[] = [];
@@ -689,7 +695,9 @@ function main() {
       for (const e of errors) log(`    ✗ ${e}`);
     }
 
-    writeFileSync(join(OUT, `${bundle.country.toLowerCase()}.json`), JSON.stringify(bundle));
+    const json = JSON.stringify(bundle);
+    writeFileSync(join(OUT, `${bundle.country.toLowerCase()}.json`), json);
+    writeFileSync(join(PUBLIC, `${bundle.country.toLowerCase()}.json`), json);
   }
 
   log("");
@@ -709,7 +717,9 @@ function main() {
     openItems: b.openItems,
     generatedAt: b.generatedAt,
   }));
-  writeFileSync(join(OUT, "index.json"), JSON.stringify(index, null, 2) + "\n");
+  const indexJson = JSON.stringify(index, null, 2) + "\n";
+  writeFileSync(join(OUT, "index.json"), indexJson);
+  writeFileSync(join(PUBLIC, "index.json"), indexJson);
 
   log("");
   log("=".repeat(72));
