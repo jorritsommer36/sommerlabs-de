@@ -4,6 +4,9 @@
   "private": true,
   "description": "PLAKETTE — Kennzeichen-Sammel-PWA für Deutschland, Österreich und Italien",
   "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

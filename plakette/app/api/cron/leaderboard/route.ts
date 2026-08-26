@@ -17,8 +17,11 @@ export async function GET(request: Request) {
   if (secret && provided !== secret) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
+  // Ohne Datenbank gibt es nichts zu aggregieren. Das ist kein Fehler,
+  // sondern der Normalfall der geschlossenen Beta — ein täglicher 503 stünde
+  // sonst als roter Eintrag im Vercel-Protokoll und sähe nach Defekt aus.
   if (!isConfigured()) {
-    return NextResponse.json({ error: "server_not_configured" }, { status: 503 });
+    return NextResponse.json({ skipped: "kein Server eingerichtet" });
   }
 
   const week = weekStart();

@@ -110,7 +110,60 @@ Zum Teilen mit den Beta-Testern reicht der Link oben. Am iPhone: Link öffnen,
 über das Teilen-Symbol „Zum Home-Bildschirm“ wählen — danach bleibt der Zugang
 erhalten.
 
-## Deployment
+## Einrichten am Handy (ohne Rechner)
+
+Der komplette Weg läuft im Browser. Rechne mit zehn Minuten.
+
+**Voraussetzung:** Der Branch mit PLAKETTE muss der Standard-Branch des
+Repositories sein, denn Vercel nimmt beim Import genau den. Also entweder den
+Branch nach `main` mergen (auf github.com im mobilen Browser: Pull requests →
+New → merge) oder in Vercel später unter *Settings → Git → Production Branch*
+umstellen.
+
+**1. Projekt anlegen**
+
+- `vercel.com` öffnen, mit GitHub anmelden.
+- *Add New…* → *Project* → Repository `sommerlabs-de` importieren.
+
+**2. Die eine Einstellung, die man nicht vergessen darf**
+
+- *Root Directory* auf **`plakette`** setzen. Die Wurzel des Repositories
+  liefert eine andere Seite aus; ohne diese Angabe baut Vercel das Falsche.
+- Framework-Preset, Build-Befehl und Paketmanager erkennt Vercel selbst.
+  Nichts weiter anfassen.
+
+**3. Umgebungsvariablen**
+
+Nur diese beiden sind für die geschlossene Beta nötig:
+
+| Name | Wert |
+|---|---|
+| `BETA_ACCESS_CODE` | ein Geheimnis deiner Wahl |
+| `NEXT_PUBLIC_APP_URL` | `https://<dein-projekt>.vercel.app` |
+
+Die URL kennst du erst nach dem ersten Deploy — eintragen, sobald sie
+feststeht, und einmal *Redeploy* drücken. Alles andere (`DATABASE_URL`,
+`AUTH_RP_ID`, `NEXT_PUBLIC_MAPTILER_KEY`, `CRON_SECRET`) brauchst du **nicht**:
+Ohne Datenbank läuft die App vollständig lokal auf dem Gerät, und die Karte
+kommt ohne Kartendienst aus.
+
+**4. Deploy drücken. Fertig.**
+
+**5. Verteilen**
+
+```
+https://<dein-projekt>.vercel.app/?zugang=<BETA_ACCESS_CODE>
+```
+
+Diesen Link an dich und die drei anderen. Am iPhone: Link in Safari öffnen,
+Teilen-Symbol → *Zum Home-Bildschirm*. Danach bleibt der Zugang erhalten, auch
+offline.
+
+**Ohne Datenbank fehlen:** Konto, Abgleich zwischen Geräten, Rangliste und
+Freunde. Die Bildschirme sagen das offen. Sammeln, Karte, Abzeichen,
+Statistik, Fahrten, Export — alles andere funktioniert.
+
+## Deployment (vollständig, mit Datenbank)
 
 1. Neon-Projekt in `eu-central-1` anlegen, Branches `main` und `dev`.
 2. In Vercel `DATABASE_URL` (pooled) und `DATABASE_URL_UNPOOLED` je Umgebung
