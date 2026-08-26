@@ -7,12 +7,13 @@
 import Link from "next/link";
 import { ChevronRight, Database, Download, Settings, Trophy, Users } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/Card";
-import { ProgressRing } from "@/components/progress/ProgressRing";
+import { CountryProgress } from "@/components/progress/CountryProgress";
+import { PercentBadge } from "@/components/progress/Percent";
+import { ProgressBar } from "@/components/progress/ProgressBar";
 import { BadgeGrid } from "@/components/progress/BadgeGrid";
 import { StatsPanel } from "@/components/progress/StatsPanel";
 import { useActiveCountries, useCollectionStats, useReference } from "@/lib/collection/store";
 import { useBadges } from "@/lib/badges/use-badges";
-import { COUNTRY_LABEL } from "@/lib/reference/types";
 
 const LINKS = [
   { href: "/profil/rangliste", label: "Rangliste", icon: Trophy, hint: "Opt-in, Konto nötig" },
@@ -33,6 +34,8 @@ export function ProfileScreen() {
   }
 
   const earned = badges.filter((b) => b.progress.earned).length;
+  const grandTotal = countries.reduce((n, c) => n + stats.perCountry[c].total, 0);
+  const grandCollected = countries.reduce((n, c) => n + stats.perCountry[c].collected, 0);
 
   return (
     <div className="space-y-4 px-4 py-4">
@@ -46,21 +49,40 @@ export function ProfileScreen() {
         >
           Fortschritt
         </CardTitle>
-        <div className="flex flex-wrap justify-around gap-4">
+
+        <div className="mb-4 flex items-center gap-4">
+          <PercentBadge
+            collected={grandCollected}
+            total={grandTotal}
+            className="text-5xl font-semibold leading-none"
+          />
+          <div className="min-w-0 flex-1">
+            <p className="tabular text-xs text-[var(--fg-muted)]">
+              {grandCollected} von {grandTotal} Zeichen
+            </p>
+            <ProgressBar
+              collected={grandCollected}
+              total={grandTotal}
+              className="mt-2"
+              label="Gesamtfortschritt"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-4 border-t border-[var(--border)] pt-3">
           {countries.map((country) => (
-            <ProgressRing
+            <CountryProgress
               key={country}
-              value={stats.perCountry[country].collected}
+              country={country}
+              collected={stats.perCountry[country].collected}
               total={stats.perCountry[country].total}
-              label={COUNTRY_LABEL[country]}
-              sublabel={
-                reference.bundles[country].dataPending
-                  ? "Quelle ausstehend"
-                  : `${stats.perCountry[country].points} Punkte`
-              }
+              regions={stats.regions.filter((r) => r.country === country)}
+              showRegions={false}
+              dataPending={reference.bundles[country].dataPending}
             />
           ))}
         </div>
+
         <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-[var(--border)] pt-3 text-center">
           <Stat label="Serie" value={`${stats.streak.current}`} hint={`Bestwert ${stats.streak.best}`} />
           <Stat

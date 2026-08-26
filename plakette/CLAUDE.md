@@ -54,11 +54,24 @@ Featureliste.
 5. **Rechtsfundstellen stimmen.** § 5 DDG, nicht § 5 TMG. § 9 Abs. 3 FZV, nicht
    „Anlage 1 FZV“. Im Zweifel prüfen, nicht aus dem Gedächtnis zitieren.
 
+6. **Prozente sind die Leitzahl.** Fortschritt wird zuerst als Prozentwert
+   gezeigt, absolute Zahlen stehen klein daneben. Gerechnet wird ausschließlich
+   über `percent()` aus `lib/ui/percent.ts` — nie mit eigenem `Math.round`.
+   Zwei Regeln hängen daran: nie 100 %, solange etwas fehlt; nie 0 %, solange
+   etwas da ist.
+
+7. **Die App ist eine geschlossene Beta.** Der Zugang hängt an
+   `BETA_ACCESS_CODE` und `middleware.ts`. Neue öffentliche Pfade gehören in
+   `OPEN_PATHS`/`OPEN_PREFIXES` in `lib/beta/gate.ts` — und nur solche, die
+   keine Nutzerdaten tragen.
+
 ## Aufbau
 
 ```
 app/            Routen; (tabs) sind Start, Sammlung, Karte, Profil
-  api/          sync, session, auth, leaderboard, friends, cron
+  api/          sync, session, auth, handle, leaderboard, friends, cron
+  zugang/       Seite für alle ohne gültigen Beta-Link
+middleware.ts   Zugangsschranke der geschlossenen Beta
 components/
   plate/        Schild, Siegel, Eingabefeld, Länderchips
   capture/      Erfassungs-Sheet und Provider
@@ -73,6 +86,7 @@ lib/
   sync/         Konfliktauflösung und Sync-Motor
   scoring/      Punkteformel (nur zur Build-Zeit genutzt)
   badges/       Katalog der 30 Abzeichen
+  beta/         Entscheidungslogik der Zugangsschranke (rein, geprüft)
   db/           Dexie (Client) und Drizzle (Server)
   transfer/     Export und Import
 data/

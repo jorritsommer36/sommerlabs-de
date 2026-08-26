@@ -49,7 +49,12 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
 
   const [raw, setRaw] = useState(initialCode);
   const [country, setCountry] = useState<Country>(settings.lastCountry);
-  const [stamped, setStamped] = useState<{ code: string; points: number; isNew: boolean } | null>(null);
+  const [stamped, setStamped] = useState<{
+    code: string;
+    points: number;
+    isNew: boolean;
+    undo: () => void;
+  } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -105,17 +110,21 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
       if (isNew) feedbackNew();
       else feedbackKnown();
 
-      setStamped({ code: entry.code, points: entry.points, isNew });
-      patchSettings({ lastCountry: entry.country });
-
-      snackbar.show({
-        text: isNew
-          ? `Neu in deiner Sammlung — +${entry.points} Punkte`
-          : `Nochmal gezählt: ${entry.code}`,
-        actionLabel: "Rückgängig",
-        tone: isNew ? "success" : "neutral",
-        onAction: () => void undoRecord(entry.id, previous),
+      // Die Bestätigung steht im Sheet, wo der Blick ohnehin ist — samt
+      // Rückgängig. Eine zusätzliche Snackbar sagte dasselbe ein zweites Mal
+      // und verdeckte dabei die Tastatur.
+      setStamped({
+        code: entry.code,
+        points: entry.points,
+        isNew,
+        undo: () => {
+          void undoRecord(entry.id, previous);
+          setStamped(null);
+          setRaw("");
+          inputRef.current?.focus();
+        },
       });
+      patchSettings({ lastCountry: entry.country });
 
       // Fortlaufender Modus: Feld leert sich, Fokus bleibt. Wer das Sheet
       // schließen will, tippt daneben — es schließt sich nicht von selbst,
@@ -127,7 +136,7 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
         inputRef.current?.focus();
       }, AUTOCLOSE_MS);
     },
-    [activeTrip?.id, patchSettings, seenById, settings.location, snackbar],
+    [activeTrip?.id, patchSettings, seenById, settings.location],
   );
 
   useEffect(() => {
@@ -149,7 +158,25 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
   return (
     <Sheet
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={(next) => {
+        // Solange das Sheet steht, trägt die Bestätigungskarte das
+        // Rückgängig — dort, wo der Blick ist, und ohne die Tastatur zu
+        // verdecken. Beim Schließen übernimmt die Snackbar, damit die
+        // Rücknahme nicht mit dem Sheet verschwindet.
+        if (!next && stamped) {
+          const undo = stamped.undo;
+          snackbar.show({
+            text: stamped.isNew
+              ? `Neu in deiner Sammlung — +${stamped.points} Punkte`
+              : `${stamped.code} nochmal gezählt`,
+            actionLabel: "Rückgängig",
+            tone: stamped.isNew ? "success" : "neutral",
+            onAction: undo,
+          });
+          setStamped(null);
+        }
+        onOpenChange(next);
+      }}
       title="Kennzeichen erfassen"
       hideTitle
       className="pb-0"
@@ -215,18 +242,29 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
         {stamped ? (
           <div
             className={cn(
-              "anim-counter rounded-[var(--radius-card)] border px-4 py-3 text-center",
+              "anim-counter flex items-center gap-3 rounded-[var(--radius-card)] border px-4 py-3",
               stamped.isNew
                 ? "border-[var(--color-stamp-green)]/40 bg-[var(--color-stamp-green)]/10"
                 : "border-[var(--border)] bg-[var(--bg-sunken)]",
             )}
           >
-            <p className="text-sm font-semibold">
-              {stamped.isNew
-                ? `Neu in deiner Sammlung — +${stamped.points} Punkte`
-                : `${stamped.code} nochmal gezählt`}
-            </p>
-            <p className="mt-0.5 text-xs text-[var(--fg-muted)]">Tipp weiter — das Feld ist frei.</p>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold">
+                {stamped.isNew
+                  ? `Neu in deiner Sammlung — +${stamped.points} Punkte`
+                  : `${stamped.code} nochmal gezählt`}
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--fg-muted)]">
+                Tipp weiter — das Feld ist frei.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={stamped.undo}
+              className="-my-2 shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--accent)]"
+            >
+              Rückgängig
+            </button>
           </div>
         ) : null}
 
@@ -249,11 +287,16 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
         ) : null}
 
         {result && result.specialMatches.length > 0 ? (
-          <div>
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--fg-subtle)]">
-              Auch als Behördenkennzeichen
-            </p>
-            <ul className="space-y-2">
+          <details className="rounded-[var(--radius-card)] border border-[var(--border)] px-3">
+            {/*
+              Eingeklappt, weil es die Ausnahme ist: „HH“ meint fast immer den
+              Zulassungsbezirk Hamburg und nur selten den Hamburger Senat. Wer
+              es braucht, findet es; wer nicht, sieht es nicht.
+            */}
+            <summary className="flex min-h-11 cursor-pointer list-none items-center text-xs text-[var(--fg-muted)] marker:hidden">
+              Gibt es auch als Behördenkennzeichen
+            </summary>
+            <ul className="space-y-2 pb-3">
               {result.specialMatches.map((entry) => (
                 <MatchRow
                   key={entry.id}
@@ -264,7 +307,7 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
                 />
               ))}
             </ul>
-          </div>
+          </details>
         ) : null}
 
         {result && result.extensions.length > 0 ? (

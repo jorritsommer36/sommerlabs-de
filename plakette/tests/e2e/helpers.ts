@@ -28,7 +28,11 @@ export async function capture(page: Page, code: string) {
   const input = page.getByLabel("Unterscheidungszeichen eingeben");
   await input.waitFor({ state: "visible" });
   await input.fill(code);
-  await page.getByRole("button", { name: /Hinzufügen|Nochmal gesehen/ }).first().click();
+  // Der Hauptknopf im Fuß des Sheets. Zeilenknöpfe tragen eigene Namen, und
+  // eingeklappte Behördentreffer stehen zwar im DOM, sind aber nicht sichtbar.
+  await page
+    .getByRole("button", { name: /^(Hinzufügen · \d+ Punkte|Nochmal gesehen)$/ })
+    .click();
   await page.getByRole("button", { name: "Schließen" }).click();
 }
 

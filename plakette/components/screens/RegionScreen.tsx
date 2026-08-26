@@ -1,9 +1,11 @@
 "use client";
 
 /**
- * Kennzeichenliste einer Region (F-05, F-06). Filter und Sortierung wirken
- * sofort; die Liste ist gefenstert, damit auch große Bundesländer flüssig
- * scrollen.
+ * Kennzeichenliste einer Region.
+ *
+ * Oben steht der Prozentwert, weil das die Frage ist, mit der man diesen
+ * Bildschirm öffnet. Darunter genau drei Filter und drei Sortierungen als
+ * Chips — kein Auswahlmenü, das sich erst öffnen muss.
  */
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -12,6 +14,8 @@ import { PlateRow, PLATE_ROW_HEIGHT } from "@/components/collection/PlateRow";
 import { VirtualList } from "@/components/collection/VirtualList";
 import { EmptyState } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { PercentBadge } from "@/components/progress/Percent";
+import { ProgressBar } from "@/components/progress/ProgressBar";
 import { useReference, useSightings } from "@/lib/collection/store";
 import { useCapture } from "@/components/capture/CaptureProvider";
 import { cn } from "@/lib/ui/cn";
@@ -19,16 +23,10 @@ import { cn } from "@/lib/ui/cn";
 type Filter = "all" | "collected" | "missing";
 type Sort = "alpha" | "recent" | "points";
 
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "Alle" },
-  { id: "collected", label: "Gesammelt" },
-  { id: "missing", label: "Fehlend" },
-];
-
 const SORTS: { id: Sort; label: string }[] = [
-  { id: "alpha", label: "Alphabet" },
-  { id: "recent", label: "Zuletzt erfasst" },
-  { id: "points", label: "Punktwert" },
+  { id: "alpha", label: "A–Z" },
+  { id: "recent", label: "Zuletzt" },
+  { id: "points", label: "Punkte" },
 ];
 
 export function RegionScreen({ regionId }: { regionId: string }) {
@@ -41,13 +39,15 @@ export function RegionScreen({ regionId }: { regionId: string }) {
   const seen = useMemo(() => new Map((sightings ?? []).map((s) => [s.plateCodeId, s])), [sightings]);
   const region = reference?.regions.get(regionId);
 
-  const codes = useMemo(() => {
+  const all = useMemo(() => {
     if (!reference || !region) return [];
-    const all = reference.bundles[region.country].codes
+    return reference.bundles[region.country].codes
       .filter((c) => c.regionId === region.id)
       .map((c) => reference.byId.get(c.id))
       .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  }, [reference, region]);
 
+  const codes = useMemo(() => {
     const filtered = all.filter((c) => {
       if (filter === "collected") return seen.has(c.id);
       if (filter === "missing") return !seen.has(c.id);
@@ -64,7 +64,7 @@ export function RegionScreen({ regionId }: { regionId: string }) {
       }
       return a.code.localeCompare(b.code, "de");
     });
-  }, [reference, region, filter, sort, seen]);
+  }, [all, filter, sort, seen]);
 
   if (!reference) return <div className="px-4 py-6 text-sm text-[var(--fg-muted)]">Lädt …</div>;
   if (!region) {
@@ -75,11 +75,15 @@ export function RegionScreen({ regionId }: { regionId: string }) {
     );
   }
 
-  const total = reference.bundles[region.country].codes.filter((c) => c.regionId === region.id).length;
-  const collected = reference.bundles[region.country].codes.filter(
-    (c) => c.regionId === region.id && seen.has(c.id),
-  ).length;
+  const total = all.length;
+  const collected = all.filter((c) => seen.has(c.id)).length;
   const missing = total - collected;
+
+  const FILTERS: { id: Filter; label: string; count: number }[] = [
+    { id: "all", label: "Alle", count: total },
+    { id: "collected", label: "Gesammelt", count: collected },
+    { id: "missing", label: "Fehlend", count: missing },
+  ];
 
   return (
     <div className="px-4 py-4">
@@ -92,25 +96,29 @@ export function RegionScreen({ regionId }: { regionId: string }) {
       </Link>
 
       <header className="mb-4">
-        <h1 className="text-2xl font-semibold tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-          {region.name}
-        </h1>
-        <p className="tabular text-sm text-[var(--fg-muted)]">
-          {collected} von {total} gesammelt
-          {missing > 0 ? ` · noch ${missing} offen` : " · abgeschlossen"}
-        </p>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--bg-sunken)]">
-          <div
-            className={cn(
-              "h-full rounded-full",
-              missing === 0 ? "bg-[var(--color-stamp-green)]" : "bg-[var(--accent)]",
-            )}
-            style={{ width: `${total ? (collected / total) * 100 : 0}%` }}
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h1
+              className="truncate text-2xl font-semibold tracking-tight"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              {region.name}
+            </h1>
+            <p className="tabular text-sm text-[var(--fg-muted)]">
+              {collected} von {total} Zeichen
+              {missing > 0 ? ` · noch ${missing} offen` : " · abgeschlossen"}
+            </p>
+          </div>
+          <PercentBadge
+            collected={collected}
+            total={total}
+            className="shrink-0 text-4xl font-semibold leading-none"
           />
         </div>
+        <ProgressBar collected={collected} total={total} className="mt-2" label={region.name} />
       </header>
 
-      <div className="mb-3 flex flex-wrap gap-2">
+      <div className="mb-2 flex gap-2" role="group" aria-label="Filter">
         {FILTERS.map((f) => (
           <button
             key={f.id}
@@ -118,32 +126,37 @@ export function RegionScreen({ regionId }: { regionId: string }) {
             onClick={() => setFilter(f.id)}
             aria-pressed={filter === f.id}
             className={cn(
-              "min-h-11 rounded-full border px-3.5 text-sm",
+              "min-h-11 flex-1 rounded-full border text-sm",
               filter === f.id
                 ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
                 : "border-[var(--border)] bg-[var(--bg-sunken)] text-[var(--fg-muted)]",
             )}
           >
             {f.label}
-            {f.id === "missing" && missing > 0 ? ` (${missing})` : ""}
+            <span className="tabular ml-1 opacity-70">{f.count}</span>
           </button>
         ))}
       </div>
 
-      <label className="mb-3 flex items-center gap-2 text-xs text-[var(--fg-muted)]">
-        Sortierung
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value as Sort)}
-          className="min-h-11 flex-1 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--bg-sunken)] px-2 text-sm text-[var(--fg)]"
-        >
-          {SORTS.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="mb-3 flex items-center gap-2" role="group" aria-label="Sortierung">
+        <span className="shrink-0 text-xs text-[var(--fg-subtle)]">Sortieren</span>
+        {SORTS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => setSort(s.id)}
+            aria-pressed={sort === s.id}
+            className={cn(
+              "min-h-11 flex-1 rounded-full border px-2 text-xs",
+              sort === s.id
+                ? "border-[var(--border-strong)] bg-[var(--bg-sunken)] font-semibold text-[var(--fg)]"
+                : "border-transparent text-[var(--fg-muted)]",
+            )}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
 
       {codes.length === 0 ? (
         <EmptyState

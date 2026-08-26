@@ -14,17 +14,16 @@ test("Sammlung zeigt Regionen mit Fortschritt und öffnet die Liste", async ({ p
 
   await page.getByRole("link", { name: /Hamburg/ }).first().click();
   await expect(page.getByRole("heading", { name: "Hamburg", level: 1 })).toBeVisible();
-  await expect(page.getByText(/gesammelt/)).toBeVisible();
+  await expect(page.getByText(/von .* Zeichen/)).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: /Hamburg/ })).toBeVisible();
 });
 
 test("Fehlend-Filter zeigt nur offene Zeichen", async ({ page }) => {
   await page.goto("/sammlung");
   await page.getByRole("link", { name: /Bayern/ }).first().click();
-  await page.getByRole("button", { name: /^Fehlend/ }).click();
-  await expect(page.getByRole("button", { name: /^Fehlend/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  const missing = page.getByRole("button", { name: /^Fehlend/ });
+  await missing.click();
+  await expect(missing).toHaveAttribute("aria-pressed", "true");
 });
 
 test("Suche findet über die Behörde und toleriert einen Tippfehler", async ({ page }) => {

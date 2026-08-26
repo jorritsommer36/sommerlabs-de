@@ -14,6 +14,8 @@ import { useGeo } from "./RegionMap";
 import type { Country } from "@/lib/reference/types";
 import type { RegionProgress } from "@/lib/collection/store";
 import { cn } from "@/lib/ui/cn";
+import { percent } from "@/components/progress/Percent";
+import { ProgressBar } from "@/components/progress/ProgressBar";
 
 export interface ChoroplethProps {
   country: Country;
@@ -58,7 +60,7 @@ export function Choropleth({ country, regions, className }: ChoroplethProps) {
           const region = byGeoRef.get(area.id);
           const ratio = region && region.total > 0 ? region.collected / region.total : 0;
           const label = region
-            ? `${region.name}: ${region.collected} von ${region.total} gesammelt`
+            ? `${region.name}: ${percent(region.collected, region.total)} Prozent gesammelt, ${region.collected} von ${region.total}`
             : area.name;
           return (
             <path
@@ -91,11 +93,23 @@ export function Choropleth({ country, regions, className }: ChoroplethProps) {
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium">{active.name}</span>
             <span className="tabular block text-xs text-[var(--fg-muted)]">
-              {active.collected} von {active.total} gesammelt
+              {active.collected} von {active.total}
               {active.missing > 0 ? ` · noch ${active.missing} offen` : " · abgeschlossen"}
             </span>
+            <ProgressBar
+              collected={active.collected}
+              total={active.total}
+              size="sm"
+              className="mt-1.5"
+              label={active.name}
+            />
           </span>
-          <span className="shrink-0 text-xs font-medium text-[var(--accent)]">Öffnen</span>
+          <span
+            className="tabular shrink-0 text-xl font-semibold"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            {percent(active.collected, active.total)} %
+          </span>
         </Link>
       ) : (
         <p className="mt-3 text-center text-xs text-[var(--fg-muted)]">

@@ -209,13 +209,69 @@ Kommutativität und Idempotenz.
 
 ---
 
+---
+
+## Nachtrag — geschlossene Beta und Prozentübersicht
+
+**Betriebsform geklärt.** PLAKETTE geht nicht öffentlich, sondern als
+geschlossene Beta für vier Personen. Umgesetzt in `middleware.ts`: Wer den
+privaten Link mit `?zugang=<code>` öffnet, tauscht ihn gegen ein Cookie, und
+der Code verschwindet sofort aus der Adresse. Alle anderen landen auf einer
+Seite, die das erklärt — ohne Eingabefeld, denn es gibt nichts zu erraten.
+
+Offen bleiben nur Pfade, ohne die Installation und Offline-Betrieb nicht
+funktionieren: `/sw.js`, `/manifest.webmanifest`, `/data/*`, `/icons/*` und die
+Next.js-Assets. Keiner davon trägt Nutzerdaten. Ohne gesetzten
+`BETA_ACCESS_CODE` ist die Schranke aus, damit die lokale Entwicklung nicht
+daran hängt.
+
+Die Entscheidungslogik steht als reine Funktion in `lib/beta/gate.ts` und ist
+mit 13 Fällen geprüft — unter anderem, dass `/datenschutz` nicht als
+Präfix von `/daten…` durchrutscht und dass API-Aufrufe eine maschinenlesbare
+Absage bekommen statt einer Weiterleitung auf HTML.
+
+**Prozente sind jetzt die Leitzahl.** Start, Sammlung, Region, Karte und Profil
+führen den Prozentwert groß, die absoluten Zahlen klein darunter. Die
+Sammlung zeigt zusätzlich jedes Bundesland einzeln mit eigenem Wert und
+Balken.
+
+Zwei Rundungsregeln, die den Unterschied machen und in
+`tests/unit/percent.test.ts` festgehalten sind:
+
+- Nie 100 %, solange etwas fehlt. 696 von 697 wären gerundet 100 % — die
+  Sammlung fühlte sich fertig an, obwohl ein Zeichen offen ist.
+- Nie 0 %, solange etwas da ist. Der erste Fund von 697 wäre gerundet 0 % und
+  wirkte damit wirkungslos.
+
+**Bedienung entschlackt.**
+
+- Das Erfassungs-Sheet meldete jeden Fund doppelt: einmal als Karte im Sheet,
+  einmal als Snackbar — die dabei über der Tastatur lag. Jetzt trägt die Karte
+  im Sheet die Bestätigung samt „Rückgängig“; beim Schließen übernimmt die
+  Snackbar, damit die Rücknahme nicht mit dem Sheet verschwindet.
+- Behördenkennzeichen mit denselben Buchstaben („HH“ ist auch der Hamburger
+  Senat) standen immer offen in der Trefferliste. Sie sind jetzt eingeklappt:
+  Wer sie braucht, findet sie; wer nicht, sieht sie nicht.
+- Das Sortier-Auswahlmenü in der Regionsliste ist drei Chips gewichen — kein
+  Menü, das sich erst öffnen muss. Die Filter tragen ihre Anzahl direkt im
+  Knopf.
+- Rechtsseiten und Zugangsseite laden die Referenzdaten nicht mehr mit. Wer
+  ausgesperrt ist, lädt keine 334 kB Kennzeichendaten.
+
+**Impressum als Platzhalter**, sichtbar unfertig gekennzeichnet statt mit
+`[BITTE EINTRAGEN]` im Fließtext. Die Lizenzfrage der deutschen Quelle ist
+vom Blocker zum Punkt für den öffentlichen Start geworden — die Entscheidung
+liegt beim Betreiber und ist in `DATA_SOURCES.md` als solche festgehalten.
+
+---
+
 ## Prüfstand
 
 | | |
 |---|---|
 | `pnpm build` | grün |
 | `pnpm typecheck` | grün |
-| `pnpm test` | 159 Tests, grün |
+| `pnpm test` | 181 Tests, grün |
 | `pnpm test:e2e` | 92 Läufe über vier iPhone-Profile, grün |
 | `pnpm data:build` | Validierung bestanden |
 | Initiales JS, größte Route | 177 kB gzip — Budget 180 kB |

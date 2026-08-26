@@ -10,6 +10,7 @@ import { Choropleth } from "@/components/map/Choropleth";
 import { useActiveCountries, useCollectionStats, useReference } from "@/lib/collection/store";
 import { COUNTRY_LABEL, type Country } from "@/lib/reference/types";
 import { cn } from "@/lib/ui/cn";
+import { percent } from "@/components/progress/Percent";
 
 type View = Country | "INT";
 
@@ -61,6 +62,8 @@ export function MapScreen() {
               <CardTitle
                 action={
                   <span className="tabular text-xs text-[var(--fg-muted)]">
+                    {percent(stats.perCountry[country].collected, stats.perCountry[country].total)} %
+                    {" · "}
                     {stats.perCountry[country].collected} / {stats.perCountry[country].total}
                   </span>
                 }
@@ -83,6 +86,8 @@ export function MapScreen() {
           <CardTitle
             action={
               <span className="tabular text-xs text-[var(--fg-muted)]">
+                {percent(stats.perCountry[current].collected, stats.perCountry[current].total)} %
+                {" · "}
                 {stats.perCountry[current].collected} / {stats.perCountry[current].total}
               </span>
             }
