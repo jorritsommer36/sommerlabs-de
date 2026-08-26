@@ -222,6 +222,8 @@ Ebenso:
 | Zähler beim Sync summieren | Zählt bei jedem Abgleich erneut |
 | Levenshtein ohne Vertauschung | „Hambrug“ bliebe unauffindbar — der häufigste Tippfehler überhaupt |
 | Kennzeichenarten in der Auflösung | „H“ schlüge Oldtimer statt Hannover vor |
+| Navigation Preload im Service Worker | Ohne Netz verdrängt der Fehler der vorgezogenen Anfrage den Cache-Treffer |
+| Onboarding-Zustand aus einem Effekt | Vor der Hydration gelten die Standardwerte; ein Effekt, der nur öffnet, zeigt es auch Rückkehrern |
 | Konto als Voraussetzung | Widerspricht dem Nicht-Ziel „Kein Login-Zwang“ |
 | Vollbild-Routing für Detail und Erfassung | Jede Mikroaktion kostete einen Seitenwechsel |
 

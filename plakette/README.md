@@ -66,3 +66,23 @@ Details und den Weg zur Behebung beschreibt `DATA_SOURCES.md`.
    `DATA_SOURCES.md`.
 2. Impressumsangaben eintragen (Felder sind als `[BITTE EINTRAGEN]` markiert).
 3. Markenprüfung für den Namen „PLAKETTE“.
+
+## Deployment
+
+1. Neon-Projekt in `eu-central-1` anlegen, Branches `main` und `dev`.
+2. In Vercel `DATABASE_URL` (pooled) und `DATABASE_URL_UNPOOLED` je Umgebung
+   setzen; Preview-Deployments zeigen auf den `dev`-Branch, damit
+   Produktionsdaten unberührt bleiben.
+3. `pnpm db:generate && pnpm db:migrate` gegen `dev`, dann gegen `main`.
+4. `pnpm tsx scripts/fetch-raw.ts && pnpm data:build` — die erzeugten Bundles
+   sind eingecheckt, ein erneuter Lauf muss sie unverändert lassen.
+5. Vercel-Projekt verbinden. **Root Directory auf `plakette` setzen** —
+   die Repository-Wurzel liefert eine andere Seite aus. Region `fra1`,
+   Framework-Preset Next.js, Node 22.
+6. `NEXT_PUBLIC_APP_URL`, `AUTH_RP_ID`, `AUTH_RP_NAME` setzen;
+   `NEXT_PUBLIC_MAPTILER_KEY` ist optional, die Karte läuft ohne ihn.
+7. `CRON_SECRET` setzen — `vercel.json` meldet den täglichen Lauf von
+   `/api/cron/leaderboard` um 03:00 UTC an.
+8. Nach dem ersten Prod-Deploy auf dem iPhone „Zum Home-Bildschirm hinzufügen“
+   testen, Offline-Start prüfen und den Lighthouse-Mobile-Bericht in
+   `PROGRESS.md` ablegen.

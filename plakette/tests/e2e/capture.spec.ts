@@ -26,9 +26,12 @@ test("Szenario 1: erfassen, offline weitersammeln, Neustart übersteht alles", a
   }
   expect(await collectionSize(page)).toBe(8);
 
-  // Zurück online und neu starten.
+  // Zurück online und neu starten. Nach dem Wiederverbinden braucht der
+  // Service Worker einen Moment, bis er wieder ans Netz geht; ein sofortiges
+  // Neuladen kollidiert sonst mit dem Wechsel.
   await context.setOffline(false);
-  await page.reload();
+  await page.waitForTimeout(500);
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "PLAKETTE" })).toBeVisible();
   expect(await collectionSize(page)).toBe(8);
 });

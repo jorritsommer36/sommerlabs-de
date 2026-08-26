@@ -94,6 +94,17 @@ und CSV, Import mit meldender Zusammenführung.
 **Geprüft:** E2E-Szenario 1 — fünf Zeichen erfassen, offline gehen, drei
 weitere erfassen, online, Neustart, alle acht vorhanden.
 
+**Ein P1 aus genau diesem Szenario:** Die Snackbar hält sich zehn Sekunden,
+damit „Rückgängig“ erreichbar bleibt — und lag dabei über dem
+Erfassungs-Button. Sie fing dessen Tap ab, also war zehn Sekunden lang kein
+weiterer Fund erfassbar. Auf einer Autobahnfahrt beendet das die Sammelserie;
+es ist damit exakt der Fehler, den Abschnitt 19 als P1 benennt. Die Snackbar
+steht jetzt oberhalb des Buttons, und ein E2E-Fall vergleicht die Kanten
+beider Elemente und tippt danach sofort erneut.
+
+Gefunden hat ihn nicht das Lesen des Codes, sondern das mehrfache Erfassen
+hintereinander — die Reihenfolge, in der die App tatsächlich benutzt wird.
+
 ---
 
 ## M3 — Fortschritt, Serien, Abzeichen
@@ -205,6 +216,7 @@ Kommutativität und Idempotenz.
 | `pnpm build` | grün |
 | `pnpm typecheck` | grün |
 | `pnpm test` | 159 Tests, grün |
+| `pnpm test:e2e` | 23 Szenarien je Geräteprofil, grün |
 | `pnpm data:build` | Validierung bestanden |
 | Initiales JS, größte Route | 177 kB gzip — Budget 180 kB |
 | Referenzbundle je Land | 3,9 bis 26,9 kB gzip — Budget 120 kB |
