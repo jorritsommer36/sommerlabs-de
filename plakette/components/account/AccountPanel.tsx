@@ -5,7 +5,7 @@
  * Wiederherstellungscode — einmalig angezeigt und zu bestätigen.
  */
 import { useState } from "react";
-import { KeyRound, LogIn } from "lucide-react";
+import { Check, KeyRound, LogIn } from "lucide-react";
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -22,6 +22,7 @@ export function AccountPanel() {
   const [confirmed, setConfirmed] = useState(false);
   const [recoverOpen, setRecoverOpen] = useState(false);
   const [recoverInput, setRecoverInput] = useState("");
+  const [handleDraft, setHandleDraft] = useState("");
 
   const fail = (message: string) => snackbar.show({ text: message, tone: "error" });
 
@@ -96,6 +97,53 @@ export function AccountPanel() {
             <span className="font-mono font-semibold tracking-wider">{account.account.friendCode}</span>
           </p>
         ) : null}
+
+        <label className="mt-4 block">
+          <span className="mb-1.5 block text-sm font-medium">Anzeigename</span>
+          <span className="mb-2 block text-xs leading-relaxed text-[var(--fg-muted)]">
+            Frei wählbar, drei bis sechzehn Kleinbuchstaben, Ziffern und Unterstrich. Kein Klarname
+            nötig. Änderung einmal in dreißig Tagen.
+          </span>
+          <span className="flex gap-2">
+            <input
+              value={handleDraft || (account.account.handle ?? "")}
+              onChange={(e) => setHandleDraft(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
+              maxLength={16}
+              autoCapitalize="none"
+              autoCorrect="off"
+              placeholder="kennzeichenjaeger"
+              className="min-w-0 flex-1 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--bg-sunken)] px-3 py-3 outline-none focus-visible:border-[var(--accent)]"
+            />
+            <Button
+              variant="primary"
+              disabled={handleDraft.length < 3 || handleDraft === account.account.handle}
+              onClick={async () => {
+                const res = await fetch("/api/handle", {
+                  method: "PUT",
+                  headers: { "content-type": "application/json" },
+                  body: JSON.stringify({ handle: handleDraft }),
+                });
+                const data = (await res.json()) as { message?: string; error?: string; nextChangeAt?: string };
+                if (res.ok) {
+                  setHandleDraft("");
+                  await account.refresh();
+                  snackbar.show({ text: "Name gespeichert.", tone: "success" });
+                } else if (data.error === "taken") {
+                  fail("Diesen Namen hat schon jemand.");
+                } else if (data.error === "too_soon") {
+                  fail(
+                    `Der Name lässt sich erst wieder ab ${new Date(data.nextChangeAt ?? Date.now()).toLocaleDateString("de-DE")} ändern.`,
+                  );
+                } else {
+                  fail(data.message ?? "Dieser Name geht nicht.");
+                }
+              }}
+            >
+              <Check size={16} aria-hidden />
+              Speichern
+            </Button>
+          </span>
+        </label>
         <Button
           className="mt-3 w-full"
           onClick={async () => {

@@ -1,0 +1,202 @@
+# Abnahmenotizen
+
+Je Meilenstein: was steht, was geprüft wurde, was offen bleibt.
+
+---
+
+## M0 — Gerüst
+
+**Steht.** Next.js 15 mit App Router und React 19, TypeScript strict inklusive
+`noUncheckedIndexedAccess`. Tailwind v4 mit den Design-Tokens aus Abschnitt 14:
+Schildweiß, Prägeschwarz, EU-Blau, Aluminium, Prüfplaketten-Palette. Helles und
+dunkles Schema sind vollständig getrennt definiert, nicht invertiert.
+
+Rahmen mit Tab-Bar (Start, Sammlung, Karte, Profil), daumenzentriertem
+Erfassungs-Button und Statuszeile. PWA-Manifest, Icons aus einer echten
+SVG-Vorlage gerastert, Service Worker mit Precache und Offline-Seite.
+
+**iOS-Checkliste abgearbeitet:** `viewport-fit=cover` und `env(safe-area-inset-*)`
+für Tab-Bar und Sheets, `100dvh` statt `100vh`, `-webkit-tap-highlight-color`
+transparent, `touch-action: manipulation`, `overscroll-behavior-y: contain`,
+alle Eingabefelder mindestens 16 px, `apple-mobile-web-app-capable`,
+`apple-touch-icon` in 180 px, `theme-color` je Farbschema.
+
+**Geprüft:** `pnpm build` grün. E2E prüft, dass die Seite nicht seitwärts
+scrollt und die Suchfeld-Schriftgröße mindestens 16 px beträgt.
+
+---
+
+## M1 — Referenzdaten
+
+**Steht.** Zweistufige, reproduzierbare Pipeline:
+
+- `scripts/fetch-raw.ts` holt exakt gepinnte Paketversionen und schreibt
+  Version, Veröffentlichungszeitpunkt und Lizenzangabe nach
+  `data/raw/_provenance.json`.
+- `scripts/build-reference-data.ts` löst auf, verknüpft, rechnet die Punktwerte
+  zur Build-Zeit, validiert nach Abschnitt 6.2 und druckt den Seed-Report.
+
+**Ergebnis:**
+
+| Land | Zeichen | Regionen | Sonderkennzeichen |
+|---|---|---|---|
+| DE | 697 | 16 | 34 in 4 Kategorien |
+| AT | 0 | 0 | 0 — Quelle ausstehend |
+| IT | 107 | 20 | 0 |
+
+Die deutsche Auflösung läuft zweistufig: 688 Zeichen über die amtliche
+Kreistabelle, 8 weitere über das Gemeindeverzeichnis (Städte unterhalb der
+Kreisebene wie Wetzlar oder Greifswald), eines über eine deterministische Regel
+für abgekürzte Klammerzusätze („Oldenburg (Oldb)“ → „Oldenburg (Oldenburg)“).
+Kein Zeichen blieb unaufgelöst.
+
+Die Sonderkennzeichen stammen aus der Primärquelle: Anlage 2 FZV und die
+§§ 9 Abs. 2, 10, 11, 41, 42, 45 FZV, jeweils mit Fundstelle im Datensatz.
+
+**Bundlegrößen (gzip):** DE 26,9 kB, IT 3,9 kB, Geometrien 8,9 bis 24,8 kB —
+deutlich unter dem Budget von 120 kB je Land.
+
+**Offen, im Report und in der App ausgewiesen:** Fahrzeugbestand, `status` der
+Bezirkszeichen, Herkunft der Kürzel, Kreisgeometrien. Für Österreich fehlt eine
+belegte Quelle vollständig. Ein Lizenzwiderspruch in der deutschen Quelle ist
+als Blocker vor Livegang markiert.
+
+**Doku:** `DATA_SOURCES.md`, `ARCHITECTURE.md`, `CLAUDE.md`, `PLAN.md`.
+
+---
+
+## M2 — Kern-Loop
+
+**Steht.** Erfassungs-Sheet mit Fokus im Feld, Auflösung nach jedem Zeichen,
+Ergebniskarte mit genau einem primären Button, Siegel-Stempel als
+Signature-Moment, fortlaufender Modus und Rückgängig über zehn Sekunden.
+
+Die vier Zustände aus F-02 sind unterscheidbar, ohne den Text zu lesen: rote
+Kante bei unbekannt, grüne bei eindeutig, Stempelbewegung bei neuem Fund,
+Häkchen bei bekanntem.
+
+Sammlung mit Regionsfortschritt, Filtern, Sortierung, gefensterter Liste und
+Volltextsuche mit Tippfehlertoleranz. Papierkorb mit 30 Tagen. Export als JSON
+und CSV, Import mit meldender Zusammenführung.
+
+**Zwei Korrekturen aus dem Test heraus:**
+
+1. Kennzeichenarten wie „H“ (Oldtimer) nahmen an der Auflösung teil und
+   verdrängten die Region Hannover. Sie sind jetzt aus der Auflösung
+   ausgenommen und werden nur in ihrer eigenen Kategorie gesammelt.
+   Behördenkennzeichen bleiben in der Auflösung, stehen aber in einem eigenen
+   Feld, damit `HH` weiterhin eindeutig den Zulassungsbezirk Hamburg trifft.
+2. Die Tippfehlertoleranz war reine Levenshtein-Distanz und fand „Hambrug“
+   nicht — bei reiner Levenshtein-Distanz ist eine Vertauschung zwei
+   Änderungen. Jetzt Damerau-Levenshtein: Vertauschung benachbarter Zeichen
+   zählt als eine Änderung.
+
+**Geprüft:** E2E-Szenario 1 — fünf Zeichen erfassen, offline gehen, drei
+weitere erfassen, online, Neustart, alle acht vorhanden.
+
+---
+
+## M3 — Fortschritt, Serien, Abzeichen
+
+**Steht.** Fortschrittsringe je Land, Serien mit automatisch eingelöstem Joker
+(höchstens einer je Sieben-Tage-Fenster), alle 30 Abzeichen aus Anhang B,
+Statistik mit Wochenbalken, Regionsverteilung, seltenstem Fund und Fundrate je
+Fahrt, Reise-Modus mit Zusammenfassung.
+
+Ein Streak-Tag zählt nur bei einem *neuen* Zeichen — sonst ließe sich die Serie
+durch Wiederholungen beliebig verlängern.
+
+**Zur Erreichbarkeit der Abzeichen:** Drei Abzeichen hängen an Zeichenstatus,
+die die derzeitige Datenquelle nicht liefert. Statt sie stumm unerreichbar zu
+lassen, weisen sie offen „Datenquelle ausstehend“ aus. „Auslaufmodell“ bleibt
+erreichbar, weil Anlage 2 FZV `BG` ausdrücklich als nicht mehr zugeteilt führt.
+Ein Test hält fest, dass kein Abzeichen still unerreichbar ist.
+
+**Geprüft:** 15 Abzeichen-Tests, 13 Serien-Tests einschließlich Sommerzeit- und
+Jahreswechsel.
+
+---
+
+## M4 — Drei Länder
+
+**Steht.** Länderchips über dem Eingabefeld mit dem zuletzt genutzten Land als
+Vorauswahl, landesspezifisches EU-Feld im Schild, Mehrdeutigkeiten über
+Ländergrenzen hinweg (`MI` trifft Minden-Lübbecke und Milano), eigene
+Sammelkategorie für Sonderkennzeichen mit Rechtsgrundlage.
+
+Das Onboarding erklärt die italienische Besonderheit: Die Provinz-Sigla ist
+seit 1999 wieder erlaubt, aber nicht verpflichtend — ohne diesen Hinweis wirkt
+die Sammlung dort kaputt.
+
+Österreich ist vollständig angelegt und meldet offen den fehlenden Datensatz.
+
+---
+
+## M5 — Karte
+
+**Steht.** Choroplethen-Karte je Land plus internationale Übersicht.
+Fünfstufige Einfärbung nach Sammelquote, abgeschlossene Regionen in
+Siegelgrün, Tap auf eine Fläche öffnet die Region, Tastaturbedienung und
+`aria-label` je Fläche.
+
+**Abweichung vom Briefing, bewusst:** Die Karte arbeitet auf Bundesland- und
+Regionsebene statt auf Kreisebene, weil die BKG-Geometrien nicht beschaffbar
+waren. Dafür liegen die Flächen als eigenständige Bundles im Programmpaket —
+die Karte erscheint damit ohne Netz sofort, statt in einen Fallback zu
+degradieren. Das im Briefing geforderte Offline-Verhalten ist der Normalfall,
+nicht der Notfall.
+
+**Geprüft:** E2E lädt die Karte, geht offline, lädt neu — die Flächen sind da.
+
+---
+
+## M6 — Konto, Sync, Rangliste, Recht
+
+**Steht.** Drizzle-Schema und Migration für Neon, `/api/sync` mit idempotenten
+Operationen und feldweiser Konfliktauflösung, Passkey-Registrierung mit
+einmaligem Wiederherstellungscode, Rangliste per Opt-in mit sofortiger Löschung
+beim Widerruf, Freunde über achtstelligen Code mit Vergleichsansicht.
+
+**Recht:** Impressum nach § 5 DDG (nicht § 5 TMG), Datenschutzerklärung nach
+Art. 13 DSGVO mit sauber getrennten Rechtsgrundlagen — Art. 6 Abs. 1 lit. b für
+Sammlung und Sync, lit. a für Rangliste und Standort. Export und vollständige
+Löschung sind vom Profil aus je zwei Taps entfernt.
+
+**Datenminimierung ist im Schema verankert:** Es gibt kein Feld für die
+Erkennungsnummer — weder in Dexie noch in Postgres. Fotobelege liegen in einer
+Tabelle, die der Sync nicht anfasst. Standort wird auf zwei Nachkommastellen
+gerundet.
+
+**Ohne `DATABASE_URL`** antworten die Endpunkte mit 503 und klarer Meldung; der
+Client merkt sich das und klopft eine halbe Stunde nicht erneut an. Die App
+bleibt vollständig nutzbar.
+
+**Nicht geprüft:** E2E-Szenario 2 (zweites Gerät, identische Sammlung) verlangt
+eine laufende Datenbank und eine WebAuthn-fähige Umgebung. Die Konfliktregeln
+sind stattdessen als reine Funktion vollständig unit-getestet, einschließlich
+Kommutativität und Idempotenz.
+
+---
+
+## Prüfstand
+
+| | |
+|---|---|
+| `pnpm build` | grün |
+| `pnpm typecheck` | grün |
+| `pnpm test` | 152 Tests, grün |
+| `pnpm data:build` | Validierung bestanden |
+| Initiales JS (/) | 179 kB gzip — Budget 180 kB, knapp eingehalten |
+| Referenzbundle je Land | 3,9 bis 26,9 kB gzip — Budget 120 kB |
+| Auflösungszeit | unter 16 ms, per Test abgesichert |
+
+**Lighthouse-Mobile:** in dieser Umgebung nicht ausführbar — es steht kein
+Chrome mit Lighthouse-Runner zur Verfügung. Die Budgets aus Abschnitt 16 sind
+stattdessen einzeln geprüft (Bundlegrößen aus dem Build-Report,
+Auflösungszeit per Test, Listenfensterung ab 40 Einträgen). Der Bericht ist beim
+ersten Prod-Deploy nachzuholen und hier abzulegen.
+
+**Autobahntest:** steht aus — er verlangt zwanzig Minuten Beifahrersitz. Die
+dabei zu prüfende Eigenschaft, dass das Sheet nicht zu früh schließt, ist im
+fortlaufenden Modus umgesetzt: Nach einer Erfassung leert sich das Feld, der
+Fokus bleibt, und das Sheet schließt nur auf ausdrückliche Geste.

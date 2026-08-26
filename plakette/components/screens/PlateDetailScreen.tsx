@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/Button";
 import { Plate } from "@/components/plate/Plate";
 import { Seal } from "@/components/plate/Seal";
 import { RegionMap } from "@/components/map/RegionMap";
+import { PhotoProof } from "@/components/collection/PhotoProof";
 import { useReference, useSightings } from "@/lib/collection/store";
 import { recordSighting, setNote, softDelete, undoRecord } from "@/lib/collection/actions";
 import { useSnackbar } from "@/components/ui/Snackbar";
@@ -183,6 +184,8 @@ export function PlateDetailScreen({ codeId }: { codeId: string }) {
           </p>
         </Card>
       ) : null}
+
+      {sighting ? <PhotoProof plateCodeId={entry.id} /> : null}
 
       {sighting ? (
         <Card>

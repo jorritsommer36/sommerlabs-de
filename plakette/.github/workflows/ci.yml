@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["plakette/**", ".github/workflows/ci.yml"]
+  pull_request:
+    paths: ["plakette/**", ".github/workflows/ci.yml"]
+
+defaults:
+  run:
+    working-directory: plakette
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: plakette/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typen prüfen
+        run: pnpm typecheck
+
+      - name: Referenzdaten prüfen
+        # Erzeugt die Bundles neu und bricht bei jeder Regelverletzung ab.
+        run: pnpm data:build
+
+      - name: Erzeugte Bundles sind eingecheckt
+        # Schlägt fehl, wenn data/generated oder public/data vom Repository
+        # abweichen — der Seed muss bewusst aktualisiert werden.
+        run: git diff --exit-code -- data/generated public/data
+
+      - run: pnpm test
+
+      - run: pnpm build

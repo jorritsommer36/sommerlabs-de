@@ -22,6 +22,7 @@ import { recordSighting, undoRecord } from "@/lib/collection/actions";
 import { useSnackbar } from "@/components/ui/Snackbar";
 import { useSettings } from "@/lib/settings/use-settings";
 import { feedbackError, feedbackKnown, feedbackNew } from "@/lib/ui/feedback";
+import { coarsePosition } from "@/lib/ui/geo";
 import { formatDate } from "@/lib/ui/format";
 import type { AnyCode } from "@/lib/reference";
 import type { Sighting } from "@/lib/db/local";
@@ -91,8 +92,14 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
       const previousSighting = seenById.get(entry.id) ?? null;
       const isNew = !previousSighting;
 
+      // Der Ort wird nur bei ausdrücklich eingeschalteter Standortnutzung
+      // abgefragt und hält die Erfassung nicht auf: Kommt binnen der kurzen
+      // Frist nichts zurück, wird ohne Ort gespeichert.
+      const position = settings.location ? await coarsePosition() : null;
+
       const { previous } = await recordSighting(entry.id, {
         tripId: activeTrip?.id ?? null,
+        position,
       });
 
       if (isNew) feedbackNew();
@@ -120,14 +127,15 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
         inputRef.current?.focus();
       }, AUTOCLOSE_MS);
     },
-    [activeTrip?.id, patchSettings, seenById, snackbar],
+    [activeTrip?.id, patchSettings, seenById, settings.location, snackbar],
   );
 
   useEffect(() => {
     if (result?.state === "unknown" && result.code.length >= 2) feedbackError();
   }, [result?.state, result?.code]);
 
-  const primary = result?.state === "exact" ? result.matches[0]! : null;
+  const primary =
+    result?.state === "exact" ? (result.matches[0] ?? result.specialMatches[0] ?? null) : null;
   const primarySeen = primary ? seenById.get(primary.id) : undefined;
 
   const pendingCountries = useMemo<Country[]>(
@@ -238,6 +246,25 @@ export function CaptureSheet({ open, onOpenChange, initialCode = "" }: CaptureSh
               />
             ))}
           </ul>
+        ) : null}
+
+        {result && result.specialMatches.length > 0 ? (
+          <div>
+            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--fg-subtle)]">
+              Auch als Behördenkennzeichen
+            </p>
+            <ul className="space-y-2">
+              {result.specialMatches.map((entry) => (
+                <MatchRow
+                  key={entry.id}
+                  entry={entry}
+                  sighting={seenById.get(entry.id)}
+                  onCommit={() => void commit(entry)}
+                  showButton
+                />
+              ))}
+            </ul>
+          </div>
         ) : null}
 
         {result && result.extensions.length > 0 ? (

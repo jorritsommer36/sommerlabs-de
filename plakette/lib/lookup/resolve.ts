@@ -21,8 +21,15 @@ export interface ResolveResult {
   code: string;
   /** true, wenn eine Erkennungsnummer eingegeben und verworfen wurde. */
   hadIdentifier: boolean;
-  /** Exakte Treffer über alle aktiven Länder. */
+  /** Exakte Treffer unter den Bezirkszeichen, über alle aktiven Länder. */
   matches: AnyCode[];
+  /**
+   * Behördenkennzeichen mit denselben Buchstaben. Sie stehen getrennt, weil
+   * dieselben Zeichen doppelt vorkommen: HH ist der Zulassungsbezirk Hamburg
+   * *und* nach Anlage 2 FZV das Zeichen des Hamburger Senats. Für den
+   * Erfassungsmoment zählt der Bezirk; das Behördenzeichen ist ein Angebot.
+   */
+  specialMatches: AnyCode[];
   /** Längere Zeichen, die mit der Eingabe beginnen. */
   extensions: AnyCode[];
   /** Bei `unknown`: die drei nächstliegenden Zeichen. */
@@ -34,6 +41,7 @@ const EMPTY: ResolveResult = {
   code: "",
   hadIdentifier: false,
   matches: [],
+  specialMatches: [],
   extensions: [],
   suggestions: [],
 };
@@ -47,6 +55,7 @@ export function resolve(
   if (!code) return { ...EMPTY, hadIdentifier };
 
   const matches: AnyCode[] = [];
+  const specialMatches: AnyCode[] = [];
   const extensions: AnyCode[] = [];
 
   for (const country of countries) {
@@ -54,32 +63,45 @@ export function resolve(
     const specialTrie = reference.specialTries[country];
     if (!trie) continue;
 
-    matches.push(...trie.exact(code), ...specialTrie.exact(code));
+    matches.push(...trie.exact(code));
+    // Kennzeichenarten wie „H“ oder „E“ sind amtliche Zusätze hinter der
+    // Erkennungsnummer, keine Unterscheidungszeichen. Sie dürfen die
+    // Auflösung nicht stören — sonst schlüge „H“ das Oldtimerkennzeichen
+    // statt der Region Hannover vor. Gesammelt werden sie in ihrer eigenen
+    // Kategorie.
+    specialMatches.push(...specialTrie.exact(code).filter((e) => e.special?.kind === "authority"));
 
     for (const entry of trie.withPrefix(code, 12)) {
       if (entry.code !== code) extensions.push(entry);
     }
-    for (const entry of specialTrie.withPrefix(code, 6)) {
-      if (entry.code !== code) extensions.push(entry);
-    }
   }
 
-  if (matches.length === 0) {
+  const total = matches.length + specialMatches.length;
+
+  if (total === 0) {
     return {
       state: "unknown",
       code,
       hadIdentifier,
       matches: [],
+      specialMatches: [],
       extensions: sortExtensions(extensions),
       suggestions: nearest(code, reference, countries, 3),
     };
   }
 
+  // Der Zustand richtet sich nach den Bezirkszeichen: Genau ein Bezirk ist
+  // eindeutig, auch wenn zusätzlich ein Behördenzeichen dieselben Buchstaben
+  // trägt.
+  const state: ResolveState =
+    matches.length === 1 ? "exact" : matches.length === 0 && specialMatches.length === 1 ? "exact" : "ambiguous";
+
   return {
-    state: matches.length === 1 ? "exact" : "ambiguous",
+    state,
     code,
     hadIdentifier,
     matches: matches.sort(byCountryThenCode(countries)),
+    specialMatches: specialMatches.sort(byCountryThenCode(countries)),
     extensions: sortExtensions(extensions),
     suggestions: [],
   };
@@ -117,7 +139,14 @@ export function nearest(
     }
   }
   return scored
-    .sort((a, b) => a.distance - b.distance || a.entry.code.localeCompare(b.entry.code, "de"))
+    .sort(
+      (a, b) =>
+        a.distance - b.distance ||
+        // Bei gleichem Abstand ist das kürzere Zeichen die wahrscheinlichere
+        // Absicht: wer „QQ“ tippt, meint eher „Q“ als „MQ“.
+        a.entry.code.length - b.entry.code.length ||
+        a.entry.code.localeCompare(b.entry.code, "de"),
+    )
     .slice(0, limit)
     .map((s) => s.entry);
 }

@@ -55,26 +55,40 @@ export function foldSearch(input: string): string {
 }
 
 /**
- * Levenshtein-Distanz mit früher Abbruchgrenze — die Suche toleriert
- * höchstens einen Tippfehler, alles darüber ist kein Treffer mehr.
+ * Editierabstand mit früher Abbruchgrenze — die Suche toleriert höchstens
+ * einen Tippfehler, alles darüber ist kein Treffer mehr.
+ *
+ * Gezählt wird nach Damerau-Levenshtein (optimal string alignment): Neben
+ * Einfügen, Löschen und Ersetzen gilt auch das Vertauschen benachbarter
+ * Zeichen als *eine* Änderung. Das ist der häufigste Tippfehler überhaupt —
+ * „Hambrug“ statt „Hamburg“ —, und ohne diese Regel bliebe er unauffindbar.
  */
 export function levenshteinWithin(a: string, b: string, max: number): number | null {
   if (Math.abs(a.length - b.length) > max) return null;
-  const prev = new Array<number>(b.length + 1);
-  const curr = new Array<number>(b.length + 1);
-  for (let j = 0; j <= b.length; j++) prev[j] = j;
+
+  let twoBack: number[] = [];
+  let prev: number[] = Array.from({ length: b.length + 1 }, (_, j) => j);
+  let curr: number[] = new Array<number>(b.length + 1);
 
   for (let i = 1; i <= a.length; i++) {
     curr[0] = i;
     let rowMin = curr[0]!;
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      curr[j] = Math.min(curr[j - 1]! + 1, prev[j]! + 1, prev[j - 1]! + cost);
-      rowMin = Math.min(rowMin, curr[j]!);
+      let value = Math.min(curr[j - 1]! + 1, prev[j]! + 1, prev[j - 1]! + cost);
+      // Vertauschung benachbarter Zeichen kostet nur eine Änderung.
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        value = Math.min(value, twoBack[j - 2]! + 1);
+      }
+      curr[j] = value;
+      rowMin = Math.min(rowMin, value);
     }
     if (rowMin > max) return null;
-    for (let j = 0; j <= b.length; j++) prev[j] = curr[j]!;
+    twoBack = prev;
+    prev = curr;
+    curr = new Array<number>(b.length + 1);
   }
+
   const distance = prev[b.length]!;
   return distance <= max ? distance : null;
 }
