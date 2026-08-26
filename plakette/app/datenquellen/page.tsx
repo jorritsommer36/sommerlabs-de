@@ -92,7 +92,7 @@ export default async function Datenquellen() {
           <p className="tabular mt-3 text-[0.625rem] text-[var(--fg-subtle)]">
             Punktgrundlage: {bundle.pointsBasis === "population" ? "Einwohnerzahl" : bundle.pointsBasis}
             {" · "}
-            Bundle erzeugt: {new Date(bundle.generatedAt).toLocaleDateString("de-DE")}
+            Stand der Daten: {bundle.dataDate}
           </p>
         </section>
       ))}

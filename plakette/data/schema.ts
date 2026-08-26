@@ -112,6 +112,12 @@ export const countryBundleSchema = z.object({
   ),
   /** Felder, die mangels belegter Quelle offen sind (Abschnitt 0.3). */
   openItems: z.array(openItemSchema),
-  generatedAt: z.string(),
+  /**
+   * Stand der Daten: der jüngste `sourceDate` aller Quellen dieses Landes.
+   * Bewusst kein Erzeugungszeitpunkt — die Bundles sind eingecheckte
+   * Build-Artefakte, und ein wandernder Zeitstempel machte jeden Lauf zu
+   * einer Änderung. Für den Nutzer zählt ohnehin der Datenstand.
+   */
+  dataDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 export type CountryBundle = z.infer<typeof countryBundleSchema>;

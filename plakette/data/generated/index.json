@@ -72,7 +72,7 @@
         "affected": 9
       }
     ],
-    "generatedAt": "2026-08-25T20:35:36.835Z"
+    "dataDate": "2023-07-20"
   },
   {
     "country": "AT",
@@ -90,7 +90,7 @@
         "affected": 0
       }
     ],
-    "generatedAt": "2026-08-25T20:35:36.835Z"
+    "dataDate": "1970-01-01"
   },
   {
     "country": "IT",
@@ -133,6 +133,6 @@
         "affected": 107
       }
     ],
-    "generatedAt": "2026-08-25T20:35:36.836Z"
+    "dataDate": "2020-04-02"
   }
 ]

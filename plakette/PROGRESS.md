@@ -216,11 +216,12 @@ Kommutativität und Idempotenz.
 | `pnpm build` | grün |
 | `pnpm typecheck` | grün |
 | `pnpm test` | 159 Tests, grün |
-| `pnpm test:e2e` | 23 Szenarien je Geräteprofil, grün |
+| `pnpm test:e2e` | 92 Läufe über vier iPhone-Profile, grün |
 | `pnpm data:build` | Validierung bestanden |
 | Initiales JS, größte Route | 177 kB gzip — Budget 180 kB |
 | Referenzbundle je Land | 3,9 bis 26,9 kB gzip — Budget 120 kB |
 | Auflösungszeit | unter 16 ms, per Test abgesichert |
+| `pnpm data:build` zweimal | byte-identische Bundles — die CI prüft das |
 
 **Lighthouse-Mobile:** in dieser Umgebung nicht ausführbar — es steht kein
 Chrome mit Lighthouse-Runner zur Verfügung. Die Budgets aus Abschnitt 16 sind

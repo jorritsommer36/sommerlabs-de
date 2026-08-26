@@ -104,7 +104,9 @@ interface GvRow {
   sitz?: string;
 }
 
-function buildGermany(prov: Provenance): CountryBundle {
+type DraftBundle = Omit<CountryBundle, "dataDate">;
+
+function buildGermany(prov: Provenance): DraftBundle {
   const prefixes = read<Record<string, string>>("de-plate-prefixes.json");
   const districts = read<DistrictRow[]>("de-districts.json");
   const laender = readNdjson<GvRow>("de-laender.ndjson");
@@ -371,7 +373,6 @@ function buildGermany(prov: Provenance): CountryBundle {
       },
     ],
     openItems,
-    generatedAt: new Date().toISOString(),
   };
 }
 
@@ -437,7 +438,7 @@ interface ProvinceRow {
   comuni: number;
 }
 
-function buildItaly(prov: Provenance): CountryBundle {
+function buildItaly(prov: Provenance): DraftBundle {
   const province = read<ProvinceRow[]>("it-province.json");
   const p = prov["comuni-json"]!;
   const sourceDate = p.published.slice(0, 10);
@@ -528,7 +529,6 @@ function buildItaly(prov: Provenance): CountryBundle {
         affected: codes.length,
       },
     ],
-    generatedAt: new Date().toISOString(),
   };
 }
 
@@ -536,7 +536,7 @@ function buildItaly(prov: Provenance): CountryBundle {
 // Österreich — Quelle offen
 // ---------------------------------------------------------------------------
 
-function buildAustria(): CountryBundle {
+function buildAustria(): DraftBundle {
   return {
     country: "AT",
     label: "Österreich",
@@ -554,7 +554,6 @@ function buildAustria(): CountryBundle {
         affected: 0,
       },
     ],
-    generatedAt: new Date().toISOString(),
   };
 }
 
@@ -607,6 +606,12 @@ function validate(bundle: CountryBundle): string[] {
 
 // ---------------------------------------------------------------------------
 
+/** Jüngster Quellenstand eines Landes; bei fehlenden Quellen der Nullstand. */
+function latestSourceDate(sources: { sourceDate: string }[]): string {
+  if (sources.length === 0) return "1970-01-01";
+  return sources.map((s) => s.sourceDate).sort().at(-1)!;
+}
+
 function nullCounts(codes: PlateCode[]): Record<string, number> {
   const fields = ["derivation", "vehicleCount", "centroid", "areaKm2", "population", "notes"] as const;
   const out: Record<string, number> = {};
@@ -656,7 +661,9 @@ function main() {
   mkdirSync(OUT, { recursive: true });
   mkdirSync(PUBLIC, { recursive: true });
 
-  const bundles: CountryBundle[] = [buildGermany(prov), buildAustria(), buildItaly(prov)];
+  const bundles: CountryBundle[] = [buildGermany(prov), buildAustria(), buildItaly(prov)].map(
+    (bundle) => ({ ...bundle, dataDate: latestSourceDate(bundle.sources) }),
+  );
   const allErrors: string[] = [];
 
   log("PLAKETTE — Seed-Report");
@@ -715,7 +722,7 @@ function main() {
     pointsBasis: b.pointsBasis,
     sources: b.sources,
     openItems: b.openItems,
-    generatedAt: b.generatedAt,
+    dataDate: b.dataDate,
   }));
   const indexJson = JSON.stringify(index, null, 2) + "\n";
   writeFileSync(join(OUT, "index.json"), indexJson);
