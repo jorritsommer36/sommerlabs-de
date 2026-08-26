@@ -131,8 +131,10 @@ Wechsel auf die KBA-Liste auffällt.
 
 > ### ⚠ Nicht amtlich geprüft
 >
-> **Die 94 österreichischen Einträge stammen aus dem Modellwissen von Claude,
-> nicht aus einer belegten Quelle.** Einzelne Zuordnungen können falsch sein.
+> **Die 94 aktuellen österreichischen Einträge stammen aus dem Modellwissen von
+> Claude, nicht aus einer belegten Quelle.** Einzelne Zuordnungen können falsch
+> sein. Die 8 aufgelassenen Bezirke sind über Websuche bestätigt, aber ebenso
+> wenig amtlich.
 >
 > Der Betreiber hat die Aufnahme ausdrücklich gewünscht, nachdem sich gezeigt
 > hatte, dass keine Quelle erreichbar ist, und die Unsicherheit akzeptiert.
@@ -145,11 +147,11 @@ Wechsel auf die KBA-Liste auffällt.
 
 | | |
 |---|---|
-| **Datensatz** | 94 politische Bezirke: 79 Bezirke, 14 Statutarstädte und Wien |
+| **Datensatz** | 94 aktuelle politische Bezirke (79 Bezirke, 14 Statutarstädte, Wien) und 8 aufgelassene |
 | **Herkunft** | Modellwissen (Claude) — keine amtliche Quelle |
 | **Stand** | 2026-08-26 |
 | **Lizenz** | keine |
-| **Punktgrundlage** | `uniform` — ohne Bestands- oder Einwohnerzahlen gibt es kein Raritätsgefälle, alle Zeichen tragen 5 Punkte |
+| **Punktgrundlage** | `uniform` — ohne Bestands- oder Einwohnerzahlen gibt es kein Raritätsgefälle, alle aktiven Zeichen tragen 5 Punkte, aufgelassene 10 |
 
 ### Warum keine Quelle erreichbar war
 
@@ -164,9 +166,30 @@ jsr, PyPI — sowie im RIS. Der einzige österreichische Datensatz, der sich fan
 ist eine Postleitzahlenliste ohne Kennzeichen. Die Verzeichnisse des BMI und
 `data.gv.at` sind durch die Netzrichtlinie der Bauumgebung gesperrt.
 
+### Die acht aufgelassenen Bezirke
+
+Sie tragen `status: "historic"` und damit 10 Punkte — ein Schild, das nicht mehr
+ausgegeben wird, ist der seltenere Fund. Die Zuordnung wurde über Websuche
+bestätigt, nicht über eine amtliche Quelle:
+
+| Zeichen | Bezirk | Aufgegangen in | Seit |
+|---|---|---|---|
+| JU | Judenburg | Murtal (MT) | 2012 |
+| KF | Knittelfeld | Murtal (MT) | 2012 |
+| HB | Hartberg | Hartberg-Fürstenfeld (HF) | 2013 |
+| FF | Fürstenfeld | Hartberg-Fürstenfeld (HF) | 2013 |
+| FB | Feldbach | Südoststeiermark (SO) | 2013 |
+| RA | Radkersburg | Südoststeiermark (SO) | 2013 |
+| MZ | Mürzzuschlag | Bruck-Mürzzuschlag (BM) | 2013 |
+| WU | Wien-Umgebung | Tulln, St. Pölten-Land, Mödling, Bruck an der Leitha, Gänserndorf | 2017 |
+
+Bruck an der Mur behielt bei der Zusammenlegung sein `BM`; dafür gibt es
+deshalb keinen eigenen historischen Eintrag. Ob aus früheren Reformen weitere
+Zeichen im Verkehr sind, ist offen.
+
 ### Abgleich gegen die amtliche Liste
 
-`data/raw/at-pruefliste.md` enthält alle 94 Einträge als Checkliste, nach
+`data/raw/at-pruefliste.md` enthält alle 102 Einträge als Checkliste, nach
 Bundesland gruppiert. Erzeugt wird sie mit:
 
 ```bash

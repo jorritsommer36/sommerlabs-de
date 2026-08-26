@@ -17,7 +17,7 @@ Unsicherheit akzeptiert.
    `unverified` auf `false` setzen und `source` auf die amtliche Quelle
    ändern. Damit verschwindet der Warnhinweis aus der App.
 
-Stand des Datensatzes: 2026-08-26 · 94 Zeichen in 9 Bundesländern
+Stand des Datensatzes: 2026-08-26 · 102 Zeichen in 9 Bundesländern
 
 ## Burgenland (9)
 
@@ -44,7 +44,7 @@ Stand des Datensatzes: 2026-08-26 · 94 Zeichen in 9 Bundesländern
 - [ ] `VL` — Villach-Land
 - [ ] `WO` — Wolfsberg
 
-## Niederösterreich (24)
+## Niederösterreich (25)
 
 - [ ] `AM` — Amstetten
 - [ ] `BL` — Bruck an der Leitha
@@ -68,6 +68,7 @@ Stand des Datensatzes: 2026-08-26 · 94 Zeichen in 9 Bundesländern
 - [ ] `WB` — Wiener Neustadt-Land
 - [ ] `WN` — Wiener Neustadt _(Statutarstadt)_
 - [ ] `WT` — Waidhofen an der Thaya
+- [ ] `WU` — Wien-Umgebung
 - [ ] `WY` — Waidhofen an der Ybbs _(Statutarstadt)_
 - [ ] `ZT` — Zwettl
 
@@ -101,18 +102,25 @@ Stand des Datensatzes: 2026-08-26 · 94 Zeichen in 9 Bundesländern
 - [ ] `TA` — Tamsweg
 - [ ] `ZE` — Zell am See
 
-## Steiermark (13)
+## Steiermark (20)
 
 - [ ] `BM` — Bruck-Mürzzuschlag
 - [ ] `DL` — Deutschlandsberg
+- [ ] `FB` — Feldbach
+- [ ] `FF` — Fürstenfeld
 - [ ] `G` — Graz _(Statutarstadt)_
 - [ ] `GU` — Graz-Umgebung
+- [ ] `HB` — Hartberg
 - [ ] `HF` — Hartberg-Fürstenfeld
+- [ ] `JU` — Judenburg
+- [ ] `KF` — Knittelfeld
 - [ ] `LB` — Leibnitz
 - [ ] `LE` — Leoben
 - [ ] `LI` — Liezen
 - [ ] `MT` — Murtal
 - [ ] `MU` — Murau
+- [ ] `MZ` — Mürzzuschlag
+- [ ] `RA` — Radkersburg
 - [ ] `SO` — Südoststeiermark
 - [ ] `VO` — Voitsberg
 - [ ] `WZ` — Weiz

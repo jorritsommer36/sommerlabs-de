@@ -10,7 +10,7 @@ import { countryBundleSchema, CODE_PATTERN, type CountryBundle } from "@/data/sc
  */
 const EXPECTED = {
   DE: { codes: 697, regions: 16, special: 34 },
-  AT: { codes: 94, regions: 9, special: 0 },
+  AT: { codes: 102, regions: 9, special: 0 },
   IT: { codes: 107, regions: 20, special: 0 },
 } as const;
 
@@ -101,8 +101,13 @@ describe("Referenzbundles", () => {
     expect(at.unverified).toBe(true);
     expect(at.sources[0]?.publisher).toMatch(/keine amtliche Quelle/i);
     expect(at.sources[0]?.note).toMatch(/NICHT AMTLICH GEPRÜFT/);
+    // Keine der beiden österreichischen Quellen darf sich eine Lizenz oder
+    // amtliche Herkunft zuschreiben — sonst sieht das Bundle belegt aus.
+    for (const source of at.sources) expect(source.license).toBe("keine");
     for (const code of at.codes) {
-      expect(code.source).toMatch(/nicht amtlich verifiziert/i);
+      expect(code.source).toMatch(
+        code.status === "historic" ? /Websuche/i : /nicht amtlich verifiziert/i,
+      );
     }
   });
 
@@ -113,18 +118,30 @@ describe("Referenzbundles", () => {
   });
 
   it("bildet die österreichische Bezirksstruktur vollständig ab", () => {
-    // 94 politische Bezirke: 79 Bezirke, 14 Statutarstädte und Wien.
+    // 94 aktuelle politische Bezirke: 79 Bezirke, 14 Statutarstädte und Wien.
+    // Dazu 8 aufgelassene, deren Schilder weiter im Verkehr sind.
     const at = load("at");
-    expect(at.codes).toHaveLength(94);
+    const active = at.codes.filter((c) => c.status === "active");
+    const historic = at.codes.filter((c) => c.status === "historic");
+    expect(active).toHaveLength(94);
+    expect(historic).toHaveLength(8);
     expect(at.regions).toHaveLength(9);
     const statutar = at.codes.filter((c) => c.notes === "Statutarstadt").length;
     expect(statutar).toBe(15);
+    // Wien-Umgebung ist der bekannteste aufgelassene Bezirk und gehört dazu.
+    expect(historic.map((c) => c.code)).toContain("WU");
   });
 
   it("vergibt in Österreich mangels Bestandszahlen einheitliche Punkte", () => {
+    // uniform gilt für die aktiven Zeichen. Aufgelassene Bezirke bekommen den
+    // Höchstwert — dieselbe Regel wie in lib/scoring/points.ts, unabhängig von
+    // der Punktgrundlage.
     const at = load("at");
     expect(at.pointsBasis).toBe("uniform");
-    expect(new Set(at.codes.map((c) => c.points))).toEqual(new Set([5]));
+    const points = (status: string) =>
+      new Set(at.codes.filter((c) => c.status === status).map((c) => c.points));
+    expect(points("active")).toEqual(new Set([5]));
+    expect(points("historic")).toEqual(new Set([10]));
   });
 
   it("belegt jedes Sonderkennzeichen mit einer Rechtsgrundlage", () => {

@@ -2,7 +2,9 @@
   "_warnung": "NICHT AMTLICH GEPRÜFT. Diese Zuordnungen stammen aus dem Modellwissen von Claude, nicht aus einer belegten Quelle. In der Umgebung, in der PLAKETTE gebaut wurde, war keine amtliche Quelle erreichbar: weder das Verzeichnis des BMI noch data.gv.at, und das österreichische Rechtsinformationssystem führt die Bezirkskennzeichen nicht (sie sind nach § 48 Abs. 3 KFG 1967 behördlich zugewiesen und nicht als Anlage abgedruckt). Der Betreiber hat die Aufnahme ausdrücklich gewünscht und die Unsicherheit akzeptiert. Jeder Eintrag trägt das im Feld source, die App weist es sichtbar aus, und data/raw/at-pruefliste.md dient dem Abgleich gegen die amtliche Liste.",
   "source": "Modellwissen (Claude), nicht amtlich verifiziert",
   "sourceDate": "2026-08-26",
-  "structure": "94 politische Bezirke: 79 Bezirke, 14 Statutarstädte und Wien.",
+  "sourceHistoric": "Websuche zur österreichischen Bezirksreform (Steiermark 2012/2013, Auflösung Wien-Umgebung 2017), stichprobenartig bestätigt",
+  "sourceHistoricDate": "2026-08-26",
+  "structure": "94 aktuelle politische Bezirke (79 Bezirke, 14 Statutarstädte und Wien) sowie 8 aufgelassene Bezirke, deren Schilder weiter gültig sind.",
   "regions": [
     { "id": "at-1", "name": "Burgenland", "geoRef": "burgenland" },
     { "id": "at-2", "name": "Kärnten", "geoRef": "carinthia" },
@@ -116,6 +118,15 @@
     { "code": "B", "authority": "Bregenz", "regionId": "at-8", "type": "Bezirk" },
     { "code": "BZ", "authority": "Bludenz", "regionId": "at-8", "type": "Bezirk" },
     { "code": "DO", "authority": "Dornbirn", "regionId": "at-8", "type": "Bezirk" },
-    { "code": "FK", "authority": "Feldkirch", "regionId": "at-8", "type": "Bezirk" }
+    { "code": "FK", "authority": "Feldkirch", "regionId": "at-8", "type": "Bezirk" },
+
+    { "code": "JU", "authority": "Judenburg", "regionId": "at-6", "type": "Bezirk", "status": "historic", "note": "Bis 2011 eigener Bezirk, seit 2012 Teil von Murtal (MT). Schilder bleiben gültig.", "source": "historic" },
+    { "code": "KF", "authority": "Knittelfeld", "regionId": "at-6", "type": "Bezirk", "status": "historic", "note": "Bis 2011 eigener Bezirk, seit 2012 Teil von Murtal (MT). Schilder bleiben gültig.", "source": "historic" },
+    { "code": "HB", "authority": "Hartberg", "regionId": "at-6", "type": "Bezirk", "status": "historic", "note": "Bis 2012 eigener Bezirk, seit 2013 Teil von Hartberg-Fürstenfeld (HF). Schilder bleiben gültig.", "source": "historic" },
+    { "code": "FF", "authority": "Fürstenfeld", "regionId": "at-6", "type": "Bezirk", "status": "historic", "note": "Bis 2012 eigener Bezirk, seit 2013 Teil von Hartberg-Fürstenfeld (HF). Schilder bleiben gültig.", "source": "historic" },
+    { "code": "FB", "authority": "Feldbach", "regionId": "at-6", "type": "Bezirk", "status": "historic", "note": "Bis 2012 eigener Bezirk, seit 2013 Teil von Südoststeiermark (SO). Schilder bleiben gültig.", "source": "historic" },
+    { "code": "RA", "authority": "Radkersburg", "regionId": "at-6", "type": "Bezirk", "status": "historic", "note": "Bis 2012 eigener Bezirk, seit 2013 Teil von Südoststeiermark (SO). Schilder bleiben gültig.", "source": "historic" },
+    { "code": "MZ", "authority": "Mürzzuschlag", "regionId": "at-6", "type": "Bezirk", "status": "historic", "note": "Bis 2012 eigener Bezirk, seit 2013 Teil von Bruck-Mürzzuschlag (BM). Schilder bleiben gültig.", "source": "historic" },
+    { "code": "WU", "authority": "Wien-Umgebung", "regionId": "at-3", "type": "Bezirk", "status": "historic", "note": "Zum 1. Januar 2017 aufgelöst, Gemeinden an Tulln, Sankt Pölten-Land, Mödling, Bruck an der Leitha und Gänserndorf. Schilder bleiben gültig, werden aber nicht mehr ausgegeben.", "source": "historic" }
   ]
 }

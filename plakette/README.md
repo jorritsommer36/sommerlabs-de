@@ -23,10 +23,11 @@ nur für Konto, Sync und Rangliste gebraucht — siehe `.env.example`.
 
 - **Erfassung in unter drei Sekunden.** Trie-Auflösung nach jedem Zeichen,
   Schild-Eingabefeld, fortlaufender Modus für Autobahn-Sessions, Rückgängig.
-- **932 Zeichen.** 697 deutsche Unterscheidungszeichen und 107 italienische
+- **940 Zeichen.** 697 deutsche Unterscheidungszeichen und 107 italienische
   Sigle aus belegten Quellen, 34 Sonderkennzeichen aus der FZV mit Fundstelle,
-  dazu 94 österreichische Bezirke — letztere ungeprüft und als solche
-  gekennzeichnet.
+  dazu 102 österreichische Bezirke — davon 8 aufgelassene, deren Schilder noch
+  fahren und die deshalb 10 Punkte bringen. Österreich ist ungeprüft und als
+  solches gekennzeichnet.
 - **Vollständig offline.** Referenzdaten liegen im Programmpaket, die Sammlung
   in IndexedDB. Keine Datenbank im kritischen Pfad.
 - **Sammlung, Karte, Fortschritt.** Regionen mit Fortschritt, „Fast
@@ -51,9 +52,11 @@ nur für Konto, Sync und Rangliste gebraucht — siehe `.env.example`.
 
 Ehrlich benannt, damit niemand sie für Absicht hält:
 
-- **Österreich ist nicht amtlich geprüft.** Die 94 Bezirke und Statutarstädte
-  stammen aus Modellwissen, weil keine Quelle erreichbar war. Die App weist das
-  an jeder Stelle aus; Abgleich über `data/raw/at-pruefliste.md`.
+- **Österreich ist nicht amtlich geprüft.** Die 94 aktuellen Bezirke und
+  Statutarstädte stammen aus Modellwissen, weil keine Quelle erreichbar war;
+  die 8 aufgelassenen sind über Websuche bestätigt, aber ebenfalls nicht
+  amtlich. Die App weist das an jeder Stelle aus; Abgleich über
+  `data/raw/at-pruefliste.md`.
 - Die Karte arbeitet auf Bundesland- und Regionsebene, nicht auf Kreisebene.
 - Punktwerte beruhen auf Einwohnerzahlen statt Fahrzeugbeständen; das Bundle
   weist das aus.

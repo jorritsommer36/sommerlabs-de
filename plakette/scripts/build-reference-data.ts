@@ -541,8 +541,20 @@ function buildItaly(prov: Provenance): DraftBundle {
 interface AustriaRaw {
   source: string;
   sourceDate: string;
+  sourceHistoric: string;
+  sourceHistoricDate: string;
   regions: { id: string; name: string; geoRef: string }[];
-  codes: { code: string; authority: string; regionId: string; type: string }[];
+  codes: {
+    code: string;
+    authority: string;
+    regionId: string;
+    type: string;
+    /** Nur bei aufgelassenen Bezirken gesetzt. */
+    status?: "historic";
+    note?: string;
+    /** "historic" verweist auf sourceHistoric statt auf source. */
+    source?: "historic";
+  }[];
 }
 
 /**
@@ -582,19 +594,22 @@ function buildAustria(): DraftBundle {
       authority: c.authority,
       regionId: c.regionId,
       derivation: null,
-      status: "active" as const,
+      status: c.status ?? ("active" as const),
       vehicleCount: null,
       centroid: null,
       areaKm2: null,
       population: null,
-      notes: c.type === "Statutarstadt" ? "Statutarstadt" : null,
+      notes: c.note ?? (c.type === "Statutarstadt" ? "Statutarstadt" : null),
       sharedWith: [],
       // Ohne Bestands- oder Einwohnerzahlen gibt es kein Raritätsgefälle.
-      // Alle Zeichen tragen deshalb denselben Wert, offen ausgewiesen über
-      // pointsBasis: "uniform".
-      points: 5,
-      source: raw.source,
-      sourceDate: raw.sourceDate,
+      // Alle aktiven Zeichen tragen deshalb denselben Wert, offen ausgewiesen
+      // über pointsBasis: "uniform". Aufgelassene Bezirke bekommen den
+      // Höchstwert — genau wie in lib/scoring/points.ts, unabhängig von der
+      // Basis: Ein Schild, das nicht mehr ausgegeben wird, ist der seltenere
+      // Fund.
+      points: c.status === "historic" ? 10 : 5,
+      source: c.source === "historic" ? raw.sourceHistoric : raw.source,
+      sourceDate: c.source === "historic" ? raw.sourceHistoricDate : raw.sourceDate,
     };
   });
 
@@ -619,19 +634,28 @@ function buildAustria(): DraftBundle {
         sourceDate: raw.sourceDate,
         note: "NICHT AMTLICH GEPRÜFT. In der Bauumgebung war keine amtliche Quelle erreichbar; der Betreiber hat die Aufnahme dennoch gewünscht. Abgleich gegen das BMI-Verzeichnis mit data/raw/at-pruefliste.md.",
       },
+      {
+        id: "at-historisch",
+        title: "Aufgelassene Bezirke Österreichs",
+        publisher: "Websuche zur steirischen Bezirksreform 2012/2013 und zur Auflösung von Wien-Umgebung 2017",
+        license: "keine",
+        url: "https://www.bmi.gv.at/",
+        sourceDate: raw.sourceHistoricDate,
+        note: "Acht Zeichen, deren Bezirk es nicht mehr gibt und deren Schilder weiter gültig sind. Über Websuche bestätigt, aber ebenfalls nicht amtlich geprüft.",
+      },
     ],
     openItems: [
       {
         field: "Zuordnung Zeichen → Bezirk",
         reason:
-          "Alle 94 Einträge stammen aus Modellwissen und sind nicht gegen eine amtliche Quelle geprüft. Ein falsch zugeordneter Bezirk ist möglich. Die Prüfliste unter data/raw/at-pruefliste.md dient dem Abgleich.",
+          "Die Einträge stammen aus Modellwissen und sind nicht gegen eine amtliche Quelle geprüft. Ein falsch zugeordneter Bezirk ist möglich. Die Prüfliste unter data/raw/at-pruefliste.md dient dem Abgleich.",
         affected: codes.length,
       },
       {
         field: "status: historic",
         reason:
-          "Aufgelöste Bezirke wie Wien-Umgebung (WU) oder die 2012/2013 zusammengelegten steirischen Bezirke sind nicht enthalten. Ihre Kennzeichen begegnen weiterhin im Straßenverkehr, doch ohne belegte Quelle wird nichts aufgenommen.",
-        affected: 0,
+          "Acht aufgelassene Bezirke sind aufgenommen: die steirische Bezirksreform 2012/2013 und die Auflösung von Wien-Umgebung 2017. Beides über Websuche bestätigt, aber nicht amtlich. Ob weitere Zeichen aus früheren Reformen noch im Verkehr sind, ist offen.",
+        affected: codes.filter((c) => c.status === "historic").length,
       },
       {
         field: "vehicleCount/population",

@@ -18,16 +18,16 @@ DE — Deutschland
 
 AT — Österreich  [NICHT AMTLICH GEPRÜFT]
 ------------------------------------------------------------------------
-  Unterscheidungszeichen : 94
+  Unterscheidungszeichen : 102
   Regionen               : 9
   Sonderkennzeichen      : 0 in 0 Kategorien
   Punktgrundlage         : uniform
-  Leere Felder           : derivation=94  vehicleCount=94  centroid=94  areaKm2=94  population=94  notes=79
-  Punkteverteilung       : 5P:94
+  Leere Felder           : derivation=102  vehicleCount=102  centroid=102  areaKm2=102  population=102  notes=79
+  Punkteverteilung       : 5P:94  10P:8
   Offen:
-    · Zuordnung Zeichen → Bezirk (94): Alle 94 Einträge stammen aus Modellwissen und sind nicht gegen eine amtliche Quelle geprüft. Ein falsch zugeordneter Bezirk ist möglich. Die Prüfliste unter data/raw/at-pruefliste.md dient dem Abgleich.
-    · status: historic (0): Aufgelöste Bezirke wie Wien-Umgebung (WU) oder die 2012/2013 zusammengelegten steirischen Bezirke sind nicht enthalten. Ihre Kennzeichen begegnen weiterhin im Straßenverkehr, doch ohne belegte Quelle wird nichts aufgenommen.
-    · vehicleCount/population (94): Keine Bestands- oder Einwohnerzahlen je Bezirk verfügbar. Alle Zeichen tragen denselben Punktwert; pointsBasis steht auf uniform.
+    · Zuordnung Zeichen → Bezirk (102): Die Einträge stammen aus Modellwissen und sind nicht gegen eine amtliche Quelle geprüft. Ein falsch zugeordneter Bezirk ist möglich. Die Prüfliste unter data/raw/at-pruefliste.md dient dem Abgleich.
+    · status: historic (8): Acht aufgelassene Bezirke sind aufgenommen: die steirische Bezirksreform 2012/2013 und die Auflösung von Wien-Umgebung 2017. Beides über Websuche bestätigt, aber nicht amtlich. Ob weitere Zeichen aus früheren Reformen noch im Verkehr sind, ist offen.
+    · vehicleCount/population (102): Keine Bestands- oder Einwohnerzahlen je Bezirk verfügbar. Alle Zeichen tragen denselben Punktwert; pointsBasis steht auf uniform.
     · specialSets (0): Sonderkennzeichen für Bundesdienst, Exekutive, Bundesheer und Diplomatie nur mit belegter Quelle. Für Österreich liegt keine vor.
 
 IT — Italien

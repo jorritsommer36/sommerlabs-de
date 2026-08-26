@@ -141,11 +141,23 @@ describe("Abzeichenkatalog", () => {
     expect(badge.evaluate(ctx).earned).toBe(true);
   });
 
-  it("markiert das Museumsstück als ausstehend, solange keine historischen Zeichen vorliegen", () => {
+  it("gibt das Museumsstück frei, seit aufgelassene Bezirke in den Daten stehen", () => {
+    // Solange kein einziges Zeichen den Status historisch trug, war das
+    // Abzeichen unerreichbar und wurde als ausstehend gezeigt. Mit den acht
+    // österreichischen Altbezirken ist es normal erspielbar — und das ist der
+    // Zustand, den der Katalog abbilden muss.
+    const historic = reference.bundles.AT.codes.filter((c) => c.status === "historic");
+    expect(historic.length).toBeGreaterThan(0);
+
     const badge = BADGES.find((b) => b.id === "museum")!;
-    const progress = badge.evaluate(context());
-    expect(progress.pending).toBe(true);
-    expect(progress.label).toMatch(/ausstehend/i);
+
+    const empty = badge.evaluate(context());
+    expect(empty.pending).toBeFalsy();
+    expect(empty.earned).toBe(false);
+
+    const first = historic[0]!;
+    const earned = badge.evaluate(context({ sightings: [sighting(`at-${first.code.toLowerCase()}`)] }));
+    expect(earned.earned).toBe(true);
   });
 
   it("führt das Auslaufmodell auf die vorhandene Datenbasis zurück", () => {
