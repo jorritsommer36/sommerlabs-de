@@ -60,12 +60,55 @@ Ehrlich benannt, damit niemand sie für Absicht hält:
 
 Details und den Weg zur Behebung beschreibt `DATA_SOURCES.md`.
 
-## Vor dem Livegang
+## Vor einer öffentlichen Veröffentlichung
 
-1. Lizenzlage der deutschen Kennzeichenquelle klären — siehe Blocker in
-   `DATA_SOURCES.md`.
-2. Impressumsangaben eintragen (Felder sind als `[BITTE EINTRAGEN]` markiert).
+Für die geschlossene Beta ist nichts davon nötig — die Punkte betreffen erst
+den Schritt in die Öffentlichkeit.
+
+1. Lizenzlage der deutschen Kennzeichenquelle klären oder auf die
+   KBA-Primärquelle wechseln — siehe `DATA_SOURCES.md`.
+2. Impressum nach § 5 DDG füllen und den Verantwortlichen in die
+   Datenschutzerklärung eintragen.
 3. Markenprüfung für den Namen „PLAKETTE“.
+4. `BETA_ACCESS_CODE` entfernen, `robots.ts` freigeben und `noindex` aus dem
+   Layout nehmen.
+
+## Geschlossene Beta
+
+PLAKETTE läuft derzeit nicht öffentlich, sondern für einen kleinen privaten
+Kreis. Drei Dinge sorgen dafür:
+
+1. **Zugangsschranke.** Setze `BETA_ACCESS_CODE` auf ein Geheimnis deiner Wahl.
+   Der private Link lautet dann:
+
+   ```
+   https://<deine-domain>/?zugang=<BETA_ACCESS_CODE>
+   ```
+
+   Wer ihn öffnet, bekommt ein Cookie für ein Jahr und ist danach dauerhaft
+   drin — auch offline und nach dem Ablegen auf dem Home-Bildschirm. Der Code
+   wird sofort aus der Adresse entfernt, damit er nicht in Verläufen oder
+   Screenshots stehen bleibt. Alle anderen landen auf einer Seite, die erklärt,
+   dass die App geschlossen ist.
+
+   Offen bleiben nur Pfade, ohne die Installation und Offline-Betrieb nicht
+   funktionieren: `/sw.js`, `/manifest.webmanifest`, `/data/*`, `/icons/*` und
+   die Next.js-Assets. Keiner davon trägt Nutzerdaten.
+
+   Ohne gesetzten `BETA_ACCESS_CODE` ist die Schranke aus — so hängt die lokale
+   Entwicklung nicht daran, und ein vergessenes Geheimnis macht die App nicht
+   unbenutzbar.
+
+2. **Kein Suchindex.** `robots.txt` verbietet alles, und jede Seite trägt
+   `noindex`.
+
+3. **Impressum als Platzhalter.** Sichtbar unfertig gekennzeichnet, damit
+   niemand es für vollständig hält. Vor einer öffentlichen Veröffentlichung
+   sind die Felder nach § 5 DDG zu füllen.
+
+Zum Teilen mit den Beta-Testern reicht der Link oben. Am iPhone: Link öffnen,
+über das Teilen-Symbol „Zum Home-Bildschirm“ wählen — danach bleibt der Zugang
+erhalten.
 
 ## Deployment
 
@@ -81,6 +124,7 @@ Details und den Weg zur Behebung beschreibt `DATA_SOURCES.md`.
    Framework-Preset Next.js, Node 22.
 6. `NEXT_PUBLIC_APP_URL`, `AUTH_RP_ID`, `AUTH_RP_NAME` setzen;
    `NEXT_PUBLIC_MAPTILER_KEY` ist optional, die Karte läuft ohne ihn.
+   Für die geschlossene Beta zusätzlich `BETA_ACCESS_CODE` setzen.
 7. `CRON_SECRET` setzen — `vercel.json` meldet den täglichen Lauf von
    `/api/cron/leaderboard` um 03:00 UTC an.
 8. Nach dem ersten Prod-Deploy auf dem iPhone „Zum Home-Bildschirm hinzufügen“

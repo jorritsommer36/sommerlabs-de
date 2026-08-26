@@ -33,9 +33,17 @@ export default function Datenschutz() {
         </p>
       </Section>
 
+      <Section title="Geschlossene Beta">
+        <p>
+          PLAKETTE ist derzeit nicht öffentlich zugänglich, sondern läuft als geschlossene Beta in
+          einem kleinen privaten Kreis. Die Angaben zum Verantwortlichen werden ergänzt, bevor die
+          App öffentlich erreichbar ist.
+        </p>
+      </Section>
+
       <Section title="Verantwortlicher">
         <p>
-          [BITTE EINTRAGEN: Name und Anschrift des Verantwortlichen], Kontakt siehe{" "}
+          Die Angaben stehen noch aus — siehe{" "}
           <Link href="/impressum" className="underline underline-offset-2">
             Impressum
           </Link>

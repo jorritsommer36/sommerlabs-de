@@ -100,18 +100,30 @@ zugleich die Cold-Start-Toleranz für den Neon-Free-Tier.
 
 | Risiko | Wirkung | Umgang |
 |---|---|---|
-| Lizenzwiderspruch der deutschen Kennzeichenquelle (package.json: CC-BY-3.0, beigelegte Datei: CC BY-NC 3.0) | Vor Livegang zu klären | In `DATA_SOURCES.md` als Blocker markiert, im Seed-Report ausgewiesen, in der App bei den Datenquellen sichtbar |
+| Lizenzwiderspruch der deutschen Kennzeichenquelle (package.json: CC-BY-3.0, beigelegte Datei: CC BY-NC 3.0) | Für die geschlossene Beta unkritisch, vor öffentlichem Start zu klären | In `DATA_SOURCES.md` festgehalten, im Seed-Report ausgewiesen, in der App bei den Datenquellen sichtbar |
 | Datenstand der Quellen (2017–2021) älter als der KBA-Stand 16.04.2026 | Einzelne Zeichen fehlen oder sind überholt | `sourceDate` je Datensatz, Anzeige des Stands in den Einstellungen, Snapshot-Test erzwingt bewusste Aktualisierung |
 | Fehlender `status` für auslaufende Zeichen | Drei Abzeichen ohne deutsche Datenbasis | Abzeichen zeigen offen „Datenquelle ausstehend“ statt unerreichbar zu wirken; über Sonderkennzeichen und Italien bleiben sie erreichbar |
 | Safari räumt Speicher nicht installierter Websites ab | Datenverlust | `navigator.storage.persist()`, Installationshinweis, Export-Erinnerung ab 100 Funden |
 | Neon-Free-Tier pausiert | Sync-Verzögerung | Retry mit Backoff, Outbox bleibt lokal, UI blockiert nie |
 
-## 5. Offene Punkte für den Auftraggeber
+## 5. Betriebsform: geschlossene Beta
+
+PLAKETTE läuft zunächst nicht öffentlich, sondern als geschlossene Beta für
+den Betreiber und drei weitere Personen. Der Zugang hängt an einem privaten
+Link mit Zugangscode (`BETA_ACCESS_CODE`), die App ist per `robots` aus
+Suchindizes ausgenommen, und ein Impressum steht als klar gekennzeichneter
+Platzhalter. Das ist in `middleware.ts` umgesetzt und im README beschrieben.
+
+Daraus folgt für die offenen Punkte: Sie betreffen den späteren öffentlichen
+Start, nicht den Betrieb im kleinen Kreis.
+
+## 6. Offene Punkte für den öffentlichen Start
 
 1. Lizenzlage der deutschen Kennzeichenquelle klären oder auf das
-   KBA-Faltblatt wechseln (Pipeline ist vorbereitet).
-2. Österreichischen Datensatz beschaffen — eine CSV mit `code;bezirk;bundesland`
-   genügt der Pipeline.
-3. Markenprüfung für den Namen „PLAKETTE“ vor Veröffentlichung.
-4. Impressumsangaben (Name, Anschrift, Kontakt, ggf. USt-IdNr.) eintragen;
-   die Vorlage steht, die Felder sind als `TODO` markiert.
+   KBA-Faltblatt wechseln (Pipeline ist vorbereitet). Für die geschlossene
+   Beta hat der Betreiber die Frage bewusst zurückgestellt.
+2. Impressum nach § 5 DDG füllen und die Datenschutzerklärung um den
+   Verantwortlichen ergänzen.
+3. Markenprüfung für den Namen „PLAKETTE“.
+4. Österreichischen Datensatz beschaffen — eine CSV mit `code;bezirk;bundesland`
+   genügt der Pipeline. Unabhängig vom Veröffentlichungszeitpunkt.

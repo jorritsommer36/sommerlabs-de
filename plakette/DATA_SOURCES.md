@@ -38,15 +38,24 @@ transkribiert (siehe unten).
 | **Herausgeber** | Senatsverwaltung für Wirtschaft, Technologie und Forschung Berlin (Open Data Berlin) |
 | **Bezogen über** | npm `german-license-plate-prefixes@2.18.0` |
 | **Stand** | 2021-04-10 (Veröffentlichung der Paketversion) |
-| **Lizenz** | **ungeklärt — siehe Blocker unten** |
+| **Lizenz** | Angabe widersprüchlich — siehe Hinweis |
 
-> **Blocker vor Veröffentlichung.** Die Lizenzangabe des Pakets ist
-> widersprüchlich: `package.json` und README nennen **CC BY 3.0**, die
-> beigelegte Lizenzdatei enthält jedoch den Text von **CC BY-NC 3.0**
-> (NonCommercial). Vor einem Livegang ist zu klären, welche Lizenz gilt — oder,
-> besser, auf die KBA-Primärquelle zu wechseln (siehe „Wechsel auf die
-> Primärquellen“). Der Widerspruch steht auch im Seed-Report und in der App bei
-> den Datenquellen.
+> **Hinweis für den öffentlichen Start.** Die Lizenzangabe des Pakets ist in
+> sich widersprüchlich: `package.json` und README nennen **CC BY 3.0**, die
+> beigelegte Lizenzdatei enthält den Text von **CC BY-NC 3.0**
+> (NonCommercial).
+>
+> Für die derzeitige geschlossene Beta ist das nach Einschätzung des Betreibers
+> unkritisch: Die App ist nicht öffentlich zugänglich, es findet keine
+> Verbreitung und keine öffentliche Wiedergabe statt, und die zugrunde
+> liegenden Angaben — welcher Zulassungsbezirk welches Unterscheidungszeichen
+> führt — sind amtliche Information. Die Entscheidung liegt beim Betreiber und
+> ist hier nur festgehalten.
+>
+> Vor einer öffentlichen Veröffentlichung ist zu klären, welche Lizenz gilt —
+> oder, sauberer, auf die KBA-Primärquelle zu wechseln. Der Weg dahin steht
+> unten unter „Wechsel auf die Primärquellen“ und ist ein Eingriff an einer
+> Stelle.
 
 ### Bundesland, Einwohnerzahl, Fläche
 

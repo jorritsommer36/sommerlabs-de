@@ -16,8 +16,12 @@ import { CaptureProvider } from "@/components/capture/CaptureProvider";
 import { SyncRunner } from "./SyncRunner";
 import { purgeExpired } from "@/lib/collection/actions";
 
-/** Auf diesen Seiten führt der Rahmen nur ab — sie stehen für sich. */
-const BARE_ROUTES = ["/impressum", "/datenschutz", "/datenquellen"];
+/**
+ * Auf diesen Seiten führt der Rahmen nur ab — sie stehen für sich und
+ * brauchen weder Sammlung noch Erfassung. Sie laden deshalb auch die
+ * Referenzdaten nicht.
+ */
+const BARE_ROUTES = ["/impressum", "/datenschutz", "/datenquellen", "/zugang", "/offline"];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -32,22 +36,22 @@ export function AppShell({ children }: { children: ReactNode }) {
     void purgeExpired().catch(() => undefined);
   }, []);
 
+  if (bare) {
+    return <main className="mx-auto min-h-dvh w-full max-w-2xl px-safe">{children}</main>;
+  }
+
   return (
     <ReferenceProvider>
       <SnackbarProvider>
         <CaptureProvider>
-        {bare ? (
-          <main className="mx-auto min-h-dvh w-full max-w-2xl px-safe">{children}</main>
-        ) : (
           <div className="flex min-h-dvh flex-col">
             <StatusLine />
             <main className="mx-auto w-full max-w-2xl flex-1 px-safe pb-36">{children}</main>
             {mounted ? <CaptureFab /> : null}
             <TabBar />
           </div>
-        )}
-        <OnboardingGate />
-        {mounted ? <SyncRunner /> : null}
+          <OnboardingGate />
+          {mounted ? <SyncRunner /> : null}
         </CaptureProvider>
       </SnackbarProvider>
     </ReferenceProvider>

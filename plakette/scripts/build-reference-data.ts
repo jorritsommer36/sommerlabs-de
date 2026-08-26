@@ -342,7 +342,7 @@ function buildGermany(prov: Provenance): DraftBundle {
         license: pPrefix.license,
         url: "https://www.npmjs.com/package/german-license-plate-prefixes",
         sourceDate: dateOf(pPrefix),
-        note: "Lizenzangabe im Paket widersprüchlich: package.json nennt CC-BY-3.0, die beigelegte Lizenzdatei CC BY-NC 3.0. Vor Veröffentlichung klären — siehe DATA_SOURCES.md.",
+        note: "Lizenzangabe im Paket widersprüchlich: package.json nennt CC-BY-3.0, die beigelegte Lizenzdatei CC BY-NC 3.0. Für die geschlossene Beta unkritisch; vor einer öffentlichen Veröffentlichung zu klären — siehe DATA_SOURCES.md.",
       },
       {
         id: "de-districts",
