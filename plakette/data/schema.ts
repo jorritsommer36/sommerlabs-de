@@ -118,6 +118,9 @@ export const countryBundleSchema = z.object({
    * Build-Artefakte, und ein wandernder Zeitstempel machte jeden Lauf zu
    * einer Änderung. Für den Nutzer zählt ohnehin der Datenstand.
    */
-  dataDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  dataDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .nullable(),
 });
 export type CountryBundle = z.infer<typeof countryBundleSchema>;

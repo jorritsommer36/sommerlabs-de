@@ -55,6 +55,6 @@ export interface BundleIndexEntry {
     note: string | null;
   }[];
   openItems: { field: string; reason: string; affected: number }[];
-  /** Jüngster Quellenstand dieses Landes. */
-  dataDate: string;
+  /** Jüngster Quellenstand dieses Landes; null, solange keine Quelle vorliegt. */
+  dataDate: string | null;
 }

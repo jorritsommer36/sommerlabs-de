@@ -91,8 +91,7 @@ export default async function Datenquellen() {
 
           <p className="tabular mt-3 text-[0.625rem] text-[var(--fg-subtle)]">
             Punktgrundlage: {bundle.pointsBasis === "population" ? "Einwohnerzahl" : bundle.pointsBasis}
-            {" · "}
-            Stand der Daten: {bundle.dataDate}
+            {bundle.dataDate ? ` · Stand der Daten: ${bundle.dataDate}` : " · noch kein Datenstand"}
           </p>
         </section>
       ))}

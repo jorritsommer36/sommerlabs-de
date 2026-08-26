@@ -606,9 +606,12 @@ function validate(bundle: CountryBundle): string[] {
 
 // ---------------------------------------------------------------------------
 
-/** Jüngster Quellenstand eines Landes; bei fehlenden Quellen der Nullstand. */
-function latestSourceDate(sources: { sourceDate: string }[]): string {
-  if (sources.length === 0) return "1970-01-01";
+/**
+ * Jüngster Quellenstand eines Landes. Ohne Quellen gibt es keinen Stand —
+ * dann steht dort null und nicht ein erfundenes Datum.
+ */
+function latestSourceDate(sources: { sourceDate: string }[]): string | null {
+  if (sources.length === 0) return null;
   return sources.map((s) => s.sourceDate).sort().at(-1)!;
 }
 
