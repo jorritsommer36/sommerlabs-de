@@ -383,7 +383,15 @@ function MatchRow({
         <Check size={18} className="shrink-0 text-[var(--color-stamp-green)]" aria-label="gesammelt" />
       ) : null}
       {showButton ? (
-        <Button variant="primary" onClick={onCommit} className="shrink-0">
+        <Button
+          variant="primary"
+          onClick={onCommit}
+          className="shrink-0"
+          // Bei mehreren Treffern stehen mehrere gleich beschriftete Knöpfe
+          // nebeneinander. Optisch ordnet die Zeile sie zu, für Hilfstechnik
+          // muss der Name das selbst leisten.
+          aria-label={`${entry.code} — ${entry.authority} ${sighting ? "nochmal zählen" : "hinzufügen"}`}
+        >
           {sighting ? "Nochmal" : "Hinzufügen"}
         </Button>
       ) : null}

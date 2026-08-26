@@ -41,7 +41,7 @@ test("Suche findet über die Behörde und toleriert einen Tippfehler", async ({ 
 test("Detailansicht nennt Quelle und Grundlage des Punktwerts", async ({ page }) => {
   await page.goto("/sammlung/zeichen/de-hh");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Hamburg");
-  await expect(page.getByText("Punktwert")).toBeVisible();
+  await expect(page.getByText("Punktwert", { exact: true })).toBeVisible();
   await expect(page.getByText(/beruht auf der Einwohnerzahl/)).toBeVisible();
   // Fehlende Angaben werden benannt, nicht erfunden.
   await expect(page.getByText("keine belegte Quelle").first()).toBeVisible();

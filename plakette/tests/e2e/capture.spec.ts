@@ -40,8 +40,9 @@ test("neu und bekannt sind sofort unterscheidbar", async ({ page }) => {
   const input = page.getByLabel("Unterscheidungszeichen eingeben");
   await input.fill("HH");
 
-  // Erster Fund: Hinzufügen mit Punktzahl.
-  const add = page.getByRole("button", { name: /Hinzufügen/ });
+  // Der Hauptknopf im Fuß des Sheets nennt die Punktzahl; Behördenzeichen
+  // mit denselben Buchstaben stehen darunter mit eigener Beschriftung.
+  const add = page.getByRole("button", { name: /^Hinzufügen · \d+ Punkte$/ });
   await expect(add).toBeVisible();
   await add.click();
   await expect(page.getByText(/Neu in deiner Sammlung/).first()).toBeVisible();
@@ -72,7 +73,29 @@ test("ein vollständiges Kennzeichen wird auf das Unterscheidungszeichen gekürz
   await page.getByLabel("Unterscheidungszeichen eingeben").fill("HH AB 1234");
 
   await expect(page.getByText(/Erkennungsnummer wurde verworfen/)).toBeVisible();
-  await expect(page.getByRole("button", { name: /Hinzufügen/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Hinzufügen · \d+ Punkte$/ })).toBeVisible();
+});
+
+test("die Snackbar verdeckt den Erfassungs-Button nicht", async ({ page }) => {
+  // Regression: Die Snackbar hält sich zehn Sekunden. Lag sie über dem
+  // Button, war in dieser Zeit kein weiterer Fund erfassbar — für eine
+  // Autobahnfahrt das Ende der Sammelserie.
+  await page.goto("/");
+  await capture(page, "HH");
+  await expect(page.getByText(/Neu in deiner Sammlung/).first()).toBeVisible();
+
+  const fab = page.getByRole("button", { name: "Erfassen" });
+  const snack = page.getByRole("status").locator("div").first();
+  const fabBox = await fab.boundingBox();
+  const snackBox = await snack.boundingBox();
+  expect(fabBox).not.toBeNull();
+  expect(snackBox).not.toBeNull();
+  // Die Snackbar endet oberhalb des Buttons.
+  expect(snackBox!.y + snackBox!.height).toBeLessThanOrEqual(fabBox!.y);
+
+  // Und der Button lässt sich sofort wieder betätigen.
+  await fab.click({ timeout: 5000 });
+  await expect(page.getByLabel("Unterscheidungszeichen eingeben")).toBeVisible();
 });
 
 test("Rückgängig nimmt die Erfassung zurück", async ({ page }) => {

@@ -204,9 +204,9 @@ Kommutativität und Idempotenz.
 |---|---|
 | `pnpm build` | grün |
 | `pnpm typecheck` | grün |
-| `pnpm test` | 152 Tests, grün |
+| `pnpm test` | 159 Tests, grün |
 | `pnpm data:build` | Validierung bestanden |
-| Initiales JS (/) | 179 kB gzip — Budget 180 kB, knapp eingehalten |
+| Initiales JS, größte Route | 177 kB gzip — Budget 180 kB |
 | Referenzbundle je Land | 3,9 bis 26,9 kB gzip — Budget 120 kB |
 | Auflösungszeit | unter 16 ms, per Test abgesichert |
 

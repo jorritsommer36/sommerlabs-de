@@ -78,7 +78,9 @@ test.describe("mit übersprungenem Onboarding", () => {
 
   test("Export und Papierkorb sind zwei Taps vom Profil entfernt", async ({ page }) => {
     await page.goto("/profil");
-    await page.getByRole("link", { name: /^Daten/ }).click();
+    // Genau die Zeile "Daten" in der Profilliste, nicht "Datenquellen" oder
+    // "Datenschutz" in der Fußzeile.
+    await page.getByRole("link", { name: /^Daten Export/ }).click();
     await expect(page.getByRole("button", { name: "JSON exportieren" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Alles löschen" }).first()).toBeVisible();
   });

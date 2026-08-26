@@ -45,9 +45,15 @@ export function SnackbarProvider({ children }: { children: ReactNode }) {
   return (
     <SnackbarContext.Provider value={{ show }}>
       {children}
+      {/*
+        Die Snackbar steht über dem Erfassungs-Button, nicht auf ihm: Sie hält
+        sich zehn Sekunden, und in dieser Zeit muss der nächste Fund erfassbar
+        bleiben. Tab-Bar 3,75 rem, Button ab 4,75 rem mit 3,5 rem Höhe — die
+        Oberkante liegt damit bei 8,25 rem.
+      */}
       <div
         className="pointer-events-none fixed inset-x-0 z-[60] flex justify-center px-4"
-        style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 5.75rem)" }}
+        style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 8.75rem)" }}
         aria-live="polite"
         role="status"
       >
