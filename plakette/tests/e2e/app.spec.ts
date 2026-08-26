@@ -23,6 +23,21 @@ test.describe("mit übersprungenem Onboarding", () => {
     await skipOnboarding(page);
   });
 
+  test("Onboarding erscheint Rückkehrern nicht erneut", async ({ page }) => {
+    // Regression: Ein Effekt, der das Onboarding nur öffnet, zeigte es auch
+    // Rückkehrern — vor der Hydration liefert der Einstellungs-Store die
+    // Standardwerte. Der Dialog hätte danach die ganze Oberfläche verdeckt.
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "PLAKETTE", level: 1 })).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "PLAKETTE", level: 1 })).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    // Die Oberfläche ist bedienbar, also nicht von einem Dialog ausgeblendet.
+    await expect(page.getByRole("button", { name: "Fahrt starten" })).toBeEnabled();
+  });
+
   test("Tab-Bar führt zu allen vier Zielen", async ({ page }) => {
     await page.goto("/");
     for (const [label, heading] of [

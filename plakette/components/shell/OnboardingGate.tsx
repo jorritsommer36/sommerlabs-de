@@ -18,12 +18,16 @@ import { cn } from "@/lib/ui/cn";
 export function OnboardingGate() {
   const [settings, patch] = useSettings();
   const [step, setStep] = useState(0);
-  const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { data: reference } = useReference();
 
-  useEffect(() => {
-    if (!settings.onboardingDone) setOpen(true);
-  }, [settings.onboardingDone]);
+  // Erst nach dem Einhängen entscheiden: Vor der Hydration liefert der
+  // Einstellungs-Store die Standardwerte. Ein Effekt, der nur öffnet, hätte
+  // das Onboarding auch Rückkehrern gezeigt — und nie wieder geschlossen.
+  useEffect(() => setMounted(true), []);
+
+  const open = mounted && !settings.onboardingDone && !dismissed;
 
   const toggle = (country: Country) => {
     const next = settings.countries.includes(country)
@@ -33,8 +37,8 @@ export function OnboardingGate() {
   };
 
   const finish = () => {
+    setDismissed(true);
     patch({ onboardingDone: true });
-    setOpen(false);
   };
 
   return (
@@ -42,7 +46,6 @@ export function OnboardingGate() {
       open={open}
       onOpenChange={(next) => {
         if (!next) finish();
-        else setOpen(true);
       }}
       title={["Willkommen bei PLAKETTE", "Welche Länder sammelst du?", "Auf den Home-Bildschirm"][step]!}
       footer={

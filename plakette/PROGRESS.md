@@ -148,6 +148,26 @@ nicht der Notfall.
 
 **Geprüft:** E2E lädt die Karte, geht offline, lädt neu — die Flächen sind da.
 
+**Zwei Fehler, die erst der Offline-Test sichtbar gemacht hat:**
+
+1. *Navigation Preload verdrängte den Cache.* Ohne Netz schlug die vorgezogene
+   Anfrage fehl, und ihr Fehler gewann gegen die zwischengespeicherte Seite —
+   ein Neuladen endete mit einem Netzwerkfehler statt mit der zuletzt
+   gesehenen Ansicht. Navigation Preload ist jetzt aus, und Seitenaufrufe
+   laufen ausdrücklich über Network First mit fünf Sekunden Zeitlimit. Die
+   Ersatzseite greift nur noch für nie besuchte Seiten.
+
+2. *Das Onboarding erschien Rückkehrern erneut.* Vor der Hydration liefert der
+   Einstellungs-Store die Standardwerte; ein Effekt, der den Dialog nur
+   öffnete und nie schloss, riss ihn damit auch für Nutzer auf, die das
+   Onboarding längst abgeschlossen hatten. Weil ein modaler Dialog die übrige
+   Oberfläche für Hilfstechnik ausblendet, war danach kein Bedienelement mehr
+   erreichbar. Der Dialog leitet seinen Zustand jetzt aus der Einstellung ab
+   und öffnet erst nach dem Einhängen. Ein eigener E2E-Fall hält das fest.
+
+   Das war kein Testartefakt: Es hätte jeden Nutzer mit langsamer Hydration
+   getroffen — auf dem Gerät, für das die App gebaut ist, also regelmäßig.
+
 ---
 
 ## M6 — Konto, Sync, Rangliste, Recht
