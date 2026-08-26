@@ -330,6 +330,7 @@ function buildGermany(prov: Provenance): DraftBundle {
     country: "DE",
     label: "Deutschland",
     dataPending: false,
+    unverified: false,
     pointsBasis: "population",
     regions,
     codes: codes.sort((a, b) => a.code.localeCompare(b.code, "de")),
@@ -489,6 +490,7 @@ function buildItaly(prov: Provenance): DraftBundle {
     country: "IT",
     label: "Italien",
     dataPending: false,
+    unverified: false,
     pointsBasis: "population",
     regions,
     codes: codes.sort((a, b) => a.code.localeCompare(b.code, "it")),
@@ -536,21 +538,111 @@ function buildItaly(prov: Provenance): DraftBundle {
 // Österreich — Quelle offen
 // ---------------------------------------------------------------------------
 
+interface AustriaRaw {
+  source: string;
+  sourceDate: string;
+  regions: { id: string; name: string; geoRef: string }[];
+  codes: { code: string; authority: string; regionId: string; type: string }[];
+}
+
+/**
+ * Österreich.
+ *
+ * Anders als bei Deutschland und Italien stammt dieser Datensatz nicht aus
+ * einer belegten Quelle, sondern aus Modellwissen: In der Bauumgebung war
+ * keine amtliche Quelle erreichbar, und die Bezirkskennzeichen sind nach
+ * § 48 Abs. 3 KFG 1967 behördlich zugewiesen statt als Anlage abgedruckt.
+ *
+ * Der Betreiber hat die Aufnahme ausdrücklich gewünscht. Die Unsicherheit
+ * wird deshalb nicht versteckt, sondern durchgereicht: `unverified` steht auf
+ * true, jeder Eintrag nennt die Herkunft im Feld `source`, und die Oberfläche
+ * weist es an jeder Stelle aus, an der österreichische Zeichen auftauchen.
+ */
 function buildAustria(): DraftBundle {
+  const raw = read<AustriaRaw>("at-codes.json");
+
+  const regions: Region[] = raw.regions.map((r) => ({
+    id: r.id,
+    country: "AT" as const,
+    name: r.name,
+    type: "Bundesland_AT" as const,
+    codeCount: 0,
+    geoRef: r.geoRef,
+  }));
+  const regionIds = new Set(regions.map((r) => r.id));
+
+  const codes: PlateCode[] = raw.codes.map((c) => {
+    if (!regionIds.has(c.regionId)) {
+      throw new Error(`AT: ${c.code} verweist auf unbekannte Region ${c.regionId}`);
+    }
+    return {
+      id: `at-${c.code.toLowerCase()}`,
+      country: "AT" as const,
+      code: c.code,
+      authority: c.authority,
+      regionId: c.regionId,
+      derivation: null,
+      status: "active" as const,
+      vehicleCount: null,
+      centroid: null,
+      areaKm2: null,
+      population: null,
+      notes: c.type === "Statutarstadt" ? "Statutarstadt" : null,
+      sharedWith: [],
+      // Ohne Bestands- oder Einwohnerzahlen gibt es kein Raritätsgefälle.
+      // Alle Zeichen tragen deshalb denselben Wert, offen ausgewiesen über
+      // pointsBasis: "uniform".
+      points: 5,
+      source: raw.source,
+      sourceDate: raw.sourceDate,
+    };
+  });
+
+  for (const r of regions) r.codeCount = codes.filter((c) => c.regionId === r.id).length;
+
   return {
     country: "AT",
     label: "Österreich",
-    dataPending: true,
+    dataPending: false,
+    unverified: true,
     pointsBasis: "uniform",
-    regions: [],
-    codes: [],
+    regions,
+    codes: codes.sort((a, b) => a.code.localeCompare(b.code, "de")),
     specialSets: [],
-    sources: [],
+    sources: [
+      {
+        id: "at-modellwissen",
+        title: "Bezirks- und Statutarstadt-Kennzeichen Österreichs",
+        publisher: "Modellwissen (Claude) — keine amtliche Quelle",
+        license: "keine",
+        url: "https://www.bmi.gv.at/",
+        sourceDate: raw.sourceDate,
+        note: "NICHT AMTLICH GEPRÜFT. In der Bauumgebung war keine amtliche Quelle erreichbar; der Betreiber hat die Aufnahme dennoch gewünscht. Abgleich gegen das BMI-Verzeichnis mit data/raw/at-pruefliste.md.",
+      },
+    ],
     openItems: [
       {
-        field: "codes",
+        field: "Zuordnung Zeichen → Bezirk",
         reason:
-          "Für die österreichischen Bezirks- und Statutarstadt-Kennzeichen liegt in dieser Umgebung keine belegte, maschinell verwertbare Quelle vor. Die Kennzeichen sind nach § 48 Abs. 3 KFG 1967 behördlich zugewiesen und nicht als Anlage im Rechtsbestand abgedruckt; die Verzeichnisse des BMI und von data.gv.at sind nicht erreichbar. Es wird nichts geraten — siehe DATA_SOURCES.md, Abschnitt Österreich.",
+          "Alle 94 Einträge stammen aus Modellwissen und sind nicht gegen eine amtliche Quelle geprüft. Ein falsch zugeordneter Bezirk ist möglich. Die Prüfliste unter data/raw/at-pruefliste.md dient dem Abgleich.",
+        affected: codes.length,
+      },
+      {
+        field: "status: historic",
+        reason:
+          "Aufgelöste Bezirke wie Wien-Umgebung (WU) oder die 2012/2013 zusammengelegten steirischen Bezirke sind nicht enthalten. Ihre Kennzeichen begegnen weiterhin im Straßenverkehr, doch ohne belegte Quelle wird nichts aufgenommen.",
+        affected: 0,
+      },
+      {
+        field: "vehicleCount/population",
+        reason:
+          "Keine Bestands- oder Einwohnerzahlen je Bezirk verfügbar. Alle Zeichen tragen denselben Punktwert; pointsBasis steht auf uniform.",
+        affected: codes.length,
+      },
+      {
+        field: "specialSets",
+        reason:
+          "Sonderkennzeichen für Bundesdienst, Exekutive, Bundesheer und Diplomatie nur mit belegter Quelle. Für Österreich liegt keine vor.",
         affected: 0,
       },
     ],
@@ -677,7 +769,9 @@ function main() {
     allErrors.push(...errors);
 
     log("");
-    log(`${bundle.country} — ${bundle.label}${bundle.dataPending ? "  [Quelle offen]" : ""}`);
+    log(
+      `${bundle.country} — ${bundle.label}${bundle.dataPending ? "  [Quelle offen]" : ""}${bundle.unverified ? "  [NICHT AMTLICH GEPRÜFT]" : ""}`,
+    );
     log("-".repeat(72));
     log(`  Unterscheidungszeichen : ${bundle.codes.length}`);
     log(`  Regionen               : ${bundle.regions.length}`);
@@ -719,6 +813,7 @@ function main() {
     country: b.country,
     label: b.label,
     dataPending: b.dataPending,
+    unverified: b.unverified,
     codeCount: b.codes.length,
     regionCount: b.regions.length,
     specialCount: b.specialSets.reduce((n, s) => n + s.codes.length, 0),

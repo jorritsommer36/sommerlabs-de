@@ -28,6 +28,8 @@ import {
 } from "@/lib/collection/store";
 import { search } from "@/lib/lookup/resolve";
 import { useCapture } from "@/components/capture/CaptureProvider";
+import { UnverifiedNote } from "@/components/collection/UnverifiedNote";
+import { COUNTRY_LABEL } from "@/lib/reference/types";
 
 export function CollectionScreen() {
   const { data: reference } = useReference();
@@ -161,6 +163,9 @@ export function CollectionScreen() {
                 regions={stats.regions.filter((r) => r.country === country)}
                 dataPending={reference.bundles[country].dataPending}
               />
+              {reference.bundles[country].unverified ? (
+                <UnverifiedNote country={COUNTRY_LABEL[country]} className="mt-3" />
+              ) : null}
             </Card>
           ))}
 

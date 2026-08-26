@@ -17,6 +17,7 @@ import { Plate } from "@/components/plate/Plate";
 import { Seal } from "@/components/plate/Seal";
 import { RegionMap } from "@/components/map/RegionMap";
 import { PhotoProof } from "@/components/collection/PhotoProof";
+import { UnverifiedNote } from "@/components/collection/UnverifiedNote";
 import { useReference, useSightings } from "@/lib/collection/store";
 import { recordSighting, setNote, softDelete, undoRecord } from "@/lib/collection/actions";
 import { useSnackbar } from "@/components/ui/Snackbar";
@@ -167,6 +168,9 @@ export function PlateDetailScreen({ codeId }: { codeId: string }) {
             <Row label="Gleiches Zeichen" value={plate.sharedWith.join(", ")} />
           ) : null}
         </dl>
+        {bundle.unverified ? (
+          <UnverifiedNote country={bundle.label} className="mt-3" />
+        ) : null}
         {bundle.pointsBasis === "population" ? (
           <p className="mt-3 border-t border-[var(--border)] pt-2 text-xs text-[var(--fg-muted)]">
             Der Punktwert beruht auf der Einwohnerzahl. Der Fahrzeugbestand je Zulassungsbezirk liegt

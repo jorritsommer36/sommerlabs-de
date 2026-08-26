@@ -42,6 +42,11 @@ export default async function Datenquellen() {
                 Quelle ausstehend
               </span>
             ) : null}
+            {bundle.unverified ? (
+              <span className="ml-2 rounded-full bg-[var(--color-badge-orange)]/15 px-2 py-0.5 text-xs font-normal text-[var(--color-badge-orange)]">
+                nicht amtlich geprüft
+              </span>
+            ) : null}
           </h2>
           <p className="tabular mt-1 text-xs text-[var(--fg-muted)]">
             {bundle.codeCount} Unterscheidungszeichen · {bundle.regionCount} Regionen ·{" "}

@@ -95,6 +95,13 @@ export const countryBundleSchema = z.object({
   label: z.string(),
   /** true, wenn für dieses Land noch keine belegte Quelle vorliegt. */
   dataPending: z.boolean(),
+  /**
+   * true, wenn die Zuordnungen dieses Landes nicht aus einer belegten Quelle
+   * stammen, sondern aus Modellwissen. Die Oberfläche muss das sichtbar
+   * ausweisen — ein ungeprüfter Datensatz darf nicht wie ein amtlicher
+   * aussehen.
+   */
+  unverified: z.boolean(),
   pointsBasis: pointsBasisSchema,
   regions: z.array(regionSchema),
   codes: z.array(plateCodeSchema),

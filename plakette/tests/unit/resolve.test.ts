@@ -60,6 +60,25 @@ describe("resolve gegen die echten Referenzdaten", () => {
     expect(result.state).toBe("exact");
   });
 
+  it("löst österreichische Zeichen auf", () => {
+    const w = resolve("W", reference, ["AT"]);
+    expect(w.state).toBe("exact");
+    expect(w.matches[0]?.authority).toBe("Wien");
+
+    const g = resolve("G", reference, ["AT"]);
+    expect(g.matches[0]?.authority).toBe("Graz");
+  });
+
+  it("meldet K als mehrdeutig zwischen Köln und Klagenfurt", () => {
+    // Das Beispiel aus dem Briefing: dasselbe Zeichen in zwei Ländern.
+    const result = resolve("K", reference, ["DE", "AT"]);
+    expect(result.state).toBe("ambiguous");
+    const countries = result.matches.map((m) => m.country);
+    expect(countries).toContain("DE");
+    expect(countries).toContain("AT");
+    expect(result.matches.find((m) => m.country === "AT")?.authority).toMatch(/Klagenfurt/);
+  });
+
   it("findet über Länder hinweg und meldet Mehrdeutigkeit", () => {
     // MI ist eine italienische Sigla; über beide Länder gesucht bleibt sie
     // eindeutig, weil das deutsche Verzeichnis MI ebenfalls kennt.

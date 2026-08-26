@@ -18,6 +18,7 @@ import { PercentBadge } from "@/components/progress/Percent";
 import { ProgressBar } from "@/components/progress/ProgressBar";
 import { useReference, useSightings } from "@/lib/collection/store";
 import { useCapture } from "@/components/capture/CaptureProvider";
+import { UnverifiedNote } from "@/components/collection/UnverifiedNote";
 import { cn } from "@/lib/ui/cn";
 
 type Filter = "all" | "collected" | "missing";
@@ -116,6 +117,9 @@ export function RegionScreen({ regionId }: { regionId: string }) {
           />
         </div>
         <ProgressBar collected={collected} total={total} className="mt-2" label={region.name} />
+        {reference.bundles[region.country].unverified ? (
+          <UnverifiedNote country={reference.bundles[region.country].label} compact className="mt-2" />
+        ) : null}
       </header>
 
       <div className="mb-2 flex gap-2" role="group" aria-label="Filter">

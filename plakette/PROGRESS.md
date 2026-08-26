@@ -265,13 +265,62 @@ liegt beim Betreiber und ist in `DATA_SOURCES.md` als solche festgehalten.
 
 ---
 
+---
+
+## Nachtrag — Österreich
+
+**Aufgenommen, aber ungeprüft.** Vor der Aufnahme habe ich erneut gesucht:
+npm mit einem Dutzend Suchbegriffen, jsr, PyPI, das österreichische
+Rechtsinformationssystem. Ergebnis: Der einzige erreichbare österreichische
+Datensatz ist eine Postleitzahlenliste ohne Kennzeichen. Die Kennzeichen sind
+nach § 48 Abs. 3 KFG 1967 behördlich zugewiesen und stehen in keiner Anlage
+des Rechtsbestands; BMI und data.gv.at sind durch die Netzrichtlinie gesperrt.
+
+Der Betreiber hat die Aufnahme daraufhin ausdrücklich gewünscht. Die 94
+politischen Bezirke — 79 Bezirke, 14 Statutarstädte und Wien — stammen deshalb
+aus Modellwissen.
+
+**Die Unsicherheit wird durchgereicht, nicht versteckt:**
+
+- Das Bundle trägt `unverified: true`, jeder Eintrag nennt im Feld `source`
+  seine Herkunft.
+- Die App weist es an jeder Stelle aus, an der österreichische Zeichen
+  erscheinen: Startbildschirm, Sammlung, Regionsliste, Detailansicht und
+  Datenquellen-Seite.
+- `data/raw/at-pruefliste.md` listet alle 94 Einträge nach Bundesland als
+  Checkliste zum Abgleich gegen das BMI-Verzeichnis. Erzeugt mit
+  `pnpm tsx scripts/at-checklist.ts`.
+- Ein Test hält fest, dass Österreich als ungeprüft markiert bleibt, solange
+  die Quelle nicht gewechselt hat — und dass Deutschland und Italien es nicht
+  sind.
+
+**Eine Strukturprüfung stützt die Zahlen:** 15 Statutarstädte (einschließlich
+Wien) plus 79 Bezirke ergeben 94 — genau die amtliche Zahl der politischen
+Bezirke Österreichs. Über die Zuordnung einzelner Kürzel sagt das nichts, über
+die Vollständigkeit der Struktur schon.
+
+**Punktwerte einheitlich.** Ohne Bestands- oder Einwohnerzahlen gibt es kein
+Raritätsgefälle; alle österreichischen Zeichen tragen fünf Punkte, und
+`pointsBasis` steht offen auf `uniform`.
+
+**Nicht enthalten:** aufgelöste Bezirke wie Wien-Umgebung oder die 2012/2013
+zusammengelegten steirischen. Ihre Kennzeichen begegnen weiterhin im
+Straßenverkehr und wären als `historic` die wertvollsten Funde — aber je
+weiter zurück, desto unsicherer das Modellwissen. Dort ist die Grenze gezogen.
+
+Nebenbei erfüllt sich damit ein Beispiel aus dem Briefing: `K` löst jetzt
+mehrdeutig zu Köln und Klagenfurt auf, in korrekter Landesoptik. Ein Test hält
+es fest.
+
+---
+
 ## Prüfstand
 
 | | |
 |---|---|
 | `pnpm build` | grün |
 | `pnpm typecheck` | grün |
-| `pnpm test` | 181 Tests, grün |
+| `pnpm test` | 186 Tests, grün |
 | `pnpm test:e2e` | 92 Läufe über vier iPhone-Profile, grün |
 | `pnpm data:build` | Validierung bestanden |
 | Initiales JS, größte Route | 177 kB gzip — Budget 180 kB |

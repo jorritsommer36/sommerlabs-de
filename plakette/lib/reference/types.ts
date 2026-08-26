@@ -41,6 +41,8 @@ export interface BundleIndexEntry {
   country: "DE" | "AT" | "IT";
   label: string;
   dataPending: boolean;
+  /** Zuordnungen stammen aus Modellwissen, nicht aus einer belegten Quelle. */
+  unverified: boolean;
   codeCount: number;
   regionCount: number;
   specialCount: number;

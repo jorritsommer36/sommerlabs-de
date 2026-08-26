@@ -10,7 +10,7 @@ import { countryBundleSchema, CODE_PATTERN, type CountryBundle } from "@/data/sc
  */
 const EXPECTED = {
   DE: { codes: 697, regions: 16, special: 34 },
-  AT: { codes: 0, regions: 0, special: 0 },
+  AT: { codes: 94, regions: 9, special: 0 },
   IT: { codes: 107, regions: 20, special: 0 },
 } as const;
 
@@ -93,10 +93,38 @@ describe("Referenzbundles", () => {
     });
   }
 
-  it("weist Österreich offen als ausstehend aus", () => {
+  it("weist Österreich als nicht amtlich geprüft aus", () => {
+    // Der Datensatz stammt aus Modellwissen. Er darf im Bundle nicht wie ein
+    // belegter aussehen — sonst verlässt sich die Oberfläche zu Recht darauf.
     const at = load("at");
-    expect(at.dataPending).toBe(true);
-    expect(at.openItems.length).toBeGreaterThan(0);
+    expect(at.dataPending).toBe(false);
+    expect(at.unverified).toBe(true);
+    expect(at.sources[0]?.publisher).toMatch(/keine amtliche Quelle/i);
+    expect(at.sources[0]?.note).toMatch(/NICHT AMTLICH GEPRÜFT/);
+    for (const code of at.codes) {
+      expect(code.source).toMatch(/nicht amtlich verifiziert/i);
+    }
+  });
+
+  it("kennzeichnet Deutschland und Italien als belegt", () => {
+    for (const country of ["de", "it"] as const) {
+      expect(load(country).unverified).toBe(false);
+    }
+  });
+
+  it("bildet die österreichische Bezirksstruktur vollständig ab", () => {
+    // 94 politische Bezirke: 79 Bezirke, 14 Statutarstädte und Wien.
+    const at = load("at");
+    expect(at.codes).toHaveLength(94);
+    expect(at.regions).toHaveLength(9);
+    const statutar = at.codes.filter((c) => c.notes === "Statutarstadt").length;
+    expect(statutar).toBe(15);
+  });
+
+  it("vergibt in Österreich mangels Bestandszahlen einheitliche Punkte", () => {
+    const at = load("at");
+    expect(at.pointsBasis).toBe("uniform");
+    expect(new Set(at.codes.map((c) => c.points))).toEqual(new Set([5]));
   });
 
   it("belegt jedes Sonderkennzeichen mit einer Rechtsgrundlage", () => {

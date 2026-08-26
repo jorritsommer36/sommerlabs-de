@@ -20,6 +20,7 @@ import { formatDate } from "@/lib/ui/format";
 import { COUNTRY_LABEL } from "@/lib/reference/types";
 import { localDayKey } from "@/lib/streak";
 import { useCapture } from "@/components/capture/CaptureProvider";
+import { UnverifiedNote } from "@/components/collection/UnverifiedNote";
 
 export function StartScreen() {
   const { data: reference, error } = useReference();
@@ -213,16 +214,11 @@ export function StartScreen() {
         )}
       </Card>
 
-      {reference.bundles.AT.dataPending && countries.includes("AT") ? (
-        <Card className="border-dashed">
-          <p className="text-sm font-medium">Österreich: Datenquelle ausstehend</p>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
-            Für die österreichischen Bezirkskennzeichen liegt noch keine belegte Quelle vor.
-            Geraten wird nichts — sobald der Datensatz da ist, erscheinen die Zeichen hier
-            automatisch.
-          </p>
-        </Card>
-      ) : null}
+      {countries
+        .filter((c) => reference.bundles[c].unverified)
+        .map((c) => (
+          <UnverifiedNote key={c} country={COUNTRY_LABEL[c]} />
+        ))}
     </div>
   );
 }

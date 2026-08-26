@@ -129,41 +129,66 @@ Wechsel auf die KBA-Liste auffällt.
 
 ## Österreich
 
-**Für Österreich liegt kein Datensatz vor.** Das Land ist in der App
-vollständig angelegt — Länderchip, Schildoptik, Auflösung, Karte — und meldet
-offen „Datenquelle ausstehend“. Geraten wird nichts.
+> ### ⚠ Nicht amtlich geprüft
+>
+> **Die 94 österreichischen Einträge stammen aus dem Modellwissen von Claude,
+> nicht aus einer belegten Quelle.** Einzelne Zuordnungen können falsch sein.
+>
+> Der Betreiber hat die Aufnahme ausdrücklich gewünscht, nachdem sich gezeigt
+> hatte, dass keine Quelle erreichbar ist, und die Unsicherheit akzeptiert.
+> Das ist seine Entscheidung und hier als solche festgehalten.
+>
+> Die Unsicherheit wird nicht versteckt: Das Bundle trägt `unverified: true`,
+> jeder Eintrag nennt im Feld `source` seine Herkunft, und die App weist es an
+> jeder Stelle aus, an der österreichische Zeichen erscheinen — auf dem Start-
+> bildschirm, in der Sammlung, in der Regionsliste und in der Detailansicht.
 
-Warum: Die österreichischen Bezirkskennzeichen sind nach **§ 48 Abs. 3 KFG
-1967** behördlich zugewiesen und nicht als Anlage im Rechtsbestand abgedruckt.
-Eine Prüfung des österreichischen Rechtsinformationssystems (RIS) bestätigt,
-dass weder KFG noch KDV 1967 ein Verzeichnis der Kürzel enthalten; § 25d KDV
-regelt nur Ausgestaltung und Abmessungen der Kennzeichentafeln. Die
-Verzeichnisse des BMI und von `data.gv.at` waren nicht erreichbar, und in den
-Paketregistries existiert kein entsprechender Datensatz.
+| | |
+|---|---|
+| **Datensatz** | 94 politische Bezirke: 79 Bezirke, 14 Statutarstädte und Wien |
+| **Herkunft** | Modellwissen (Claude) — keine amtliche Quelle |
+| **Stand** | 2026-08-26 |
+| **Lizenz** | keine |
+| **Punktgrundlage** | `uniform` — ohne Bestands- oder Einwohnerzahlen gibt es kein Raritätsgefälle, alle Zeichen tragen 5 Punkte |
 
-### Wie Österreich gefüllt wird
+### Warum keine Quelle erreichbar war
 
-Die Pipeline braucht eine Datei `data/raw/at-codes.json` in dieser Form:
+Die österreichischen Bezirkskennzeichen sind nach **§ 48 Abs. 3 KFG 1967**
+behördlich zugewiesen und nicht als Anlage im Rechtsbestand abgedruckt. Eine
+Prüfung des österreichischen Rechtsinformationssystems (RIS) bestätigt, dass
+weder KFG noch KDV 1967 ein Verzeichnis der Kürzel enthalten; § 25d KDV regelt
+nur Ausgestaltung und Abmessungen der Kennzeichentafeln.
 
-```json
-[
-  {
-    "code": "W",
-    "authority": "Wien",
-    "region": "Wien",
-    "population": 1982000,
-    "source": "…",
-    "sourceDate": "2026-01-01"
-  }
-]
+Gesucht wurde in allen erreichbaren Registries — npm (ein Dutzend Suchbegriffe),
+jsr, PyPI — sowie im RIS. Der einzige österreichische Datensatz, der sich fand,
+ist eine Postleitzahlenliste ohne Kennzeichen. Die Verzeichnisse des BMI und
+`data.gv.at` sind durch die Netzrichtlinie der Bauumgebung gesperrt.
+
+### Abgleich gegen die amtliche Liste
+
+`data/raw/at-pruefliste.md` enthält alle 94 Einträge als Checkliste, nach
+Bundesland gruppiert. Erzeugt wird sie mit:
+
+```bash
+pnpm tsx scripts/at-checklist.ts
 ```
 
-Danach genügt ein Lauf von `pnpm data:build`; Codeänderungen sind nicht nötig.
-Als Primärquellen kommen infrage: das Verzeichnis des Bundesministeriums für
-Inneres, `data.gv.at` (Statistik Austria, CC BY 4.0) für Bezirke und
-Bevölkerung sowie die Sonderkennzeichen für Bundesdienst, Exekutive,
-Bundesheer und Diplomatie — jeweils mit belegter Fundstelle, bevor sie
-übernommen werden.
+Vorgehen: Liste gegen das BMI-Verzeichnis durchgehen, Abweichungen in
+`data/raw/at-codes.json` korrigieren, `pnpm data:build` laufen lassen. Die
+Validierung meldet Doppelungen und Musterverstöße von selbst.
+
+Ist alles geprüft, in `scripts/build-reference-data.ts` in `buildAustria()`
+`unverified` auf `false` setzen und `source` auf die amtliche Quelle ändern —
+damit verschwindet der Warnhinweis aus der App.
+
+### Offene Punkte Österreich
+
+| Feld | Warum offen | Was es bräuchte |
+|---|---|---|
+| Zuordnung Zeichen → Bezirk | Aus Modellwissen, nicht geprüft | BMI-Verzeichnis, Abgleich über die Prüfliste |
+| `status: historic` | Aufgelöste Bezirke wie Wien-Umgebung oder die 2012/2013 zusammengelegten steirischen Bezirke fehlen. Ihre Kennzeichen begegnen weiterhin im Straßenverkehr und wären die wertvollsten Funde | Belegte Quelle zu den aufgehobenen Bezirken |
+| `vehicleCount`, `population` | Keine Zahlen je Bezirk | Statistik Austria über `data.gv.at` |
+| `specialSets` | Bundesdienst, Exekutive, Bundesheer, Diplomatie — nur mit belegter Quelle | BMI bzw. §§ 48 f. KFG 1967 |
 
 ---
 

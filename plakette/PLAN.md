@@ -49,14 +49,22 @@ Veröffentlichungszeitpunkte als `sourceDate` fest. Der Austausch gegen die
 Primärquellen ist ein Eingriff an genau einer Stelle — siehe
 `DATA_SOURCES.md`, Abschnitt „Wechsel auf die Primärquellen“.
 
-**A-3 — Österreich startet ohne Datensatz.**
-Für die österreichischen Bezirkskennzeichen existiert keine erreichbare,
-maschinell verwertbare Quelle. Sie sind nach § 48 Abs. 3 KFG 1967 behördlich
-zugewiesen und nicht als Anlage im Rechtsbestand abgedruckt; die Verzeichnisse
-des BMI und von data.gv.at sind gesperrt. Geraten wird nichts. Das Land ist in
-der App vollständig angelegt — Chip, Schildoptik, Lookup, Karte — und meldet
-offen „Datenquelle ausstehend“. Sobald `data/raw/at-codes.json` vorliegt, füllt
-ein Lauf von `pnpm data:build` das Land ohne Codeänderung.
+**A-3 — Österreich aus Modellwissen, sichtbar ungeprüft.**
+Für die österreichischen Bezirkskennzeichen war keine Quelle erreichbar: Sie
+sind nach § 48 Abs. 3 KFG 1967 behördlich zugewiesen und nicht als Anlage im
+Rechtsbestand abgedruckt, und die Verzeichnisse des BMI und von data.gv.at sind
+durch die Netzrichtlinie gesperrt. Gesucht wurde in npm, jsr, PyPI und im RIS.
+
+Ursprünglich blieb das Land deshalb leer. Auf ausdrücklichen Wunsch des
+Betreibers sind die 94 Bezirke und Statutarstädte nun aus Modellwissen
+aufgenommen — mit der Unsicherheit, die das mit sich bringt, und der
+Entscheidung des Betreibers, sie zu tragen.
+
+Versteckt wird sie nicht: Das Bundle trägt `unverified: true`, jeder Eintrag
+nennt seine Herkunft im Feld `source`, und die App weist es an jeder Stelle aus,
+an der österreichische Zeichen erscheinen. `data/raw/at-pruefliste.md` dient dem
+Abgleich gegen das amtliche Verzeichnis; danach genügt ein Lauf von
+`pnpm data:build`.
 
 **A-4 — Karte auf Regionsebene.**
 Kreisgeometrien (BKG VG250) sind nicht erreichbar. Die Karte färbt deshalb
