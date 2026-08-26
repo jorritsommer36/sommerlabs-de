@@ -4,7 +4,8 @@
  * Freunde (F-20). Verbindung über den Freundescode, danach die
  * Vergleichsansicht: „Du hast 412, er hat 388 — ihm fehlen 5, die du hast.“
  */
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, RefreshCw, UserPlus } from "lucide-react";
 import { Card, CardTitle, EmptyState } from "@/components/ui/Card";
@@ -21,6 +22,19 @@ interface Friend {
   handle: string | null;
   status: string;
   plateCodeIds: string[];
+}
+
+/**
+ * Deep-Link: /profil/freunde?code=ABCD1234 trägt den Freundescode ein, damit
+ * ein geteilter Link oder QR-Code direkt zum Verbinden führt (F-20).
+ */
+function CodeFromLink({ onCode }: { onCode: (code: string) => void }) {
+  const params = useSearchParams();
+  const code = params.get("code");
+  useEffect(() => {
+    if (code) onCode(normalizeFriendCode(code));
+  }, [code, onCode]);
+  return null;
 }
 
 export function FriendsScreen() {
@@ -55,6 +69,10 @@ export function FriendsScreen() {
         Freunde
       </h1>
 
+      <Suspense fallback={null}>
+        <CodeFromLink onCode={setInput} />
+      </Suspense>
+
       {!account.configured ? (
         <Card>
           <p className="text-sm">Für diese Installation ist kein Server eingerichtet.</p>
@@ -76,6 +94,15 @@ export function FriendsScreen() {
             <p className="select-all rounded-[var(--radius-card)] bg-[var(--bg-sunken)] p-4 text-center font-mono text-xl tracking-[0.3em]">
               {friendCode ?? "—"}
             </p>
+            {friendCode ? (
+              <p className="mt-2 break-all text-center text-xs text-[var(--fg-muted)]">
+                Zum Teilen:{" "}
+                <span className="select-all">
+                  {typeof window !== "undefined" ? window.location.origin : ""}
+                  /profil/freunde?code={friendCode}
+                </span>
+              </p>
+            ) : null}
             <Button
               className="mt-3 w-full"
               onClick={async () => {

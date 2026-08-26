@@ -6,7 +6,7 @@
  * schwerer zu verzerren.
  */
 import { NextResponse } from "next/server";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { currentUserId } from "@/lib/api/session";
 import { isConfigured, schema, withRetry } from "@/lib/db/server";
@@ -15,7 +15,8 @@ import { weekStart } from "@/lib/api/handles";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const loadTop = unstable_cache(
+/** Wochenliga: der Score einer einzelnen Kalenderwoche. */
+const loadWeek = unstable_cache(
   async (week: string, country: string) =>
     withRetry((db) =>
       db
@@ -24,7 +25,6 @@ const loadTop = unstable_cache(
           handle: schema.users.handle,
           score: schema.leaderboardWeek.score,
           plateCount: schema.leaderboardWeek.plateCount,
-          rank: sql<number>`rank() over (order by ${schema.leaderboardWeek.score} desc)`.as("rank"),
         })
         .from(schema.leaderboardWeek)
         .innerJoin(schema.users, eq(schema.users.id, schema.leaderboardWeek.userId))
@@ -38,7 +38,40 @@ const loadTop = unstable_cache(
         .orderBy(desc(schema.leaderboardWeek.score))
         .limit(100),
     ),
-  ["leaderboard"],
+  ["leaderboard-week"],
+  { revalidate: 60 },
+);
+
+/**
+ * Gesamtliste: die Anzahl der insgesamt gesammelten Zeichen je Land. Sie
+ * kommt aus den Sichtungen selbst, nicht aus der Wochentabelle — dort steht
+ * bewusst nur, was je Woche hinzugekommen ist.
+ */
+const loadAllTime = unstable_cache(
+  async (country: string) =>
+    withRetry((db) =>
+      db
+        .select({
+          userId: schema.sightings.userId,
+          handle: schema.users.handle,
+          score: sql<number>`count(*)::int`.as("score"),
+          plateCount: sql<number>`count(*)::int`.as("plate_count"),
+        })
+        .from(schema.sightings)
+        .innerJoin(schema.users, eq(schema.users.id, schema.sightings.userId))
+        .where(
+          and(
+            eq(schema.users.leaderboardOptIn, true),
+            isNull(schema.users.deletedAt),
+            isNull(schema.sightings.deletedAt),
+            sql`upper(split_part(${schema.sightings.plateCodeId}, '-', 1)) = ${country}`,
+          ),
+        )
+        .groupBy(schema.sightings.userId, schema.users.handle)
+        .orderBy(desc(sql`count(*)`))
+        .limit(100),
+    ),
+  ["leaderboard-alltime"],
   { revalidate: 60 },
 );
 
@@ -49,24 +82,27 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const country = (url.searchParams.get("country") ?? "DE").slice(0, 2).toUpperCase();
+  const scope = url.searchParams.get("scope") === "alltime" ? "alltime" : "week";
   const week = url.searchParams.get("week") ?? weekStart();
 
-  const entries = await loadTop(week, country);
+  const entries = scope === "alltime" ? await loadAllTime(country) : await loadWeek(week, country);
   const userId = await currentUserId();
-  const own = userId ? (entries.find((e) => e.userId === userId) ?? null) : null;
+
+  const ranked = entries.map((e, i) => ({
+    rank: i + 1,
+    handle: e.handle ?? "ohne Namen",
+    score: e.score,
+    plateCount: e.plateCount,
+    isOwn: e.userId === userId,
+  }));
 
   return NextResponse.json({
     configured: true,
-    week,
+    scope,
+    week: scope === "week" ? week : null,
     country,
-    entries: entries.map((e, i) => ({
-      rank: i + 1,
-      handle: e.handle ?? "ohne Namen",
-      score: e.score,
-      plateCount: e.plateCount,
-      isOwn: e.userId === userId,
-    })),
-    own,
+    entries: ranked,
+    own: ranked.find((e) => e.isOwn) ?? null,
   });
 }
 

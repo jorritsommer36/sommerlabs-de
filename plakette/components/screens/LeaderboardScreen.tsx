@@ -27,12 +27,14 @@ export function LeaderboardScreen() {
   const account = useAccount();
   const countries = useActiveCountries();
   const [country, setCountry] = useState<Country>(countries[0] ?? "DE");
+  const [scope, setScope] = useState<"week" | "alltime">("week");
   const [entries, setEntries] = useState<Entry[] | null>(null);
 
   useEffect(() => {
     if (!account.optIn) return;
     let cancelled = false;
-    fetch(`/api/leaderboard?country=${country}`)
+    setEntries(null);
+    fetch(`/api/leaderboard?country=${country}&scope=${scope}`)
       .then((r) => r.json())
       .then((data: { entries?: Entry[] }) => {
         if (!cancelled) setEntries(data.entries ?? []);
@@ -43,7 +45,7 @@ export function LeaderboardScreen() {
     return () => {
       cancelled = true;
     };
-  }, [country, account.optIn]);
+  }, [country, scope, account.optIn]);
 
   return (
     <div className="space-y-4 px-4 py-4">
@@ -109,12 +111,38 @@ export function LeaderboardScreen() {
             </div>
           ) : null}
 
+          <div className="flex gap-2" role="tablist" aria-label="Zeitraum">
+            {(["week", "alltime"] as const).map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="tab"
+                aria-selected={scope === s}
+                onClick={() => setScope(s)}
+                className={cn(
+                  "min-h-11 flex-1 rounded-full border text-sm",
+                  scope === s
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                    : "border-[var(--border)] bg-[var(--bg-sunken)] text-[var(--fg-muted)]",
+                )}
+              >
+                {s === "week" ? "Diese Woche" : "Gesamt"}
+              </button>
+            ))}
+          </div>
+
           <Card>
-            <CardTitle>Diese Woche</CardTitle>
+            <CardTitle>{scope === "week" ? "Diese Woche" : "Gesamtliste"}</CardTitle>
             {entries === null ? (
               <p className="text-sm text-[var(--fg-muted)]">Lädt …</p>
             ) : entries.length === 0 ? (
-              <EmptyState text="Noch keine Einträge in dieser Woche. Der erste Fund bringt dich auf die Liste." />
+              <EmptyState
+                text={
+                  scope === "week"
+                    ? "Noch keine Einträge in dieser Woche. Der erste Fund bringt dich auf die Liste."
+                    : "Noch keine Einträge. Der erste Fund bringt dich auf die Liste."
+                }
+              />
             ) : (
               <ol className="space-y-1">
                 {entries.map((e) => (
@@ -128,7 +156,7 @@ export function LeaderboardScreen() {
                     <span className="tabular w-7 shrink-0 text-right text-sm font-semibold">{e.rank}</span>
                     <span className="min-w-0 flex-1 truncate text-sm">{e.handle}</span>
                     <span className="tabular shrink-0 text-sm text-[var(--fg-muted)]">
-                      {e.plateCount} neu
+                      {e.plateCount} {scope === "week" ? "neu" : "Zeichen"}
                     </span>
                   </li>
                 ))}
