@@ -12,7 +12,6 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Sighting, type Trip } from "@/lib/db/local";
 import { fetchReference, type ReferenceData } from "@/lib/reference";
 import { computeStreak, localDayKey, type StreakResult } from "@/lib/streak";
-import { BADGES, type Badge, type BadgeContext, type BadgeProgress } from "@/lib/badges/catalog";
 import { useSettings } from "@/lib/settings/use-settings";
 import type { Country } from "@/lib/reference/types";
 
@@ -94,8 +93,10 @@ export interface CollectionStats {
   almostDone: RegionProgress[];
   streak: StreakResult;
   recent: Sighting[];
-  badges: { badge: Badge; progress: BadgeProgress }[];
   homeRegionId: string | null;
+  /** Roh-Sichtungen und Fahrtzähler — Grundlage der Abzeichen (siehe useBadges). */
+  sightings: Sighting[];
+  tripCounts: number[];
   /** Aktivste Region der letzten 30 Tage (F-07). */
   activeRegion: RegionProgress | null;
 }
@@ -118,8 +119,9 @@ export function useCollectionStats(): CollectionStats {
         almostDone: [],
         streak: { current: 0, best: 0, jokersUsed: 0, activeToday: false, lastDay: null },
         recent: [],
-        badges: [],
         homeRegionId: null,
+        sightings: [],
+        tripCounts: [],
         activeRegion: null,
       };
     }
@@ -219,17 +221,6 @@ export function useCollectionStats(): CollectionStats {
       (t) => sightings.filter((s) => s.tripId === t.id).length,
     );
 
-    const ctx: BadgeContext = {
-      reference,
-      sightings,
-      byId,
-      streakCurrent: streak.current,
-      streakBest: streak.best,
-      tripCounts,
-      homeRegionId,
-    };
-    const badges = BADGES.map((badge) => ({ badge, progress: badge.evaluate(ctx) }));
-
     return {
       ready: true,
       total: sightings.length,
@@ -239,8 +230,9 @@ export function useCollectionStats(): CollectionStats {
       almostDone,
       streak,
       recent,
-      badges,
       homeRegionId,
+      sightings,
+      tripCounts,
       activeRegion,
     };
   }, [reference, sightings, trips]);

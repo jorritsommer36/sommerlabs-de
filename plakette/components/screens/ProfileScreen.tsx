@@ -11,6 +11,7 @@ import { ProgressRing } from "@/components/progress/ProgressRing";
 import { BadgeGrid } from "@/components/progress/BadgeGrid";
 import { StatsPanel } from "@/components/progress/StatsPanel";
 import { useActiveCountries, useCollectionStats, useReference } from "@/lib/collection/store";
+import { useBadges } from "@/lib/badges/use-badges";
 import { COUNTRY_LABEL } from "@/lib/reference/types";
 
 const LINKS = [
@@ -25,12 +26,13 @@ export function ProfileScreen() {
   const { data: reference } = useReference();
   const stats = useCollectionStats();
   const countries = useActiveCountries();
+  const badges = useBadges();
 
   if (!reference || !stats.ready) {
     return <div className="px-4 py-6 text-sm text-[var(--fg-muted)]">Lädt …</div>;
   }
 
-  const earned = stats.badges.filter((b) => b.progress.earned).length;
+  const earned = badges.filter((b) => b.progress.earned).length;
 
   return (
     <div className="space-y-4 px-4 py-4">
@@ -66,7 +68,7 @@ export function ProfileScreen() {
             value={`${countries.filter((c) => stats.perCountry[c].collected > 0).length}`}
             hint={`von ${countries.length}`}
           />
-          <Stat label="Abzeichen" value={`${earned}`} hint={`von ${stats.badges.length}`} />
+          <Stat label="Abzeichen" value={`${earned}`} hint={`von ${badges.length}`} />
         </dl>
         {stats.activeRegion ? (
           <p className="mt-3 text-center text-xs text-[var(--fg-muted)]">
@@ -76,10 +78,10 @@ export function ProfileScreen() {
       </Card>
 
       <Card>
-        <CardTitle action={<span className="tabular text-xs text-[var(--fg-muted)]">{earned} / {stats.badges.length}</span>}>
+        <CardTitle action={<span className="tabular text-xs text-[var(--fg-muted)]">{earned} / {badges.length}</span>}>
           Abzeichen
         </CardTitle>
-        <BadgeGrid badges={stats.badges} />
+        <BadgeGrid badges={badges} />
       </Card>
 
       <StatsPanel />
