@@ -1,0 +1,1854 @@
+<title>Hamburger Stempelbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+
+<style>
+/* ------------------------------------------------------------------ *
+ * Hamburger Stempelbuch
+ * Farbwelt: Klinker, Hafenschiefer, Kupferpatina, Mörtel.
+ * Jeder Bezirk hat seine eigene Stempelfarbe - das Buch sortiert sich
+ * dadurch schon optisch nach Stadtgebiet.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --paper:      #E7E4DE;
+  --card:       #F8F7F4;
+  --card-2:     #EFEDE7;
+  --sunk:       #DFDCD4;
+  --ink:        #15181B;
+  --ink-2:      #5C636B;
+  --ink-3:      #8B9198;
+  --line:       #CFCBC2;
+  --line-2:     #DEDAD2;
+
+  --brick:      #9B3226;
+  --flag:       #C8102E;
+  --patina:     #3F6F63;
+  --gold:       #9C6F17;
+
+  --band-bg:    #22353F;
+  --band-ink:   #EEEBE4;
+  --band-ink-2: #9BB2BD;
+  --band-line:  rgba(238,235,228,.16);
+  --band-sunk:  rgba(0,0,0,.22);
+
+  --bz-mitte:      #9B3226;
+  --bz-altona:     #1F5A6B;
+  --bz-eimsbuettel:#5E4380;
+  --bz-nord:       #356A5D;
+  --bz-wandsbek:   #8A5A1E;
+  --bz-bergedorf:  #4C6B2A;
+  --bz-harburg:    #96305A;
+  --bz-auswaerts:  #6A6E73;
+
+  --stamp-blend: multiply;
+  --stamp-op: 1;
+  --shadow-s: 0 1px 0 rgba(21,24,27,.05), 0 4px 14px -10px rgba(21,24,27,.55);
+  --shadow-m: 0 2px 0 rgba(21,24,27,.04), 0 22px 40px -28px rgba(21,24,27,.7);
+  --focus: var(--brick);
+  --on-brick: #FCF8F5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #121518;
+    --card:       #1A1E22;
+    --card-2:     #21262B;
+    --sunk:       #0E1114;
+    --ink:        #E9E6E0;
+    --ink-2:      #9BA4AC;
+    --ink-3:      #6D767E;
+    --line:       #2F353B;
+    --line-2:     #262B30;
+
+    --brick:      #D26451;
+    --flag:       #F0505C;
+    --patina:     #63A895;
+    --gold:       #D6A63C;
+
+    --band-bg:    #191E23;
+    --band-ink:   #E9E6E0;
+    --band-ink-2: #8D9EA9;
+    --band-line:  rgba(233,230,224,.13);
+    --band-sunk:  rgba(0,0,0,.3);
+
+    --bz-mitte:      #D9705C;
+    --bz-altona:     #58A5BC;
+    --bz-eimsbuettel:#A98BD1;
+    --bz-nord:       #5FB39D;
+    --bz-wandsbek:   #D3A24E;
+    --bz-bergedorf:  #8DB861;
+    --bz-harburg:    #DC6D9B;
+    --bz-auswaerts:  #949AA1;
+
+    --stamp-blend: normal;
+    --stamp-op: .93;
+    --shadow-s: 0 1px 0 rgba(0,0,0,.3), 0 4px 14px -10px #000;
+    --shadow-m: 0 2px 0 rgba(0,0,0,.3), 0 22px 40px -28px #000;
+    --on-brick: #1C0E0A;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper:      #121518;
+  --card:       #1A1E22;
+  --card-2:     #21262B;
+  --sunk:       #0E1114;
+  --ink:        #E9E6E0;
+  --ink-2:      #9BA4AC;
+  --ink-3:      #6D767E;
+  --line:       #2F353B;
+  --line-2:     #262B30;
+
+  --brick:      #D26451;
+  --flag:       #F0505C;
+  --patina:     #63A895;
+  --gold:       #D6A63C;
+
+  --band-bg:    #191E23;
+  --band-ink:   #E9E6E0;
+  --band-ink-2: #8D9EA9;
+  --band-line:  rgba(233,230,224,.13);
+  --band-sunk:  rgba(0,0,0,.3);
+
+  --bz-mitte:      #D9705C;
+  --bz-altona:     #58A5BC;
+  --bz-eimsbuettel:#A98BD1;
+  --bz-nord:       #5FB39D;
+  --bz-wandsbek:   #D3A24E;
+  --bz-bergedorf:  #8DB861;
+  --bz-harburg:    #DC6D9B;
+  --bz-auswaerts:  #949AA1;
+
+  --stamp-blend: normal;
+  --stamp-op: .93;
+  --shadow-s: 0 1px 0 rgba(0,0,0,.3), 0 4px 14px -10px #000;
+  --shadow-m: 0 2px 0 rgba(0,0,0,.3), 0 22px 40px -28px #000;
+  --on-brick: #1C0E0A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
+
+.display {
+  font-family: Antonio, "Arial Narrow", "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 700;
+  letter-spacing: .005em;
+  line-height: .96;
+}
+
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+a { color: inherit; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.shell { max-width: 1200px; margin: 0 auto; padding: 0 18px 96px; }
+
+/* ---------------------------------------------------------- Kopfband */
+
+.band {
+  background: var(--band-bg);
+  color: var(--band-ink);
+  border-bottom: 1px solid var(--band-line);
+  position: relative;
+  overflow: hidden;
+}
+/* Die Elbe: ein flacher Schrägstreifen quer durchs Kopfband. */
+.band::after {
+  content: "";
+  position: absolute;
+  left: -6%; right: -6%; bottom: -34px; height: 96px;
+  background: linear-gradient(100deg, transparent 0 6%, var(--band-line) 6% 100%);
+  transform: rotate(-2.4deg);
+  pointer-events: none;
+}
+.band-inner {
+  max-width: 1200px; margin: 0 auto; padding: 26px 18px 24px;
+  display: grid; grid-template-columns: minmax(260px, 1fr) auto;
+  gap: 26px 40px; align-items: end; position: relative; z-index: 1;
+}
+.band .eyebrow { color: var(--band-ink-2); }
+.band h1 { font-size: clamp(40px, 7vw, 68px); margin: 6px 0 2px; }
+.band-sub { color: var(--band-ink-2); font-size: 13.5px; max-width: 46ch; }
+
+.level { margin-top: 16px; max-width: 430px; }
+.level-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.level-name { font-family: Antonio, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: .01em; }
+.level-xp { font-size: 11.5px; color: var(--band-ink-2); letter-spacing: .04em; }
+.level-track {
+  margin-top: 7px; height: 9px; border-radius: 999px;
+  background: var(--band-sunk); overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.35);
+}
+.level-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #C4623F, #E0A24A);
+  transition: width .7s cubic-bezier(.2,.7,.2,1);
+}
+.level-next { margin-top: 6px; font-size: 11.5px; color: var(--band-ink-2); }
+
+.vitals { display: grid; grid-template-columns: repeat(4, minmax(78px, auto)); gap: 1px; background: var(--band-line); border: 1px solid var(--band-line); }
+.vital { background: var(--band-bg); padding: 12px 16px 11px; min-width: 92px; }
+.vital .n { font-family: Antonio, sans-serif; font-weight: 700; font-size: 34px; line-height: 1; display: block; }
+.vital .n small { font-size: 15px; color: var(--band-ink-2); font-weight: 500; }
+.vital .l { display: block; margin-top: 5px; font-family: "IBM Plex Mono", monospace; font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--band-ink-2); }
+
+/* ------------------------------------------------------------ Leiste */
+
+.bar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.bar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 9px 18px;
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+}
+.tabs { display: flex; gap: 2px; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  background: none; border: 0; cursor: pointer; white-space: nowrap;
+  padding: 8px 13px 9px; border-radius: 3px;
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+}
+.tab:hover { color: var(--ink); background: var(--card-2); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brick); font-weight: 600; }
+
+.btn {
+  cursor: pointer; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
+  padding: 8px 14px; border-radius: 3px; font-size: 13px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.btn:hover { background: var(--card-2); }
+.btn-primary {
+  background: var(--brick); border-color: var(--brick); color: var(--on-brick);
+  font-weight: 600; box-shadow: var(--shadow-s);
+}
+.btn-primary:hover { background: color-mix(in srgb, var(--brick) 86%, var(--ink)); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+.btn-ghost:hover { color: var(--ink); background: var(--card-2); }
+.btn-danger { border-color: color-mix(in srgb, var(--flag) 45%, var(--line)); color: var(--flag); background: transparent; }
+.btn-danger:hover { background: color-mix(in srgb, var(--flag) 12%, transparent); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* ------------------------------------------------------------ Layout */
+
+.panel { display: none; }
+.panel.is-on { display: block; }
+
+section { margin-top: 34px; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-head h2 { font-family: Antonio, sans-serif; font-weight: 600; font-size: 27px; letter-spacing: .01em; }
+.sec-head .hint { font-size: 12.5px; color: var(--ink-3); }
+
+.notice {
+  margin-top: 18px; padding: 11px 14px; border-radius: 3px;
+  border: 1px dashed var(--line); background: var(--card-2);
+  font-size: 12.5px; color: var(--ink-2);
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.notice strong { color: var(--ink); font-weight: 600; }
+.notice .grow { flex: 1 1 auto; }
+
+/* ------------------------------------------------------------ Filter */
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.field {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--line); background: var(--card);
+  border-radius: 3px; padding: 0 10px; height: 34px;
+}
+.field label { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.field select, .field input {
+  border: 0; background: none; outline: none; font-size: 13px; padding: 0;
+  min-width: 0;
+}
+.field input[type="search"] { width: 168px; }
+.count-note { font-size: 12.5px; color: var(--ink-3); margin-left: auto; }
+
+/* ------------------------------------------------------------ Stempel */
+
+.stampgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+  gap: 10px;
+}
+.stampcell {
+  position: relative; border: 0; background: none; padding: 6px; cursor: pointer;
+  border-radius: 4px;
+}
+.stampcell:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.stampcell svg { display: block; width: 100%; height: auto; mix-blend-mode: var(--stamp-blend); opacity: var(--stamp-op); }
+.stampcell .tierflag {
+  position: absolute; top: 8px; right: 9px;
+  font-family: "IBM Plex Mono", monospace; font-size: 8.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+@keyframes slam {
+  0%   { transform: scale(1.9) rotate(-14deg); opacity: 0; }
+  55%  { transform: scale(.94) rotate(1.5deg); opacity: 1; }
+  75%  { transform: scale(1.04) rotate(-.8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.stampcell.fresh svg { animation: slam .5s cubic-bezier(.16,.9,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .stampcell.fresh svg { animation: none; } }
+
+.empty {
+  border: 1px dashed var(--line); border-radius: 4px; padding: 42px 24px;
+  text-align: center; color: var(--ink-2); background: var(--card-2);
+}
+.empty h3 { font-family: Antonio, sans-serif; font-size: 24px; margin-bottom: 6px; color: var(--ink); }
+
+/* --------------------------------------------------------- Stadtteile */
+
+.bezirke { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.bezirk {
+  background: var(--card); border: 1px solid var(--line-2);
+  border-top: 3px solid var(--bz); border-radius: 3px; padding: 14px 15px 15px;
+}
+.bezirk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 3px; }
+.bezirk-head h3 { font-family: Antonio, sans-serif; font-size: 20px; font-weight: 600; color: var(--bz); }
+.bezirk-head .frac { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-2); }
+.bezirk-track { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin: 8px 0 12px; }
+.bezirk-fill { height: 100%; background: var(--bz); border-radius: 999px; transition: width .6s ease; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip {
+  font-size: 11.5px; line-height: 1; padding: 5px 7px 6px; border-radius: 2px;
+  border: 1px solid var(--line); color: var(--ink-3); background: transparent;
+  cursor: default;
+}
+.chip.got {
+  border-color: var(--bz); background: color-mix(in srgb, var(--bz) 24%, transparent);
+  color: var(--ink); font-weight: 600;
+}
+.chip.got sup { font-family: "IBM Plex Mono", monospace; font-size: 8.5px; color: var(--bz); margin-left: 3px; font-weight: 600; }
+.chip.rare { border-style: dashed; }
+
+/* ---------------------------------------------------------- Abzeichen */
+
+.badgegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 10px; }
+.badge {
+  display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: start;
+  padding: 13px 14px; border-radius: 3px; border: 1px solid var(--line-2);
+  background: var(--card);
+}
+.badge.locked { background: transparent; border-style: dashed; }
+.medal {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid currentColor; color: var(--ink-3);
+  background: transparent;
+}
+.badge.won .medal { color: var(--mc, var(--brick)); background: color-mix(in srgb, currentColor 13%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 9%, transparent); }
+.medal svg { width: 22px; height: 22px; }
+.badge h4 { margin: 1px 0 2px; font-size: 14px; font-weight: 600; }
+.badge.locked h4 { color: var(--ink-2); }
+.badge p { margin: 0; font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+.badge .prog { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+.badge .ptrack { flex: 1; height: 3px; background: var(--sunk); border-radius: 999px; overflow: hidden; }
+.badge .pfill { height: 100%; background: var(--ink-3); border-radius: 999px; }
+.badge.won .pfill { background: var(--mc, var(--brick)); }
+.badge .pnum { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-3); }
+.badge .won-date { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--mc); letter-spacing: .06em; }
+
+.goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+
+/* ------------------------------------------------------------ Chronik */
+
+.chart { background: var(--card); border: 1px solid var(--line-2); border-radius: 3px; padding: 16px 18px 12px; }
+.chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.chart-head h3 { font-size: 14px; font-weight: 600; }
+.chart-head .peak { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-3); }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; align-items: end; height: 118px; border-bottom: 1px solid var(--line); padding-bottom: 0; }
+.barcol { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+.barcol i {
+  display: block; width: 100%; max-width: 30px; margin: 0 auto;
+  background: var(--brick); border-radius: 4px 4px 0 0;
+  min-height: 2px; transition: height .5s ease;
+}
+.barcol.zero i { background: var(--line); }
+.barcol b {
+  position: absolute; top: -2px; left: 0; right: 0; text-align: center;
+  font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 600; color: var(--ink-2);
+}
+.barcol:hover i { background: color-mix(in srgb, var(--brick) 78%, var(--ink)); }
+.barlabels { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 6px; }
+.barlabels span { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; color: var(--ink-3); text-align: center; letter-spacing: .02em; }
+
+.timeline { margin-top: 26px; }
+.tl-month { margin-bottom: 22px; }
+.tl-month > h4 {
+  font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--line-2);
+  display: flex; justify-content: space-between;
+}
+.tl-row {
+  display: grid; grid-template-columns: 94px 1fr auto; gap: 14px; align-items: baseline;
+  padding: 7px 4px; border-bottom: 1px solid var(--line-2);
+}
+.tl-row:hover { background: var(--card-2); }
+.tl-date { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+.tl-name { font-weight: 500; }
+.tl-name em { font-style: normal; color: var(--ink-3); font-size: 12px; }
+.tl-meta { font-size: 12px; color: var(--ink-3); display: flex; gap: 10px; align-items: baseline; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--bz); display: inline-block; margin-right: 7px; vertical-align: middle; }
+.stars { color: var(--gold); letter-spacing: .08em; font-size: 11px; }
+
+/* ------------------------------------------------------------- Dialog */
+
+dialog {
+  border: 1px solid var(--line); border-radius: 4px; padding: 0;
+  background: var(--card); color: var(--ink);
+  box-shadow: var(--shadow-m); max-width: min(620px, 94vw); width: 100%;
+}
+dialog::backdrop { background: color-mix(in srgb, #0B0E10 62%, transparent); backdrop-filter: blur(2px); }
+.dlg-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line-2);
+}
+.dlg-head h3 { font-family: Antonio, sans-serif; font-size: 26px; font-weight: 600; }
+.dlg-head .sub { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.dlg-body { padding: 18px 20px; max-height: min(62vh, 560px); overflow-y: auto; }
+.dlg-foot {
+  padding: 13px 20px; border-top: 1px solid var(--line-2);
+  display: flex; gap: 9px; justify-content: flex-end; align-items: center; flex-wrap: wrap;
+  background: var(--card-2);
+}
+.dlg-foot .grow { flex: 1 1 auto; }
+
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 14px; }
+.form .wide { grid-column: 1 / -1; }
+.f label {
+  display: block; font-family: "IBM Plex Mono", monospace; font-size: 9.5px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px;
+}
+.f input, .f textarea, .f select {
+  width: 100%; border: 1px solid var(--line); background: var(--paper);
+  border-radius: 3px; padding: 8px 10px; font-size: 14px; outline: none;
+}
+.f input:focus, .f textarea:focus, .f select:focus { border-color: var(--brick); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brick) 16%, transparent); }
+.f textarea { resize: vertical; min-height: 60px; }
+.f .help { font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+
+.segment { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.segment input { position: absolute; opacity: 0; pointer-events: none; }
+.segment label {
+  flex: 1; text-align: center; padding: 8px 4px; cursor: pointer; margin: 0;
+  font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .02em;
+  text-transform: none; color: var(--ink-2); background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+.segment label:last-child { border-right: 0; }
+.segment input:checked + label { background: var(--brick); color: var(--on-brick); font-weight: 600; }
+.segment input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+.rating { display: flex; gap: 3px; }
+.rating input { position: absolute; opacity: 0; pointer-events: none; }
+.rating label { cursor: pointer; margin: 0; padding: 3px; color: var(--line); line-height: 0; }
+.rating label svg { width: 22px; height: 22px; }
+.rating.v1 label:nth-of-type(-n+1), .rating.v2 label:nth-of-type(-n+2),
+.rating.v3 label:nth-of-type(-n+3), .rating.v4 label:nth-of-type(-n+4),
+.rating.v5 label:nth-of-type(-n+5) { color: var(--gold); }
+
+.visitlist { list-style: none; margin: 18px 0 0; padding: 0; }
+.visitlist .tl-date { white-space: nowrap; }
+.visitlist li {
+  display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: baseline;
+  padding: 8px 0; border-top: 1px solid var(--line-2); font-size: 13px;
+}
+.visitlist .n { color: var(--ink-2); font-size: 12.5px; }
+.det-top { display: grid; grid-template-columns: 1fr 140px; gap: 20px; align-items: start; }
+.detailstamp { width: 100%; mix-blend-mode: var(--stamp-blend); opacity: var(--stamp-op); }
+.detailstamp svg { display: block; width: 100%; height: auto; }
+@media (max-width: 560px) {
+  .det-top { grid-template-columns: 1fr; }
+  .detailstamp { max-width: 150px; margin: 0 auto; }
+}
+.kv { display: flex; flex-wrap: wrap; align-content: start; gap: 8px 18px; font-size: 12.5px; color: var(--ink-2); }
+.kv b { font-weight: 600; color: var(--ink); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(12px);
+  background: var(--band-bg); color: var(--band-ink); padding: 11px 18px;
+  border-radius: 3px; box-shadow: var(--shadow-m); font-size: 13.5px; font-weight: 500;
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 90;
+  display: flex; gap: 10px; align-items: center; max-width: 92vw;
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast .medalmini { color: var(--gold); display: grid; place-items: center; }
+.toast .medalmini svg { width: 18px; height: 18px; }
+
+.fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  border-radius: 999px; padding: 13px 20px; font-size: 14.5px;
+  box-shadow: 0 10px 26px -10px rgba(0,0,0,.55);
+}
+@media (min-width: 861px) { .fab { display: none; } }
+@media (max-width: 860px) {
+  .bar .btn-primary { display: none; }
+  .band-inner { grid-template-columns: 1fr; align-items: start; }
+  .vitals { grid-template-columns: repeat(4, 1fr); }
+  .form { grid-template-columns: 1fr; }
+  .tl-row { grid-template-columns: 84px 1fr; }
+  .tl-meta { grid-column: 2; }
+}
+@media (max-width: 480px) {
+  .vitals { grid-template-columns: repeat(2, 1fr); }
+  .vital .n { font-size: 28px; }
+}
+
+.foot { margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--line-2); font-size: 12px; color: var(--ink-3); display: flex; gap: 18px; flex-wrap: wrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<!-- Gemeinsame SVG-Definitionen: die Tintenunruhe der Stempel und die
+     Abzeichen-Symbole. Einmal im Dokument, von allen Stempeln benutzt. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="roughInk" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="ic-anker" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="4.6" r="2.1"/><path d="M12 6.7V21"/><path d="M8.2 10.1h7.6"/>
+      <path d="M4.6 14.4a7.4 7.4 0 0 0 14.8 0"/><path d="M4.6 14.4h2.6M19.4 14.4h-2.6"/>
+    </g>
+    <g id="ic-welle" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <path d="M2.5 8.5c2-2.6 4-2.6 6 0s4 2.6 6 0 4-2.6 6 0"/>
+      <path d="M2.5 14c2-2.6 4-2.6 6 0s4 2.6 6 0 4-2.6 6 0"/>
+      <path d="M2.5 19.5c2-2.6 4-2.6 6 0s4 2.6 6 0 4-2.6 6 0"/>
+    </g>
+    <g id="ic-besteck" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 2.6v6.2a2.6 2.6 0 0 0 5.2 0V2.6"/><path d="M9.6 2.6v6.2"/><path d="M9.6 11.4V21.4"/>
+      <path d="M18.4 2.6c1.7 2.7 1.7 6.6 0 9.3h-1.5v9.5"/>
+    </g>
+    <g id="ic-stern" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M12 2.9l2.83 5.9 6.37.9-4.6 4.55 1.09 6.46L12 17.66l-5.69 3.05 1.09-6.46-4.6-4.55 6.37-.9z"/>
+    </g>
+    <g id="ic-krone" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M3.2 17.4L2 6.6l5.4 4L12 3.4l4.6 7.2 5.4-4-1.2 10.8z"/><path d="M3.4 20.6h17.2"/>
+    </g>
+    <g id="ic-uhr" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9.1"/><path d="M12 6.6V12l3.6 2.3"/>
+    </g>
+    <g id="ic-mond" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M20.4 14.3A8.6 8.6 0 0 1 9.7 3.6a8.9 8.9 0 1 0 10.7 10.7z"/>
+    </g>
+    <g id="ic-kompass" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.1"/><path d="M15.9 8.1l-2.1 5.8-5.7 2.1 2.1-5.8z"/>
+    </g>
+    <g id="ic-turm" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M12 2.4l3.3 5.2v12.3H8.7V7.6z"/><path d="M8.7 12.4h6.6"/><path d="M5.4 21h13.2"/><path d="M12 2.4V.9"/>
+    </g>
+    <g id="ic-ticket" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M2.9 7.6h18.2v3.1a2 2 0 0 0 0 4v3.1H2.9v-3.1a2 2 0 0 0 0-4z"/>
+      <path d="M14.6 7.6v1.9M14.6 12.1v1.9M14.6 16.4v1.9"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="band">
+  <div class="band-inner">
+    <div>
+      <p class="eyebrow">Hamburg &middot; 7 Bezirke &middot; 104 Stadtteile</p>
+      <h1 class="display">Stempelbuch</h1>
+      <p class="band-sub">Jedes Lokal bekommt einen Stempel. Jeder Besuch macht ihn dicker.
+        Wer alle Stadtteile voll hat, war überall.</p>
+      <div class="level">
+        <div class="level-row">
+          <span class="level-name" id="lvl-name">&mdash;</span>
+          <span class="level-xp mono" id="lvl-xp">0 XP</span>
+        </div>
+        <div class="level-track" role="progressbar" aria-labelledby="lvl-name" id="lvl-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="level-fill" id="lvl-fill" style="width:0%"></div>
+        </div>
+        <p class="level-next" id="lvl-next"></p>
+      </div>
+    </div>
+    <div class="vitals" id="vitals"></div>
+  </div>
+</header>
+
+<nav class="bar">
+  <div class="bar-inner">
+    <div class="tabs" role="tablist" aria-label="Bereiche">
+      <button class="tab" role="tab" data-panel="buch"       aria-selected="true">Stempelbuch</button>
+      <button class="tab" role="tab" data-panel="stadtteile" aria-selected="false">Stadtteile</button>
+      <button class="tab" role="tab" data-panel="abzeichen"  aria-selected="false">Abzeichen</button>
+      <button class="tab" role="tab" data-panel="chronik"    aria-selected="false">Chronik</button>
+      <button class="tab" role="tab" data-panel="daten"      aria-selected="false">Daten</button>
+    </div>
+    <button class="btn btn-primary" id="add-open">Besuch stempeln</button>
+  </div>
+</nav>
+
+<main class="shell">
+  <div id="storage-note"></div>
+
+  <!-- ------------------------------------------------------- Stempelbuch -->
+  <div class="panel is-on" id="panel-buch" role="tabpanel">
+    <section id="goals-sec">
+      <div class="sec-head">
+        <h2>Kurz davor</h2>
+        <span class="hint">Die drei Abzeichen, die am dichtesten dran sind.</span>
+      </div>
+      <div class="goals" id="goals"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>Die Sammlung</h2>
+        <span class="hint">Klick auf einen Stempel für die Besuchshistorie.</span>
+      </div>
+      <div class="filters">
+        <span class="field">
+          <label for="f-search">Suche</label>
+          <input type="search" id="f-search" placeholder="Name, Küche, Stadtteil" autocomplete="off">
+        </span>
+        <span class="field">
+          <label for="f-bezirk">Bezirk</label>
+          <select id="f-bezirk"><option value="">alle</option></select>
+        </span>
+        <span class="field">
+          <label for="f-kueche">Küche</label>
+          <select id="f-kueche"><option value="">alle</option></select>
+        </span>
+        <span class="field">
+          <label for="f-sort">Sortierung</label>
+          <select id="f-sort">
+            <option value="besuche">meiste Besuche</option>
+            <option value="zuletzt">zuletzt da</option>
+            <option value="erst">erster Besuch</option>
+            <option value="name">Name A&ndash;Z</option>
+            <option value="bewertung">beste Bewertung</option>
+          </select>
+        </span>
+        <span class="count-note" id="grid-count"></span>
+      </div>
+      <div class="stampgrid" id="stampgrid"></div>
+      <div id="grid-empty"></div>
+    </section>
+  </div>
+
+  <!-- -------------------------------------------------------- Stadtteile -->
+  <div class="panel" id="panel-stadtteile" role="tabpanel">
+    <section>
+      <div class="sec-head">
+        <h2>Die Karte</h2>
+        <span class="hint" id="st-hint"></span>
+      </div>
+      <div class="bezirke" id="bezirke"></div>
+      <p class="foot" style="margin-top:20px;border:0;padding:0">
+        Gestrichelte Kacheln sind Stadtteile, in denen die Gastronomiedichte gegen null geht &mdash;
+        wer die stempelt, hat sich Mühe gegeben.
+      </p>
+    </section>
+  </div>
+
+  <!-- --------------------------------------------------------- Abzeichen -->
+  <div class="panel" id="panel-abzeichen" role="tabpanel">
+    <section>
+      <div class="sec-head">
+        <h2>Abzeichen</h2>
+        <span class="hint" id="ab-hint"></span>
+      </div>
+      <div class="badgegrid" id="badgegrid"></div>
+    </section>
+  </div>
+
+  <!-- ----------------------------------------------------------- Chronik -->
+  <div class="panel" id="panel-chronik" role="tabpanel">
+    <section>
+      <div class="sec-head"><h2>Auswärts gegessen</h2><span class="hint">Besuche pro Monat, letzte 12 Monate.</span></div>
+      <div class="chart">
+        <div class="chart-head">
+          <h3>Besuche pro Monat</h3>
+          <span class="peak" id="chart-peak"></span>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="barlabels" id="barlabels"></div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+  </div>
+
+  <!-- ------------------------------------------------------------- Daten -->
+  <div class="panel" id="panel-daten" role="tabpanel">
+    <section>
+      <div class="sec-head"><h2>Deine Daten</h2><span class="hint">Sicherung, Umzug, Neuanfang.</span></div>
+      <div class="badgegrid">
+        <div class="badge" style="grid-template-columns:1fr">
+          <div>
+            <h4>Sicherung herunterladen</h4>
+            <p>Eine JSON-Datei mit allen Lokalen und allen Besuchen. Nimm sie einmal im Monat mit.</p>
+            <div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="export-btn">Export</button>
+              <button class="btn" id="import-btn">Import</button>
+              <input type="file" id="import-file" accept="application/json,.json" class="sr">
+            </div>
+          </div>
+        </div>
+        <div class="badge" style="grid-template-columns:1fr">
+          <div>
+            <h4>Speicherort</h4>
+            <p id="storage-detail">wird geprüft &hellip;</p>
+          </div>
+        </div>
+        <div class="badge" style="grid-template-columns:1fr">
+          <div>
+            <h4>Alles löschen</h4>
+            <p>Entfernt jedes Lokal und jeden Besuch. Ohne Rückfahrkarte &mdash; vorher exportieren.</p>
+            <div style="margin-top:11px"><button class="btn btn-danger" id="wipe-btn">Sammlung löschen</button></div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">
+        <span>Stufen: Quiddje &rarr; Neuzugang &rarr; Kiezgänger &rarr; Stadtteilkenner &rarr; Alsterwanderer &rarr; Hafenkapitän &rarr; Ehrenbürger.</span>
+        <span>XP: 10 pro Besuch, 25 pro neuem Lokal, 40 pro neuem Stadtteil, 15 pro Abzeichen.</span>
+      </p>
+    </section>
+  </div>
+</main>
+
+<button class="btn btn-primary fab" id="add-fab">＋ Stempeln</button>
+
+<!-- ------------------------------------------------------ Dialog: Besuch -->
+<dialog id="dlg-add">
+  <form method="dialog" id="add-form">
+    <div class="dlg-head">
+      <div>
+        <h3 id="add-title">Besuch stempeln</h3>
+        <p class="sub">Datum, Laden, Stadtteil &mdash; der Rest ist freiwillig.</p>
+      </div>
+      <button type="button" class="btn btn-ghost" data-close aria-label="Schließen">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div class="form">
+        <div class="f wide">
+          <label for="i-name">Restaurant</label>
+          <input id="i-name" name="name" list="dl-namen" required autocomplete="off" placeholder="z. B. Eckkantine">
+          <p class="help" id="name-hint">&nbsp;</p>
+        </div>
+        <div class="f">
+          <label for="i-stadtteil">Stadtteil</label>
+          <input id="i-stadtteil" name="stadtteil" list="dl-stadtteile" autocomplete="off" placeholder="z. B. Ottensen">
+          <p class="help" id="bezirk-hint">&nbsp;</p>
+        </div>
+        <div class="f">
+          <label for="i-kueche">Küche</label>
+          <input id="i-kueche" name="kueche" list="dl-kuechen" autocomplete="off" placeholder="z. B. Italienisch">
+        </div>
+        <div class="f">
+          <label for="i-datum">Datum</label>
+          <input id="i-datum" name="datum" type="date" required>
+        </div>
+        <div class="f">
+          <label for="i-zeit">Uhrzeit <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="i-zeit" name="zeit" type="time">
+        </div>
+        <div class="f">
+          <label>Bewertung</label>
+          <div class="rating" id="rating">
+            <input type="radio" name="bewertung" id="r0" value="0" checked>
+            <input type="radio" name="bewertung" id="r1" value="1"><label for="r1" title="1 Stern"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#ic-stern"/></svg></label>
+            <input type="radio" name="bewertung" id="r2" value="2"><label for="r2" title="2 Sterne"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#ic-stern"/></svg></label>
+            <input type="radio" name="bewertung" id="r3" value="3"><label for="r3" title="3 Sterne"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#ic-stern"/></svg></label>
+            <input type="radio" name="bewertung" id="r4" value="4"><label for="r4" title="4 Sterne"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#ic-stern"/></svg></label>
+            <input type="radio" name="bewertung" id="r5" value="5"><label for="r5" title="5 Sterne"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#ic-stern"/></svg></label>
+          </div>
+        </div>
+        <div class="f">
+          <label>Preisklasse</label>
+          <div class="segment">
+            <input type="radio" name="preis" id="p0" value="0" checked><label for="p0">&ndash;</label>
+            <input type="radio" name="preis" id="p1" value="1"><label for="p1">€</label>
+            <input type="radio" name="preis" id="p2" value="2"><label for="p2">€€</label>
+            <input type="radio" name="preis" id="p3" value="3"><label for="p3">€€€</label>
+            <input type="radio" name="preis" id="p4" value="4"><label for="p4">€€€€</label>
+          </div>
+        </div>
+        <div class="f wide">
+          <label for="i-notiz">Notiz</label>
+          <textarea id="i-notiz" name="notiz" placeholder="Was gab es, mit wem, und kommst du wieder?"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <span class="grow"></span>
+      <button type="button" class="btn btn-ghost" data-close>Abbrechen</button>
+      <button type="submit" class="btn btn-primary" id="add-submit">Stempeln</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ------------------------------------------------------ Dialog: Detail -->
+<dialog id="dlg-det">
+  <div class="dlg-head">
+    <div>
+      <h3 id="det-name">&mdash;</h3>
+      <p class="sub" id="det-sub"></p>
+    </div>
+    <button type="button" class="btn btn-ghost" data-close aria-label="Schließen">✕</button>
+  </div>
+  <div class="dlg-body" id="det-body"></div>
+  <div class="dlg-foot">
+    <button type="button" class="btn btn-danger" id="det-delete">Lokal löschen</button>
+    <span class="grow"></span>
+    <button type="button" class="btn" id="det-edit">Angaben ändern</button>
+    <button type="button" class="btn btn-primary" id="det-again">Nochmal stempeln</button>
+  </div>
+</dialog>
+
+<datalist id="dl-namen"></datalist>
+<datalist id="dl-stadtteile"></datalist>
+<datalist id="dl-kuechen"></datalist>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ==================================================================== *
+ *  1. Hamburg
+ *  Die sieben Bezirke mit ihren Stadtteilen (Stand: 104 Stadtteile).
+ *  Reihenfolge innerhalb eines Bezirks: grob von innen nach außen.
+ * ==================================================================== */
+
+const BEZIRKE = [
+  { id: 'mitte',      name: 'Hamburg-Mitte',  css: '--bz-mitte',
+    st: ['Hamburg-Altstadt','HafenCity','Neustadt','St. Pauli','St. Georg','Hammerbrook','Borgfelde','Hamm','Horn','Billstedt','Billbrook','Rothenburgsort','Veddel','Wilhelmsburg','Kleiner Grasbrook','Steinwerder','Waltershof','Finkenwerder','Neuwerk'] },
+  { id: 'altona',     name: 'Altona',         css: '--bz-altona',
+    st: ['Altona-Altstadt','Altona-Nord','Sternschanze','Ottensen','Bahrenfeld','Othmarschen','Groß Flottbek','Nienstedten','Blankenese','Iserbrook','Sülldorf','Rissen','Osdorf','Lurup'] },
+  { id: 'eimsbuettel',name: 'Eimsbüttel',     css: '--bz-eimsbuettel',
+    st: ['Eimsbüttel','Rotherbaum','Harvestehude','Hoheluft-West','Lokstedt','Stellingen','Eidelstedt','Niendorf','Schnelsen'] },
+  { id: 'nord',       name: 'Hamburg-Nord',   css: '--bz-nord',
+    st: ['Hoheluft-Ost','Eppendorf','Winterhude','Uhlenhorst','Hohenfelde','Barmbek-Süd','Barmbek-Nord','Dulsberg','Alsterdorf','Groß Borstel','Ohlsdorf','Fuhlsbüttel','Langenhorn'] },
+  { id: 'wandsbek',   name: 'Wandsbek',       css: '--bz-wandsbek',
+    st: ['Eilbek','Marienthal','Wandsbek','Jenfeld','Tonndorf','Farmsen-Berne','Bramfeld','Steilshoop','Wellingsbüttel','Poppenbüttel','Hummelsbüttel','Sasel','Bergstedt','Volksdorf','Rahlstedt','Duvenstedt','Lemsahl-Mellingstedt','Wohldorf-Ohlstedt'] },
+  { id: 'bergedorf',  name: 'Bergedorf',      css: '--bz-bergedorf',
+    st: ['Bergedorf','Lohbrügge','Allermöhe','Neuallermöhe','Billwerder','Moorfleet','Tatenberg','Spadenland','Ochsenwerder','Reitbrook','Curslack','Altengamme','Neuengamme','Kirchwerder'] },
+  { id: 'harburg',    name: 'Harburg',        css: '--bz-harburg',
+    st: ['Harburg','Wilstorf','Heimfeld','Eißendorf','Marmstorf','Langenbek','Neuland','Gut Moor','Rönneburg','Sinstorf','Hausbruch','Neugraben-Fischbek','Moorburg','Altenwerder','Francop','Neuenfelde','Cranz'] },
+];
+
+/* Stadtteile ohne nennenswerte Gastronomie - als seltene Kacheln markiert. */
+const RAR = new Set(['Neuwerk','Kleiner Grasbrook','Steinwerder','Waltershof','Billbrook','Gut Moor',
+  'Moorburg','Altenwerder','Francop','Neuenfelde','Cranz','Reitbrook','Tatenberg','Spadenland',
+  'Ochsenwerder','Altengamme','Neuengamme','Curslack','Billwerder','Moorfleet','Rönneburg','Neuland']);
+
+/* Südlich der Norderelbe bzw. auf den Elbinseln - für das Abzeichen. */
+const SUEDSEITE = new Set(['Wilhelmsburg','Veddel','Kleiner Grasbrook','Steinwerder','Waltershof','Finkenwerder',
+  ...BEZIRKE.find(b => b.id === 'harburg').st]);
+
+const ST_INDEX = new Map();   // Stadtteil -> Bezirk
+for (const b of BEZIRKE) for (const s of b.st) ST_INDEX.set(s.toLowerCase(), b);
+const ST_ALL = BEZIRKE.flatMap(b => b.st);
+const AUSWAERTS = { id: 'auswaerts', name: 'Auswärts', css: '--bz-auswaerts', st: [] };
+
+const KUECHEN = ['Deutsch','Norddeutsch','Fisch','Italienisch','Französisch','Spanisch','Portugiesisch',
+  'Griechisch','Türkisch','Levantinisch','Persisch','Äthiopisch','Marokkanisch','Indisch','Pakistanisch',
+  'Thailändisch','Vietnamesisch','Chinesisch','Japanisch','Koreanisch','Mexikanisch','Peruanisch',
+  'Amerikanisch','Burger','Pizza','Steak','Vegetarisch','Vegan','Café','Bäckerei','Bar','Brunch',
+  'Imbiss','Kantine','Sushi','Ramen','Tapas','Fine Dining'];
+
+/* ==================================================================== *
+ *  2. Abzeichen
+ *  Jedes Abzeichen kennt sein eigenes Ziel und rechnet sich selbst aus.
+ *  fn(s) liefert { have, need } - erreicht ist erreicht, wenn have>=need.
+ * ==================================================================== */
+
+const ABZEICHEN = [
+  { id:'a-erster',   g:'Sammlung', n:'Erster Stempel',        d:'Ein Besuch ist im Buch.',                    i:'ticket',  c:'--brick',  fn:s=>({have:s.besuche, need:1}) },
+  { id:'a-zehn',     g:'Sammlung', n:'Zehnerkarte',           d:'Zehn Besuche gestempelt.',                   i:'ticket',  c:'--brick',  fn:s=>({have:s.besuche, need:10}) },
+  { id:'a-fuenfzig', g:'Sammlung', n:'Fünfzig Mal auswärts',  d:'Fünfzig Besuche gestempelt.',                i:'ticket',  c:'--brick',  fn:s=>({have:s.besuche, need:50}) },
+  { id:'a-hundert',  g:'Sammlung', n:'Die Hundert',           d:'Hundert Besuche. Küche kalt geblieben.',     i:'krone',   c:'--gold',   fn:s=>({have:s.besuche, need:100}) },
+  { id:'a-l20',      g:'Sammlung', n:'Zwanzig Läden',         d:'Zwanzig verschiedene Lokale.',               i:'besteck', c:'--brick',  fn:s=>({have:s.lokale, need:20}) },
+  { id:'a-l50',      g:'Sammlung', n:'Fünfzig Läden',         d:'Fünfzig verschiedene Lokale.',               i:'besteck', c:'--gold',   fn:s=>({have:s.lokale, need:50}) },
+
+  { id:'a-stamm',    g:'Treue',    n:'Stammgast',             d:'Fünfmal im selben Laden.',                   i:'stern',   c:'--patina', fn:s=>({have:s.maxBesuche, need:5}) },
+  { id:'a-haus',     g:'Treue',    n:'Hausnummer',            d:'Zehnmal im selben Laden.',                   i:'stern',   c:'--patina', fn:s=>({have:s.maxBesuche, need:10}) },
+  { id:'a-inventar', g:'Treue',    n:'Teil des Inventars',    d:'Fünfundzwanzigmal im selben Laden.',         i:'krone',   c:'--gold',   fn:s=>({have:s.maxBesuche, need:25}) },
+  { id:'a-treu3',    g:'Treue',    n:'Dreimal Stammgast',     d:'Drei Lokale mit je mindestens fünf Besuchen.',i:'stern',  c:'--patina', fn:s=>({have:s.stammLokale, need:3}) },
+
+  { id:'a-bz3',      g:'Geografie',n:'Über den Tellerrand',   d:'Lokale in drei Bezirken.',                   i:'kompass', c:'--brick',  fn:s=>({have:s.bezirke, need:3}) },
+  { id:'a-bz7',      g:'Geografie',n:'Sieben auf einen Streich',d:'Alle sieben Bezirke gestempelt.',          i:'kompass', c:'--gold',   fn:s=>({have:s.bezirke, need:7}) },
+  { id:'a-sued',     g:'Geografie',n:'Die andere Elbseite',   d:'Ein Besuch in Harburg oder auf den Elbinseln.',i:'welle', c:'--bz-harburg', fn:s=>({have:s.suedseite, need:1}) },
+  { id:'a-st10',     g:'Geografie',n:'Zehn Stadtteile',       d:'Zehn von 104 Stadtteilen gestempelt.',       i:'turm',    c:'--brick',  fn:s=>({have:s.stadtteile, need:10}) },
+  { id:'a-st25',     g:'Geografie',n:'Fünfundzwanzig Stadtteile',d:'Ein Viertel der Stadt abgedeckt.',        i:'turm',    c:'--patina', fn:s=>({have:s.stadtteile, need:25}) },
+  { id:'a-st52',     g:'Geografie',n:'Halbe Stadt',           d:'52 von 104 Stadtteilen.',                    i:'krone',   c:'--gold',   fn:s=>({have:s.stadtteile, need:52}) },
+  { id:'a-kiez',     g:'Geografie',n:'Kiezkenner',            d:'Fünf verschiedene Lokale auf St. Pauli.',    i:'mond',    c:'--flag',   fn:s=>({have:s.stPauli, need:5}) },
+  { id:'a-land',     g:'Geografie',n:'Landpartie',            d:'Ein Lokal in einem der seltenen Stadtteile.',i:'anker',   c:'--bz-bergedorf', fn:s=>({have:s.raritaeten, need:1}) },
+
+  { id:'a-k5',       g:'Küche',    n:'Fünf Küchen',           d:'Fünf verschiedene Küchen probiert.',         i:'kompass', c:'--brick',  fn:s=>({have:s.kuechen, need:5}) },
+  { id:'a-k10',      g:'Küche',    n:'Zehn Küchen',           d:'Zehn verschiedene Küchen probiert.',         i:'kompass', c:'--patina', fn:s=>({have:s.kuechen, need:10}) },
+  { id:'a-k20',      g:'Küche',    n:'Zwanzig Küchen',        d:'Zwanzig verschiedene Küchen.',               i:'krone',   c:'--gold',   fn:s=>({have:s.kuechen, need:20}) },
+  { id:'a-fisch',    g:'Küche',    n:'Fischkopf',             d:'Fünf Besuche in Fischlokalen.',              i:'welle',   c:'--bz-altona', fn:s=>({have:s.fisch, need:5}) },
+
+  { id:'a-doppel',   g:'Rhythmus', n:'Doppelschicht',         d:'Zwei Lokale an einem Tag.',                  i:'uhr',     c:'--brick',  fn:s=>({have:s.doppeltag, need:1}) },
+  { id:'a-w4',       g:'Rhythmus', n:'Vier Wochen am Stück',  d:'Vier Kalenderwochen in Folge auswärts.',     i:'uhr',     c:'--patina', fn:s=>({have:s.streak, need:4}) },
+  { id:'a-w12',      g:'Rhythmus', n:'Ein Vierteljahr',       d:'Zwölf Kalenderwochen in Folge.',             i:'krone',   c:'--gold',   fn:s=>({have:s.streak, need:12}) },
+  { id:'a-nacht',    g:'Rhythmus', n:'Nachtschicht',          d:'Fünf Besuche nach 21 Uhr.',                  i:'mond',    c:'--bz-eimsbuettel', fn:s=>({have:s.spaet, need:5}) },
+  { id:'a-mittag',   g:'Rhythmus', n:'Mittagspause',          d:'Zehn Besuche zwischen 11 und 15 Uhr.',       i:'uhr',     c:'--bz-wandsbek', fn:s=>({have:s.mittag, need:10}) },
+
+  { id:'a-hoch',     g:'Urteil',   n:'Hochamt',               d:'Dreimal die volle Punktzahl vergeben.',      i:'stern',   c:'--gold',   fn:s=>({have:s.fuenfSterne, need:3}) },
+  { id:'a-lehrgeld', g:'Urteil',   n:'Lehrgeld',              d:'Einmal einen Stern vergeben. Passiert.',     i:'besteck', c:'--ink-3',  fn:s=>({have:s.einStern, need:1}) },
+  { id:'a-spesen',   g:'Urteil',   n:'Spesenritter',          d:'Drei Besuche in der Preisklasse €€€€.',      i:'krone',   c:'--gold',   fn:s=>({have:s.teuer, need:3}) },
+  { id:'a-sparfuchs',g:'Urteil',   n:'Sparfuchs',             d:'Zwanzig Besuche in der Preisklasse €.',      i:'ticket',  c:'--patina', fn:s=>({have:s.guenstig, need:20}) },
+];
+
+const STUFEN = [
+  { xp:0,    n:'Quiddje' },
+  { xp:150,  n:'Neuzugang' },
+  { xp:400,  n:'Kiezgänger' },
+  { xp:900,  n:'Stadtteilkenner' },
+  { xp:1600, n:'Alsterwanderer' },
+  { xp:2600, n:'Hafenkapitän' },
+  { xp:4000, n:'Ehrenbürger' },
+];
+
+/* ==================================================================== *
+ *  3. Kleinkram
+ * ==================================================================== */
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function hash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return Math.abs(h);
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const norm = (s) => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+const idFor = (name) => 'r' + hash(norm(name)).toString(36) + norm(name).replace(/[^a-z0-9]+/g, '').slice(0, 12);
+
+const pad = (n) => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function fmtDate(iso) {
+  if (!iso || iso.length < 10) return '—';
+  return `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}`;
+}
+const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const MON3 = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+
+/* Montag als Wochenanfang: 1970-01-05 war ein Montag. */
+const weekIndex = (iso) => Math.floor((Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - Date.UTC(1970, 0, 5)) / 604800000);
+
+function bezirkOf(stadtteil) { return ST_INDEX.get(norm(stadtteil)) || AUSWAERTS; }
+const bzColor = (bz) => `var(${bz.css})`;
+
+function toast(text, icon) {
+  const t = $('#toast');
+  t.innerHTML = (icon ? `<span class="medalmini"><svg viewBox="0 0 24 24"><use href="#ic-${icon}"/></svg></span>` : '') + `<span>${esc(text)}</span>`;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('on'), 4200);
+}
+
+/* ==================================================================== *
+ *  4. Der Stempel
+ *  Ein runder Gummistempel als SVG. Ring-Ausbau und Zackenrand richten
+ *  sich nach der Zahl der Besuche - der Laden verdient sich sein Siegel.
+ * ==================================================================== */
+
+let stampSeq = 0;
+
+function tierOf(n) { return n >= 25 ? 5 : n >= 10 ? 4 : n >= 5 ? 3 : n >= 2 ? 2 : 1; }
+const TIERNAME = { 1: '', 2: '', 3: 'Stammgast', 4: 'Hausnummer', 5: 'Legende' };
+
+/* Loch fuer fill-rule="evenodd": macht aus der Zackenscheibe einen Zackenring. */
+const loch = (r) => ` M100,${100 - r} A${r},${r} 0 1,0 100,${100 + r} A${r},${r} 0 1,0 100,${100 - r} Z`;
+
+function serrated(r1, r2, teeth) {
+  let d = '';
+  for (let i = 0; i < teeth * 2; i++) {
+    const a = (Math.PI * i) / teeth - Math.PI / 2;
+    const rr = i % 2 ? r2 : r1;
+    d += (i ? 'L' : 'M') + (100 + Math.cos(a) * rr).toFixed(1) + ',' + (100 + Math.sin(a) * rr).toFixed(1);
+  }
+  return d + 'Z';
+}
+
+function splitName(name) {
+  const up = name.toLocaleUpperCase('de-DE');
+  if (up.length <= 13) return [up];
+  const words = up.split(' ');
+  if (words.length === 1) return [up.length > 19 ? up.slice(0, 18) + '…' : up];
+  let best = null, mid = up.length / 2, acc = 0;
+  for (let i = 0; i < words.length - 1; i++) {
+    acc += words[i].length + 1;
+    const score = Math.abs(acc - mid);
+    if (!best || score < best.score) best = { at: i, score };
+  }
+  const l1 = words.slice(0, best.at + 1).join(' ');
+  const l2 = words.slice(best.at + 1).join(' ');
+  return [l1, l2.length > 19 ? l2.slice(0, 18) + '…' : l2];
+}
+
+function stampSVG(r) {
+  const n = r.besuche.length;
+  const tier = tierOf(n);
+  const bz = bezirkOf(r.stadtteil);
+  const seed = hash(r.id);
+  const rot = (seed % 900) / 100 - 4.5;                 // -4.5° bis +4.5°, aber stabil
+  const uid = 'sp' + (stampSeq++);
+  const lines = splitName(r.name);
+  const maxLen = Math.max(...lines.map((l) => l.length));
+  const fs = lines.length === 1
+    ? Math.max(15, Math.min(28, 250 / maxLen))
+    : Math.max(12, Math.min(21, 230 / maxLen));
+
+  let rings = '';
+  if (tier === 1) {
+    rings = `<circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="2.6"/>`;
+  } else if (tier === 2) {
+    rings = `<circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="3.4"/>
+             <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.1"/>`;
+  } else if (tier === 3) {
+    rings = `<circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="4.2"/>
+             <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.3"/>
+             <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.5 4.5"/>`;
+  } else if (tier === 4) {
+    rings = `<path d="${serrated(96, 89, 46)}${loch(87)}" fill="currentColor" fill-rule="evenodd"/>
+             <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="3.2"/>
+             <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1"/>`;
+  } else {
+    rings = `<path d="${serrated(97, 90, 58)}${loch(88)}" fill="currentColor" fill-rule="evenodd"/>
+             <circle cx="100" cy="100" r="83" fill="none" stroke="currentColor" stroke-width="4"/>
+             <circle cx="100" cy="100" r="63" fill="none" stroke="currentColor" stroke-width="1.4"/>
+             <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="0.8"/>`;
+  }
+
+  const nameSVG = lines.length === 1
+    ? `<text x="100" y="107" text-anchor="middle" font-family="Antonio, 'Arial Narrow', sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="currentColor">${esc(lines[0])}</text>`
+    : `<text x="100" y="${(95).toFixed(0)}" text-anchor="middle" font-family="Antonio, 'Arial Narrow', sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="currentColor">${esc(lines[0])}</text>
+       <text x="100" y="${(95 + fs * 0.92).toFixed(1)}" text-anchor="middle" font-family="Antonio, 'Arial Narrow', sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="currentColor">${esc(lines[1])}</text>`;
+
+  const oben = (r.stadtteil || 'ohne Stadtteil').toLocaleUpperCase('de-DE');
+  const letzter = n ? fmtDate(r.besuche[r.besuche.length - 1].datum) : '—';
+  const unten = `ZULETZT ${letzter}`;
+  const kueche = (r.kueche || '').toLocaleUpperCase('de-DE').slice(0, 22);
+
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(r.name)}, ${n} Besuche" style="color:${bzColor(bz)}">
+  <g transform="rotate(${rot.toFixed(2)} 100 100)" filter="url(#roughInk)">
+    ${rings}
+    <path id="${uid}t" d="M 30,100 A 70,70 0 0 1 170,100" fill="none"/>
+    <path id="${uid}b" d="M 22,100 A 78,78 0 0 0 178,100" fill="none"/>
+    <text font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.7" fill="currentColor">
+      <textPath href="#${uid}t" startOffset="50%" text-anchor="middle">${esc(oben)}</textPath></text>
+    <text font-family="'IBM Plex Mono', monospace" font-size="8.6" letter-spacing="1.1" fill="currentColor" opacity=".85">
+      <textPath href="#${uid}b" startOffset="50%" text-anchor="middle">${esc(unten)}</textPath></text>
+    ${kueche ? `<text x="100" y="70" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.6" letter-spacing="1.5" fill="currentColor" opacity=".75">${esc(kueche)}</text>` : ''}
+    ${nameSVG}
+    <path d="M68 121 H132" stroke="currentColor" stroke-width="1"/>
+    <text x="100" y="136" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="currentColor">${n}× BESUCHT</text>
+  </g>
+</svg>`;
+}
+
+/* ==================================================================== *
+ *  5. Speicher
+ *  Läuft die Seite als Artifact, liegen die Daten in der Artifact-DB und
+ *  sind auf jedem Gerät gleich. Sonst: localStorage, gerätegebunden.
+ * ==================================================================== */
+
+const LS_KEY  = 'hh-stempelbuch-v1';
+const LS_META = 'hh-stempelbuch-meta-v1';
+
+const Store = {
+  mode: 'local',
+  db: null,
+  data: [],
+  meta: { badges: {} },
+  onChange: () => {},
+
+  readLocal() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; }
+  },
+  readLocalMeta() {
+    try { return JSON.parse(localStorage.getItem(LS_META) || '{"badges":{}}'); } catch { return { badges: {} }; }
+  },
+  writeLocal() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(this.data));
+      localStorage.setItem(LS_META, JSON.stringify(this.meta));
+    } catch (e) { toast('Speichern fehlgeschlagen – der Browserspeicher ist voll oder gesperrt.'); }
+  },
+
+  async init() {
+    this.data = this.readLocal();
+    this.meta = this.readLocalMeta();
+    if (!this.data.length) { this.data = demoData(); this.demo = true; }
+    this.onChange();
+
+    let db = null;
+    try { db = await window.claude?.use?.('db'); } catch { db = null; }
+    if (!db) { this.describe(); return; }
+
+    try {
+      const snap = await db.collection('lokale').get();
+      const remote = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((r) => Array.isArray(r.besuche));
+      const localReal = this.readLocal();
+
+      if (!remote.length && localReal.length) {
+        // Erster Lauf mit DB: was lokal liegt, wandert nach oben.
+        for (const r of localReal) await db.collection('lokale').doc(r.id).set(stripId(r));
+        await db.doc('meta/state').set(this.meta);
+      }
+      this.db = db;
+      this.mode = 'db';
+      this.demo = false;
+
+      const ms = await db.doc('meta/state').get();
+      if (ms.exists) this.meta = Object.assign({ badges: {} }, ms.data());
+
+      db.collection('lokale').onSnapshot((s) => {
+        this.data = s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((r) => Array.isArray(r.besuche));
+        this.demo = this.data.length === 0;
+        if (this.demo) this.data = demoData();
+        this.onChange();
+      }, () => { /* Verbindung weg – die zuletzt geladenen Daten bleiben stehen. */ });
+
+      this.describe();
+    } catch (e) {
+      this.describe();
+    }
+  },
+
+  async put(r) {
+    if (this.demo) { this.data = []; this.demo = false; }
+    const i = this.data.findIndex((x) => x.id === r.id);
+    if (i >= 0) this.data[i] = r; else this.data.push(r);
+    if (this.mode === 'db') {
+      try { await this.db.collection('lokale').doc(r.id).set(stripId(r)); }
+      catch (e) { toast('Konnte nicht in der Sammlung speichern: ' + (e?.code || 'unbekannter Fehler')); }
+    } else { this.writeLocal(); }
+    this.onChange();
+  },
+
+  async remove(id) {
+    this.data = this.data.filter((x) => x.id !== id);
+    if (this.mode === 'db') { try { await this.db.collection('lokale').doc(id).delete(); } catch {} }
+    else this.writeLocal();
+    this.onChange();
+  },
+
+  async wipe() {
+    const ids = this.data.map((r) => r.id);
+    this.data = []; this.meta = { badges: {} };
+    if (this.mode === 'db') {
+      for (const id of ids) { try { await this.db.collection('lokale').doc(id).delete(); } catch {} }
+      try { await this.db.doc('meta/state').set(this.meta); } catch {}
+    } else { this.writeLocal(); }
+    this.demo = true; this.data = demoData();
+    this.onChange();
+  },
+
+  async saveMeta() {
+    if (this.mode === 'db') { try { await this.db.doc('meta/state').set(this.meta); } catch {} }
+    else this.writeLocal();
+  },
+
+  async replaceAll(list) {
+    if (this.mode === 'db') {
+      for (const r of this.data) { try { await this.db.collection('lokale').doc(r.id).delete(); } catch {} }
+      for (const r of list) { try { await this.db.collection('lokale').doc(r.id).set(stripId(r)); } catch {} }
+    }
+    this.data = list; this.demo = false;
+    if (this.mode === 'local') this.writeLocal();
+    this.onChange();
+  },
+
+  describe() {
+    const el = $('#storage-detail');
+    if (!el) return;
+    el.textContent = this.mode === 'db'
+      ? 'Artifact-Datenbank. Die Sammlung liegt auf dem Server und ist auf jedem Gerät gleich, auf dem du diese Seite mit deinem Konto öffnest.'
+      : 'Dieser Browser (localStorage). Die Sammlung liegt nur auf diesem Gerät und verschwindet, wenn du die Website-Daten löschst. Exportiere regelmäßig.';
+  },
+};
+
+const stripId = (r) => { const { id, ...rest } = r; return rest; };
+
+/* ==================================================================== *
+ *  6. Beispieldaten
+ *  Erfundene Platzhalter, damit die Seite nicht leer startet. Sie sind
+ *  als solche gekennzeichnet und verschwinden beim ersten echten Stempel.
+ * ==================================================================== */
+
+function demoData() {
+  const seed = [
+    ['Eckkantine',           'Ottensen',      'Deutsch',       12],
+    ['Pizzeria Nummer Eins', 'Eimsbüttel',    'Pizza',          7],
+    ['Kombüse am Pier',      'St. Pauli',     'Fisch',          9],
+    ['Ramen Nummer 7',       'Sternschanze',  'Ramen',          6],
+    ['Suppenbude am Kanal',  'Winterhude',    'Vietnamesisch',  4],
+    ['Deichkantine',         'Wilhelmsburg',  'Levantinisch',   5],
+    ['Nordlicht Grill',      'Barmbek-Nord',  'Griechisch',     3],
+    ['Wandsbeker Wirtshaus', 'Wandsbek',      'Deutsch',        2],
+    ['Teestube Bergedorf',   'Bergedorf',     'Café',           2],
+    ['Curry und Kollegen',   'Harburg',       'Indisch',        1],
+  ];
+  let k = 991;
+  const rnd = () => { k = (k * 1103515245 + 12345) % 2147483648; return k / 2147483648; };
+  const heute = new Date();
+  return seed.map(([name, st, ku, n]) => {
+    const besuche = [];
+    for (let i = 0; i < n; i++) {
+      const back = Math.floor(rnd() * 430) + 3;
+      const d = new Date(heute.getTime() - back * 86400000);
+      const h = 11 + Math.floor(rnd() * 11);
+      besuche.push({
+        datum: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`,
+        zeit: `${pad(h)}:${rnd() < .5 ? '00' : '30'}`,
+        bewertung: 3 + Math.floor(rnd() * 3),
+        preis: 1 + Math.floor(rnd() * 3),
+        notiz: '',
+      });
+    }
+    besuche.sort((a, b) => a.datum.localeCompare(b.datum));
+    return { id: idFor(name), name, stadtteil: st, kueche: ku, besuche, angelegt: besuche[0].datum, demo: true };
+  });
+}
+
+/* ==================================================================== *
+ *  7. Auswertung
+ * ==================================================================== */
+
+function computeStats(list) {
+  const s = {
+    besuche: 0, lokale: list.length, maxBesuche: 0, stammLokale: 0,
+    bezirkeSet: new Set(), stadtteilSet: new Set(), kuecheSet: new Set(),
+    suedseite: 0, stPauli: 0, raritaeten: 0, fisch: 0,
+    spaet: 0, mittag: 0, fuenfSterne: 0, einStern: 0, teuer: 0, guenstig: 0,
+    doppeltag: 0, streak: 0, alleBesuche: [],
+  };
+  const proTag = new Map();
+
+  for (const r of list) {
+    const n = r.besuche.length;
+    s.besuche += n;
+    if (n > s.maxBesuche) s.maxBesuche = n;
+    if (n >= 5) s.stammLokale++;
+
+    const bz = bezirkOf(r.stadtteil);
+    if (bz !== AUSWAERTS) { s.bezirkeSet.add(bz.id); s.stadtteilSet.add(r.stadtteil); }
+    if (SUEDSEITE.has(r.stadtteil)) s.suedseite++;
+    if (norm(r.stadtteil) === 'st. pauli') s.stPauli++;
+    if (RAR.has(r.stadtteil)) s.raritaeten++;
+    if (r.kueche) s.kuecheSet.add(norm(r.kueche));
+    const istFisch = /fisch|sushi/i.test(r.kueche || '');
+
+    for (const v of r.besuche) {
+      s.alleBesuche.push({ ...v, r });
+      if (istFisch) s.fisch++;
+      if (v.zeit) {
+        const h = +v.zeit.slice(0, 2) + (+v.zeit.slice(3, 5)) / 60;
+        if (h >= 21) s.spaet++;
+        if (h >= 11 && h < 15) s.mittag++;
+      }
+      if (v.bewertung === 5) s.fuenfSterne++;
+      if (v.bewertung === 1) s.einStern++;
+      if (v.preis === 4) s.teuer++;
+      if (v.preis === 1) s.guenstig++;
+      if (!proTag.has(v.datum)) proTag.set(v.datum, new Set());
+      proTag.get(v.datum).add(r.id);
+    }
+  }
+
+  for (const set of proTag.values()) if (set.size >= 2) s.doppeltag++;
+
+  const wochen = [...new Set(s.alleBesuche.map((v) => weekIndex(v.datum)))].sort((a, b) => a - b);
+  let run = 0;
+  for (let i = 0; i < wochen.length; i++) {
+    run = (i && wochen[i] === wochen[i - 1] + 1) ? run + 1 : 1;
+    if (run > s.streak) s.streak = run;
+  }
+
+  s.bezirke = s.bezirkeSet.size;
+  s.stadtteile = s.stadtteilSet.size;
+  s.kuechen = s.kuecheSet.size;
+  s.alleBesuche.sort((a, b) => (b.datum + (b.zeit || '')).localeCompare(a.datum + (a.zeit || '')));
+
+  s.erreicht = ABZEICHEN.filter((a) => { const p = a.fn(s); return p.have >= p.need; }).map((a) => a.id);
+  s.xp = s.besuche * 10 + s.lokale * 25 + s.stadtteile * 40 + s.erreicht.length * 15;
+
+  let li = 0;
+  while (li + 1 < STUFEN.length && s.xp >= STUFEN[li + 1].xp) li++;
+  s.stufe = STUFEN[li];
+  s.stufeNr = li + 1;
+  s.naechste = STUFEN[li + 1] || null;
+  s.stufeProzent = s.naechste
+    ? Math.round(((s.xp - s.stufe.xp) / (s.naechste.xp - s.stufe.xp)) * 100)
+    : 100;
+  return s;
+}
+
+/* ==================================================================== *
+ *  8. Darstellung
+ * ==================================================================== */
+
+let STATS = null;
+let ersterLauf = true;
+
+function render() {
+  const list = Store.data;
+  const s = STATS = computeStats(list);
+
+  renderHinweis();
+  renderVitals(s);
+  renderStufe(s);
+  syncAbzeichen(s);
+  renderZiele(s);
+  renderRaster();
+  renderBezirke(s);
+  renderAbzeichen(s);
+  renderChronik(s);
+  fuelleListen();
+  ersterLauf = false;
+}
+
+function renderHinweis() {
+  const el = $('#storage-note');
+  if (Store.demo) {
+    el.innerHTML = `<div class="notice"><strong>Beispieldaten.</strong>
+      <span class="grow">Zehn erfundene Lokale, damit du siehst, wie das Buch aussieht, wenn es voll ist.
+      Sie verschwinden restlos, sobald du deinen ersten echten Besuch stempelst.</span>
+      <button class="btn" id="note-add">Ersten Besuch stempeln</button></div>`;
+    $('#note-add').addEventListener('click', () => oeffneAdd());
+  } else if (Store.mode === 'local') {
+    el.innerHTML = `<div class="notice"><span class="grow">Gespeichert wird in diesem Browser.
+      Für ein Backup: Reiter <strong>Daten</strong> &rarr; Export.</span></div>`;
+  } else {
+    el.innerHTML = '';
+  }
+}
+
+function renderVitals(s) {
+  $('#vitals').innerHTML = [
+    ['Stempel', s.besuche, ''],
+    ['Lokale', s.lokale, ''],
+    ['Stadtteile', s.stadtteile, '/104'],
+    ['Bezirke', s.bezirke, '/7'],
+  ].map(([l, n, sub]) => `<div class="vital">
+      <span class="n">${n}<small>${sub}</small></span><span class="l">${l}</span></div>`).join('');
+}
+
+function renderStufe(s) {
+  $('#lvl-name').textContent = `Stufe ${s.stufeNr} · ${s.stufe.n}`;
+  $('#lvl-xp').textContent = `${s.xp.toLocaleString('de-DE')} XP`;
+  $('#lvl-fill').style.width = s.stufeProzent + '%';
+  $('#lvl-bar').setAttribute('aria-valuenow', s.stufeProzent);
+  $('#lvl-next').textContent = s.naechste
+    ? `Noch ${(s.naechste.xp - s.xp).toLocaleString('de-DE')} XP bis „${s.naechste.n}“.`
+    : 'Höchste Stufe. Es gibt nichts mehr zu erreichen — außer Abendessen.';
+}
+
+function syncAbzeichen(s) {
+  if (Store.demo) return;
+  const heute = todayISO();
+  const neu = s.erreicht.filter((id) => !Store.meta.badges[id]);
+  const weg = Object.keys(Store.meta.badges).filter((id) => !s.erreicht.includes(id));
+  if (!neu.length && !weg.length) return;
+  for (const id of neu) Store.meta.badges[id] = heute;
+  for (const id of weg) delete Store.meta.badges[id];
+  Store.saveMeta();
+  if (!ersterLauf && neu.length) {
+    const a = ABZEICHEN.find((x) => x.id === neu[0]);
+    toast(neu.length > 1 ? `Abzeichen „${a.n}“ und ${neu.length - 1} weitere freigeschaltet` : `Abzeichen freigeschaltet: „${a.n}“`, a.i);
+  }
+}
+
+function medal(a, won) {
+  return `<span class="medal" style="--mc:var(${a.c})">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-${a.i}"/></svg></span>`;
+}
+
+function badgeCard(a, s, dates) {
+  const p = a.fn(s);
+  const won = p.have >= p.need;
+  const pct = Math.min(100, Math.round((p.have / p.need) * 100));
+  return `<article class="badge ${won ? 'won' : 'locked'}" style="--mc:var(${a.c})">
+    ${medal(a, won)}
+    <div>
+      <h4>${esc(a.n)}</h4>
+      <p>${esc(a.d)}</p>
+      <div class="prog">
+        <span class="ptrack"><span class="pfill" style="width:${pct}%"></span></span>
+        ${won && dates[a.id]
+          ? `<span class="won-date">seit ${fmtDate(dates[a.id])}</span>`
+          : `<span class="pnum">${Math.min(p.have, p.need)}/${p.need}</span>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderZiele(s) {
+  const dates = Store.demo ? {} : Store.meta.badges;
+  const offen = ABZEICHEN
+    .map((a) => ({ a, p: a.fn(s) }))
+    .filter((x) => x.p.have < x.p.need)
+    .sort((x, y) => (y.p.have / y.p.need) - (x.p.have / x.p.need) || x.p.need - y.p.need)
+    .slice(0, 3);
+  $('#goals-sec').style.display = offen.length ? '' : 'none';
+  $('#goals').innerHTML = offen.map((x) => badgeCard(x.a, s, dates)).join('');
+}
+
+function renderAbzeichen(s) {
+  const dates = Store.demo ? {} : Store.meta.badges;
+  const gruppen = [...new Set(ABZEICHEN.map((a) => a.g))];
+  $('#ab-hint').textContent = `${s.erreicht.length} von ${ABZEICHEN.length} freigeschaltet.`;
+  $('#badgegrid').innerHTML = gruppen.map((g) => {
+    const items = ABZEICHEN.filter((a) => a.g === g)
+      .sort((a, b) => { const pa = a.fn(s), pb = b.fn(s); return (pb.have >= pb.need) - (pa.have >= pa.need); });
+    return `<h3 style="grid-column:1/-1;font-family:Antonio,sans-serif;font-size:17px;font-weight:600;
+              letter-spacing:.03em;color:var(--ink-2);margin:14px 0 -2px">${esc(g)}</h3>`
+      + items.map((a) => badgeCard(a, s, dates)).join('');
+  }).join('');
+}
+
+function renderBezirke(s) {
+  const proSt = new Map();
+  for (const r of Store.data) {
+    const key = r.stadtteil;
+    if (!key) continue;
+    proSt.set(key, (proSt.get(key) || 0) + r.besuche.length);
+  }
+  $('#st-hint').textContent = `${s.stadtteile} von 104 Stadtteilen gestempelt, ${s.bezirke} von 7 Bezirken.`;
+  $('#bezirke').innerHTML = BEZIRKE.map((b) => {
+    const got = b.st.filter((x) => proSt.has(x));
+    const pct = Math.round((got.length / b.st.length) * 100);
+    return `<article class="bezirk" style="--bz:var(${b.css})">
+      <div class="bezirk-head"><h3>${esc(b.name)}</h3>
+        <span class="frac">${got.length}/${b.st.length}</span></div>
+      <div class="bezirk-track"><span class="bezirk-fill" style="width:${pct}%"></span></div>
+      <div class="chips">${b.st.map((x) => {
+        const n = proSt.get(x);
+        return `<span class="chip ${n ? 'got' : ''} ${RAR.has(x) ? 'rare' : ''}" title="${esc(x)}${n ? ` · ${n} Besuche` : ' · noch nicht'}">${esc(x)}${n ? `<sup>${n}</sup>` : ''}</span>`;
+      }).join('')}</div>
+    </article>`;
+  }).join('');
+}
+
+function renderChronik(s) {
+  const jetzt = new Date();
+  const monate = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(jetzt.getFullYear(), jetzt.getMonth() - i, 1);
+    monate.push({ key: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`, m: d.getMonth(), y: d.getFullYear(), n: 0 });
+  }
+  const idx = new Map(monate.map((m) => [m.key, m]));
+  for (const v of s.alleBesuche) { const m = idx.get(v.datum.slice(0, 7)); if (m) m.n++; }
+  const max = Math.max(1, ...monate.map((m) => m.n));
+  const peak = monate.reduce((a, b) => (b.n > a.n ? b : a), monate[0]);
+
+  $('#chart-peak').textContent = peak.n ? `Spitze: ${peak.n} im ${MONATE[peak.m]} ${peak.y}` : 'noch keine Besuche';
+  $('#bars').innerHTML = monate.map((m) => `<div class="barcol ${m.n ? '' : 'zero'}" title="${MONATE[m.m]} ${m.y}: ${m.n} ${m.n === 1 ? 'Besuch' : 'Besuche'}">
+      ${m.n === max && m.n > 0 ? `<b>${m.n}</b>` : ''}
+      <i style="height:${m.n ? Math.max(4, (m.n / max) * 92) : 1.5}%"></i></div>`).join('');
+  $('#barlabels').innerHTML = monate.map((m) => `<span>${MON3[m.m]}${m.m === 0 ? ` ’${String(m.y).slice(2)}` : ''}</span>`).join('');
+
+  const gruppen = new Map();
+  for (const v of s.alleBesuche.slice(0, 500)) {
+    const k = v.datum.slice(0, 7);
+    if (!gruppen.has(k)) gruppen.set(k, []);
+    gruppen.get(k).push(v);
+  }
+  $('#timeline').innerHTML = gruppen.size ? [...gruppen].map(([k, vs]) => {
+    const [y, m] = k.split('-');
+    return `<div class="tl-month">
+      <h4><span>${MONATE[+m - 1]} ${y}</span><span>${vs.length} ${vs.length === 1 ? 'Besuch' : 'Besuche'}</span></h4>
+      ${vs.map((v) => {
+        const bz = bezirkOf(v.r.stadtteil);
+        return `<div class="tl-row">
+          <span class="tl-date">${v.datum.slice(8, 10)}.${v.datum.slice(5, 7)}.${v.zeit ? ` ${v.zeit}` : ''}</span>
+          <span class="tl-name"><span class="dot" style="--bz:var(${bz.css})"></span>${esc(v.r.name)}
+            <em>· ${esc(v.r.stadtteil || 'ohne Stadtteil')}</em></span>
+          <span class="tl-meta">${v.bewertung ? `<span class="stars">${'★'.repeat(v.bewertung)}</span>` : ''}
+            ${v.preis ? `<span>${'€'.repeat(v.preis)}</span>` : ''}</span>
+        </div>`;
+      }).join('')}</div>`;
+  }).join('') : '<div class="empty"><h3>Noch nichts gegessen</h3><p>Der erste Stempel füllt diese Seite.</p></div>';
+}
+
+/* ------------------------------------------------------------ Raster */
+
+function renderRaster(frischId) {
+  const q = norm($('#f-search').value);
+  const fb = $('#f-bezirk').value;
+  const fk = $('#f-kueche').value;
+  const sort = $('#f-sort').value;
+
+  let list = Store.data.filter((r) => {
+    if (fb && bezirkOf(r.stadtteil).id !== fb) return false;
+    if (fk && norm(r.kueche) !== fk) return false;
+    if (q && !(norm(r.name).includes(q) || norm(r.stadtteil).includes(q) || norm(r.kueche).includes(q))) return false;
+    return true;
+  });
+
+  const letzter = (r) => r.besuche.length ? r.besuche[r.besuche.length - 1].datum : '';
+  const erster  = (r) => r.besuche.length ? r.besuche[0].datum : '';
+  const schnitt = (r) => { const b = r.besuche.filter((v) => v.bewertung > 0); return b.length ? b.reduce((a, v) => a + v.bewertung, 0) / b.length : 0; };
+
+  list.sort((a, b) =>
+    sort === 'name'      ? a.name.localeCompare(b.name, 'de')
+  : sort === 'zuletzt'   ? letzter(b).localeCompare(letzter(a))
+  : sort === 'erst'      ? erster(a).localeCompare(erster(b))
+  : sort === 'bewertung' ? schnitt(b) - schnitt(a) || b.besuche.length - a.besuche.length
+  : b.besuche.length - a.besuche.length || a.name.localeCompare(b.name, 'de'));
+
+  $('#grid-count').textContent = `${list.length} von ${Store.data.length} Lokalen`;
+  $('#stampgrid').innerHTML = list.map((r) => {
+    const t = tierOf(r.besuche.length);
+    return `<button class="stampcell ${r.id === frischId ? 'fresh' : ''}" data-id="${esc(r.id)}"
+      title="${esc(r.name)} · ${r.besuche.length} Besuche">
+      ${TIERNAME[t] ? `<span class="tierflag">${TIERNAME[t]}</span>` : ''}
+      ${stampSVG(r)}</button>`;
+  }).join('');
+
+  $('#grid-empty').innerHTML = list.length ? '' :
+    (Store.data.length
+      ? `<div class="empty"><h3>Nichts gefunden</h3><p>Kein Lokal passt zu diesem Filter.</p></div>`
+      : `<div class="empty"><h3>Das Buch ist leer</h3><p>Der erste Stempel wartet.</p></div>`);
+}
+
+function fuelleListen() {
+  $('#dl-namen').innerHTML = Store.data.map((r) => `<option value="${esc(r.name)}">`).join('');
+  $('#dl-stadtteile').innerHTML = BEZIRKE.map((b) =>
+    b.st.map((x) => `<option value="${esc(x)}">${esc(b.name)}</option>`).join('')).join('');
+  const eigene = [...new Set(Store.data.map((r) => r.kueche).filter(Boolean))];
+  $('#dl-kuechen').innerHTML = [...new Set([...eigene, ...KUECHEN])].sort((a, b) => a.localeCompare(b, 'de'))
+    .map((k) => `<option value="${esc(k)}">`).join('');
+
+  const bsel = $('#f-bezirk');
+  if (bsel.options.length <= 1) {
+    for (const b of [...BEZIRKE, AUSWAERTS]) bsel.add(new Option(b.name, b.id));
+  }
+  const ksel = $('#f-kueche'), alt = ksel.value;
+  ksel.innerHTML = '<option value="">alle</option>';
+  for (const k of eigene.sort((a, b) => a.localeCompare(b, 'de'))) ksel.add(new Option(k, norm(k)));
+  ksel.value = alt;
+}
+
+/* ==================================================================== *
+ *  9. Dialoge und Bedienung
+ * ==================================================================== */
+
+const dlgAdd = $('#dlg-add');
+const dlgDet = $('#dlg-det');
+const formAdd = $('#add-form');
+let editiere = null;     // Lokal-Objekt, wenn der Dialog Stammdaten ändert
+let detailId = null;
+
+const visitFelder = () => [$('#i-datum'), $('#i-zeit'), $('#i-notiz'), $('#rating'), $('#p0')]
+  .map((e) => e.closest('.f'));
+
+function oeffneAdd(vorgabe = {}, modus = 'neu') {
+  editiere = modus === 'edit' ? vorgabe : null;
+  formAdd.reset();
+  $('#rating').className = 'rating v0';
+  $('#r0').checked = true;
+  $('#p0').checked = true;
+
+  $('#i-name').value      = vorgabe.name || '';
+  $('#i-stadtteil').value = vorgabe.stadtteil || '';
+  $('#i-kueche').value    = vorgabe.kueche || '';
+  $('#i-datum').value     = todayISO();
+
+  const edit = modus === 'edit';
+  $('#add-title').textContent = edit ? 'Angaben ändern' : 'Besuch stempeln';
+  $('.dlg-head .sub', dlgAdd).textContent = edit
+    ? 'Name, Stadtteil und Küche. Die Besuche bleiben, wie sie sind.'
+    : 'Datum, Laden, Stadtteil — der Rest ist freiwillig.';
+  $('#add-submit').textContent = edit ? 'Übernehmen' : 'Stempeln';
+  $('#i-datum').required = !edit;
+  for (const f of visitFelder()) f.style.display = edit ? 'none' : '';
+  $('#i-name').readOnly = false;
+
+  pruefeName(); pruefeStadtteil();
+  dlgAdd.showModal();
+  setTimeout(() => (edit ? $('#i-stadtteil') : $('#i-name')).focus(), 30);
+}
+
+function pruefeName() {
+  const v = norm($('#i-name').value);
+  const treffer = Store.data.find((r) => norm(r.name) === v);
+  const el = $('#name-hint');
+  if (!v) { el.innerHTML = '&nbsp;'; return; }
+  if (treffer && !editiere) {
+    el.textContent = `Kennt das Buch schon — Besuch Nr. ${treffer.besuche.length + 1} in ${treffer.stadtteil || 'unbekanntem Stadtteil'}.`;
+    if (!$('#i-stadtteil').value) $('#i-stadtteil').value = treffer.stadtteil || '';
+    if (!$('#i-kueche').value)    $('#i-kueche').value    = treffer.kueche || '';
+    pruefeStadtteil();
+  } else {
+    el.textContent = editiere ? 'Neuer Name wird auf alle Besuche übertragen.' : 'Neues Lokal — gibt einen frischen Stempel.';
+  }
+}
+
+function pruefeStadtteil() {
+  const v = $('#i-stadtteil').value.trim();
+  const el = $('#bezirk-hint');
+  if (!v) { el.innerHTML = '&nbsp;'; return; }
+  const bz = bezirkOf(v);
+  el.innerHTML = bz === AUSWAERTS
+    ? 'Kein Hamburger Stadtteil — zählt als <b>Auswärts</b> und nicht für die Karte.'
+    : `Bezirk <b style="color:var(${bz.css})">${esc(bz.name)}</b>`;
+}
+
+$('#i-name').addEventListener('input', pruefeName);
+$('#i-name').addEventListener('change', pruefeName);
+$('#i-stadtteil').addEventListener('input', pruefeStadtteil);
+
+/* Sterne: nochmal auf denselben Stern klicken löscht die Bewertung. */
+$('#rating').addEventListener('click', (e) => {
+  const lab = e.target.closest('label');
+  if (!lab) return;
+  const input = $('#' + lab.htmlFor);
+  if (input.checked) { e.preventDefault(); $('#r0').checked = true; }
+  setTimeout(() => {
+    const v = $('input[name=bewertung]:checked').value;
+    $('#rating').className = 'rating v' + v;
+  }, 0);
+});
+
+formAdd.addEventListener('submit', async (e) => {
+  const fd = new FormData(formAdd);
+  const name = String(fd.get('name') || '').trim();
+  if (!name) { e.preventDefault(); return; }
+  const stadtteil = String(fd.get('stadtteil') || '').trim();
+  const kueche = String(fd.get('kueche') || '').trim();
+
+  if (editiere) {
+    const r = { ...editiere, name, stadtteil, kueche };
+    delete r.demo;
+    await Store.put(r);
+    if (detailId === r.id) zeigeDetail(r.id);
+    toast('Angaben geändert.');
+    return;
+  }
+
+  const id = idFor(name);
+  const alt = Store.data.find((r) => r.id === id);
+  const besuch = {
+    datum: String(fd.get('datum') || todayISO()),
+    zeit: String(fd.get('zeit') || ''),
+    bewertung: +fd.get('bewertung') || 0,
+    preis: +fd.get('preis') || 0,
+    notiz: String(fd.get('notiz') || '').trim(),
+  };
+
+  const r = alt
+    ? { ...alt, stadtteil: stadtteil || alt.stadtteil, kueche: kueche || alt.kueche,
+        besuche: [...alt.besuche, besuch].sort((a, b) => a.datum.localeCompare(b.datum)) }
+    : { id, name, stadtteil, kueche, besuche: [besuch], angelegt: besuch.datum };
+  delete r.demo;
+
+  await Store.put(r);
+  renderRaster(id);
+  const buchTab = $('.tab[data-panel="buch"]');
+  if (buchTab.getAttribute('aria-selected') !== 'true') buchTab.click();
+  const n = r.besuche.length;
+  toast(alt ? `${r.name}: Besuch Nr. ${n} gestempelt.` : `${r.name} ist im Buch. Erster Stempel.`, 'ticket');
+  document.querySelector(`.stampcell[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+});
+
+/* ------------------------------------------------------------ Detail */
+
+function zeigeDetail(id) {
+  const r = Store.data.find((x) => x.id === id);
+  if (!r) { dlgDet.close(); return; }
+  detailId = id;
+  const bz = bezirkOf(r.stadtteil);
+  const bew = r.besuche.filter((v) => v.bewertung > 0);
+  const schnitt = bew.length ? (bew.reduce((a, v) => a + v.bewertung, 0) / bew.length) : 0;
+  const preise = r.besuche.filter((v) => v.preis > 0);
+  const pSchnitt = preise.length ? Math.round(preise.reduce((a, v) => a + v.preis, 0) / preise.length) : 0;
+  const t = tierOf(r.besuche.length);
+
+  $('#det-name').textContent = r.name;
+  $('#det-sub').innerHTML = `<span class="dot" style="--bz:var(${bz.css})"></span>
+    ${esc(r.stadtteil || 'ohne Stadtteil')} · ${esc(bz.name)}${r.kueche ? ' · ' + esc(r.kueche) : ''}
+    ${TIERNAME[t] ? ` · <b>${TIERNAME[t]}</b>` : ''}`;
+
+  $('#det-body').innerHTML = `
+    <div class="det-top">
+    <div class="kv">
+      <span><b>${r.besuche.length}</b> Besuche</span>
+      <span>erstmals <b>${fmtDate(r.besuche[0]?.datum)}</b></span>
+      <span>zuletzt <b>${fmtDate(r.besuche[r.besuche.length - 1]?.datum)}</b></span>
+      ${schnitt ? `<span>Schnitt <b class="stars">${'★'.repeat(Math.round(schnitt))}</b> ${schnitt.toFixed(1).replace('.', ',')}</span>` : ''}
+      ${pSchnitt ? `<span>meist <b>${'€'.repeat(pSchnitt)}</b></span>` : ''}
+    </div>
+    <div class="detailstamp">${stampSVG(r)}</div>
+    </div>
+    <ul class="visitlist">${[...r.besuche].reverse().map((v, i) => {
+      const echterIndex = r.besuche.length - 1 - i;
+      return `<li>
+        <span class="tl-date">${fmtDate(v.datum)}${v.zeit ? `<br>${v.zeit}` : ''}</span>
+        <span class="n">${v.notiz ? esc(v.notiz) : '<span style="color:var(--ink-3)">keine Notiz</span>'}</span>
+        <span class="tl-meta">
+          ${v.bewertung ? `<span class="stars">${'★'.repeat(v.bewertung)}</span>` : ''}
+          ${v.preis ? `<span>${'€'.repeat(v.preis)}</span>` : ''}
+          <button class="btn btn-ghost" data-del-visit="${echterIndex}" title="Diesen Besuch löschen" style="padding:2px 6px">✕</button>
+        </span></li>`;
+    }).join('')}</ul>`;
+
+  if (!dlgDet.open) dlgDet.showModal();
+}
+
+$('#det-body').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-del-visit]');
+  if (!b) return;
+  const r = Store.data.find((x) => x.id === detailId);
+  if (!r) return;
+  const i = +b.dataset.delVisit;
+  const rest = r.besuche.filter((_, k) => k !== i);
+  if (!rest.length) {
+    if (!confirm(`Das war der letzte Besuch. „${r.name}“ ganz aus dem Buch nehmen?`)) return;
+    await Store.remove(r.id); dlgDet.close(); return;
+  }
+  await Store.put({ ...r, besuche: rest });
+  zeigeDetail(r.id);
+});
+
+$('#det-again').addEventListener('click', () => {
+  const r = Store.data.find((x) => x.id === detailId);
+  dlgDet.close();
+  oeffneAdd({ name: r.name, stadtteil: r.stadtteil, kueche: r.kueche });
+});
+$('#det-edit').addEventListener('click', () => {
+  const r = Store.data.find((x) => x.id === detailId);
+  dlgDet.close();
+  oeffneAdd(r, 'edit');
+});
+$('#det-delete').addEventListener('click', async () => {
+  const r = Store.data.find((x) => x.id === detailId);
+  if (!r || !confirm(`„${r.name}“ mit allen ${r.besuche.length} Besuchen löschen?`)) return;
+  await Store.remove(r.id);
+  dlgDet.close();
+});
+
+$('#stampgrid').addEventListener('click', (e) => {
+  const c = e.target.closest('.stampcell');
+  if (c) zeigeDetail(c.dataset.id);
+});
+
+for (const b of $$('[data-close]')) b.addEventListener('click', () => b.closest('dialog').close());
+
+/* ------------------------------------------------------------- Reiter */
+
+for (const t of $$('.tab')) {
+  t.addEventListener('click', () => {
+    for (const o of $$('.tab')) o.setAttribute('aria-selected', String(o === t));
+    for (const p of $$('.panel')) p.classList.toggle('is-on', p.id === 'panel-' + t.dataset.panel);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+for (const id of ['f-search', 'f-bezirk', 'f-kueche', 'f-sort']) {
+  $('#' + id).addEventListener('input', () => renderRaster());
+}
+$('#add-open').addEventListener('click', () => oeffneAdd());
+$('#add-fab').addEventListener('click', () => oeffneAdd());
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !/input|textarea|select/i.test(e.target.tagName) && !dlgAdd.open) {
+    e.preventDefault(); oeffneAdd();
+  }
+});
+
+/* --------------------------------------------------------------- Daten */
+
+$('#export-btn').addEventListener('click', async () => {
+  const nutz = { app: 'hamburger-stempelbuch', version: 1, exportiert: new Date().toISOString(),
+                 lokale: Store.demo ? [] : Store.data, abzeichen: Store.meta.badges };
+  const text = JSON.stringify(nutz, null, 2);
+  const name = `stempelbuch-${todayISO()}.json`;
+  let dl = null;
+  try { dl = await window.claude?.use?.('downloads'); } catch {}
+  if (dl) {
+    try { await dl.save({ filename: name, data: text }); toast('Sicherung gespeichert.'); return; }
+    catch (err) { if (err?.code !== 'cancelled') toast('Download abgelehnt oder nicht möglich.'); return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+$('#import-btn').addEventListener('click', () => $('#import-file').click());
+$('#import-file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    const lokale = Array.isArray(j) ? j : j.lokale;
+    if (!Array.isArray(lokale)) throw new Error('kein Stempelbuch');
+    const sauber = lokale.filter((r) => r && r.name && Array.isArray(r.besuche))
+      .map((r) => ({ id: r.id || idFor(r.name), name: String(r.name), stadtteil: String(r.stadtteil || ''),
+                     kueche: String(r.kueche || ''), angelegt: r.angelegt || r.besuche[0]?.datum || todayISO(),
+                     besuche: r.besuche.filter((v) => v && v.datum).map((v) => ({
+                       datum: String(v.datum).slice(0, 10), zeit: String(v.zeit || ''),
+                       bewertung: +v.bewertung || 0, preis: +v.preis || 0, notiz: String(v.notiz || ''),
+                     })).sort((a, b) => a.datum.localeCompare(b.datum)) }))
+      .filter((r) => r.besuche.length);
+    if (!sauber.length) throw new Error('leer');
+    if (!confirm(`${sauber.length} Lokale gefunden. Die aktuelle Sammlung wird dadurch ersetzt. Weiter?`)) return;
+    if (j.abzeichen && typeof j.abzeichen === 'object') Store.meta.badges = j.abzeichen;
+    await Store.replaceAll(sauber);
+    await Store.saveMeta();
+    toast(`${sauber.length} Lokale eingelesen.`);
+  } catch (err) {
+    toast('Diese Datei ist kein Stempelbuch-Export.');
+  } finally { e.target.value = ''; }
+});
+
+$('#wipe-btn').addEventListener('click', async () => {
+  if (Store.demo) { toast('Das sind nur die Beispieldaten – die gehen beim ersten Stempel von selbst.'); return; }
+  if (!confirm('Wirklich alles löschen? Jedes Lokal, jeder Besuch, alle Abzeichen. Das lässt sich nicht rückgängig machen.')) return;
+  await Store.wipe();
+  toast('Sammlung gelöscht.');
+});
+
+/* --------------------------------------------------------------- Start */
+
+Store.onChange = render;
+Store.init();
+</script>
